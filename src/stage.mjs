@@ -5,6 +5,7 @@ import {assetPath,compileRegistry} from './asset_registry.mjs';
 import {compileCaptions} from './captions.mjs';
 import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
+import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
 export {assetPath} from './asset_registry.mjs';
 
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -67,6 +68,7 @@ export function compileStage(plan,legacy,manifest){
   if(out.type==='portrait'){
    check(CAST.includes(out.actor)&&int(l.roleLine)&&legacy.scenes[l.roleLine],'Invalid portrait '+l.id);
    out.role=roleFor(legacy.scenes[l.roleLine],out.actor);
+   out.actingState=compilePortraitActing(out,legacy,anchor);
    for(const k of ['flip','blink','lipSync'])check(l[k]===undefined||typeof l[k]==='boolean','Invalid portrait '+k);
   }
   return out;
@@ -100,17 +102,18 @@ export function visibleLayers(stage,frame){
 }
 export function stagePortraitKey(layer,speech,frame){
  const line=speech.find(s=>(layer.actorId?s.actor===layer.actorId:s.speaker===layer.actor)&&frame>=s.from&&frame<s.to);
+ const state=actingAt(layer,frame);
  const level=layer.lipSync===false||!line?0:mouthAt(line.mouth,frame-line.from,true);
- const mouth=level<0.12?'closed':level<0.55?'mid':'open';
- const eyes=layer.blink!==false&&blinkAt(frame,layer.actor==='a'?22:57)<0.5?'blink':'eyes';
- return [layer.actor,layer.role.emotion,layer.role.pose,eyes,mouth].join('-');
+ const mouth=state.mouth==='auto'?(level<0.12?'closed':level<0.55?'mid':'open'):state.mouth;
+ const eyes=state.eyes==='closed'?'blink':state.eyes==='open'?'eyes':layer.blink!==false&&blinkAt(frame,layer.actor==='a'?22:57)<0.5?'blink':'eyes';
+ return [layer.actor,state.role.emotion,state.role.pose,eyes,mouth].join('-');
 }
 export function stageAssets(stage){
  const assets=new Set([...stage.speech.map(s=>s.audio),...(stage.audioTracks??[]).map(t=>t.src)]);
  for(const l of stage.layers){
   if(l.type==='image')assets.add(l.src);
-  if(l.type==='portrait')for(const eyes of ['eyes','blink'])for(const mouth of ['closed','mid','open'])
-   assets.add('generated/cast/'+[l.actor,l.role.emotion,l.role.pose,eyes,mouth].join('-')+'.png');
+  if(l.type==='portrait')for(const role of actingRoles(l))for(const eyes of ['eyes','blink'])for(const mouth of ['closed','mid','open'])
+   assets.add('generated/cast/'+[l.actor,role.emotion,role.pose,eyes,mouth].join('-')+'.png');
  }
  return [...assets];
 }

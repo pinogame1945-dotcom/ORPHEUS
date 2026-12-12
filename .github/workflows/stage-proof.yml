@@ -3,6 +3,12 @@ on:
   pull_request:
     paths:
       - 'src/stage*'
+      - 'src/portrait_acting.mjs'
+      - 'src/speech_options.mjs'
+      - 'src/model.mjs'
+      - 'scripts/prepare.mjs'
+      - 'episodes/acting-*.json'
+      - 'test/portrait-acting.test.mjs'
       - 'src/effects.mjs'
       - 'episodes/effects-proof.json'
       - 'test/effects.test.mjs'
@@ -38,7 +44,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     needs: test
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -156,6 +162,26 @@ jobs:
           name: ORPHEUS-v0.10-effects-demo
           path: |
             out/effects-demo.mp4
+            out/stage-timeline.json
+            out/stage-quality.json
+            out/stage-preview-*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Prepare acting proof
+        run: |
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py episodes/acting-dialogue.json
+          npm run prepareVideo -- episodes/acting-dialogue.json
+          rm -f out/stage-preview-*.png
+          node scripts/prepare_stage.mjs episodes/acting-proof.json assets/manifest.json
+          npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+          node scripts/verify_stage.mjs
+          cp out/stage.mp4 out/acting-demo.mp4
+      - name: Upload acting demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-v0.11-acting-demo
+          path: |
+            out/acting-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
             out/stage-preview-*.png

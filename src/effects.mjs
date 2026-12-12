@@ -21,6 +21,18 @@ export function compileEffects(config,layers,anchor,duration,ids){
    check(e.ease===undefined||['linear','smooth'].includes(e.ease),'Invalid easing');
    return {...out,target:e.target,start:e.start,end:e.end,ease:e.ease??'smooth',hold:e.hold??false};
   }
+  if(e.type==='move'||e.type==='actor_shake'){
+   const target=byId.get(e.target);check(target&&!target.attachTo&&(target.type==='portrait'||target.actorId)&&from>=target.from&&to<=target.to,'Invalid actor motion target '+e.id);
+   if(e.type==='move'){
+    const a=e.start,b=e.end;
+    check(a&&b&&[a.x,a.y,b.x,b.y].every(v=>range(v,-1920,1920)),'Invalid move endpoints');
+    check(e.ease===undefined||['linear','smooth'].includes(e.ease),'Invalid easing');
+    return {...out,target:e.target,start:{x:a.x,y:a.y},end:{x:b.x,y:b.y},ease:e.ease??'smooth',hold:e.hold??false};
+   }
+   const amplitude=e.amplitude??16,frequency=e.frequency??2;
+   check(range(amplitude,0,100)&&range(frequency,.1,3),'Invalid actor shake');
+   return {...out,target:e.target,amplitude,frequency};
+  }
   if(e.type==='shake'){
    const amplitude=e.amplitude??12,frequency=e.frequency??2;
    check(range(amplitude,0,60)&&range(frequency,.1,3),'Invalid shake '+e.id);
@@ -62,14 +74,16 @@ export function progress(e,frame){
  return e.ease==='linear'?p:p*p*(3-2*p);
 }
 export function layerFx(effects,id,frame){
- let opacity=1,scale=1;
+ let opacity=1,scale=1,x=0,y=0;
  for(const e of effects){
   if(e.target!==id||frame<e.from||(frame>=e.to&&!e.hold))continue;
+  if(e.type==='move'){const p=progress(e,frame);x+=lerp(e.start.x,e.end.x,p);y+=lerp(e.start.y,e.end.y,p);continue;}
+  if(e.type==='actor_shake'){const f=frame-e.from,a=e.amplitude*(1-progress(e,frame));x+=Math.sin(f*e.frequency)*a;y+=Math.sin(f*e.frequency*1.37)*a*.55;continue;}
   const v=lerp(e.start,e.end,progress(e,frame));
   if(e.type==='fade')opacity*=v;
   if(e.type==='zoom')scale*=v;
  }
- return {opacity,scale};
+ return {opacity,scale,x,y};
 }
 export function shakeFx(effects,frame){
  let x=0,y=0,pad=0;
@@ -81,7 +95,7 @@ export function shakeFx(effects,frame){
  return {x,y,scale:1+2*pad/Math.min(WIDTH,HEIGHT)};
 }
 export function activeOverlays(effects,frame){
- return effects.filter(e=>!['fade','zoom','shake'].includes(e.type)&&frame>=e.from&&frame<e.to);
+ return effects.filter(e=>!['fade','zoom','shake','move','actor_shake'].includes(e.type)&&frame>=e.from&&frame<e.to);
 }
 export function commentRows(e,frame){
  const n=Math.min(e.items.length,Math.max(0,1+Math.floor((frame-e.from)/e.interval)));

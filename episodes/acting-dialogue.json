@@ -1,0 +1,79 @@
+{
+  "title": "売り切れの朝（演出実験）",
+  "scenes": [
+    {
+      "speaker": "a",
+      "text": "お米が全部売り切れなのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "think"
+        }
+      },
+      "reading": "おこめがぜんぶうりきれなのだ。",
+      "prosody": {
+        "speedScale": 1.02,
+        "intonationScale": 1.15
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "こうなったら別のお店へ行くぞ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "think"
+        }
+      },
+      "prosody": {
+        "speedScale": 1.19,
+        "pitchScale": 0.035
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "すみません、お米はありますか？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral"
+        }
+      },
+      "reading": "すみません、おこめはありますか？",
+      "prosody": {
+        "speedScale": 1.02,
+        "pitchScale": 0.02
+      }
+    },
+    {
+      "speaker": "b",
+      "speakerName": "店主（仮音声）",
+      "text": "ごめんね。今日はもう売り切れだよ。",
+      "visual": "intro",
+      "cast": [],
+      "prosody": {
+        "speedScale": 0.92,
+        "intonationScale": 0.85
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "ここもか！今日は何を食べるんだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "raise"
+        }
+      },
+      "prosody": {
+        "speedScale": 1.2,
+        "pitchScale": 0.055,
+        "intonationScale": 1.25
+      }
+    }
+  ]
+}

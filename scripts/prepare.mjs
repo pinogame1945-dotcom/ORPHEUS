@@ -1,6 +1,7 @@
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {validateEpisode,buildTimeline,VOICES} from '../src/model.mjs';
+import {speechOptions} from '../src/speech_options.mjs';
 import {mouthEnvelope} from '../src/motion.mjs';
 const episode=validateEpisode(JSON.parse(await readFile(process.argv[2]||'episodes/demo.json','utf8')));
 const base=process.env.VOICEVOX_URL||'http://127.0.0.1:50021',begin=Date.now();
@@ -18,15 +19,16 @@ await mkdir('public/generated',{recursive:true}); await mkdir('out',{recursive:t
 const durations=[],envelopes=[];
 for(const [i,s] of episode.scenes.entries()){
  const voice=VOICES[s.speaker],path='public/generated/line-'+i+'.wav';
+ const options=speechOptions(s,voice);
  if(voice.engine==='voicevox'){
-  const speaker=String(voice.id),params=new URLSearchParams({text:s.text,speaker});
+  const speaker=String(voice.id),params=new URLSearchParams({text:options.text,speaker});
   const q=await (await request('/audio_query?'+params,{method:'POST'})).json();
-  Object.assign(q,{speedScale:1.08,prePhonemeLength:0.08,postPhonemeLength:0.12});
+  Object.assign(q,options.query);
   const wav=await (await request('/synthesis?speaker='+speaker,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)})).arrayBuffer();
   await writeFile(path,Buffer.from(wav));
  }else if(voice.engine==='aquestalk'){
   const raw='out/aq-line-'+i+'.wav';
-  execFileSync('python3',['scripts/aquestalk.py','--voice',voice.voice,'--speed',String(voice.speed),'--reading',s.reading,'--output',raw],{stdio:'inherit',timeout:30000});
+  execFileSync('python3',['scripts/aquestalk.py','--voice',voice.voice,'--speed',String(options.speed),'--reading',options.reading,'--output',raw],{stdio:'inherit',timeout:30000});
   execFileSync('ffmpeg',['-v','error','-y','-i',raw,'-ac','1','-ar','24000','-c:a','pcm_s16le',path],{stdio:'inherit'});
  }else throw Error('Unknown speech engine');
  console.log('Speech engine',i,voice.engine,voice.voice??voice.id);

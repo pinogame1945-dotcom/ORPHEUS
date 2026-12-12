@@ -40,7 +40,7 @@ function Stage({layers,speech,audioTracks=[],effects=[]}){
     if(e)return <Overlay key={e.id} effect={e} frame={frame}/>;
     const parent=l.attachTo?layers.find(p=>p.id===l.attachTo):l;
     const f=layerFx(effects,parent.id,frame);
-    return <AbsoluteFill key={l.id} style={{opacity:f.opacity,transform:`scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill>;
+    return <AbsoluteFill key={l.id} style={{opacity:f.opacity,transform:`translate(${f.x}px,${f.y}px) scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill>;
    })}
   </AbsoluteFill>
   {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}

@@ -1,4 +1,5 @@
 import {validateStage} from './acting.mjs';
+import {speechOptions} from './speech_options.mjs';
 export const FPS=30, WIDTH=1920, HEIGHT=1080;
 export const VOICES={
  a:{engine:'voicevox',id:3,name:'ずんだもん',credit:'VOICEVOX:ずんだもん',role:'聞き手'},
@@ -21,6 +22,7 @@ export function validateEpisode(e){
  for(const [i,s] of e.scenes.entries()){
   if(!s||!Object.hasOwn(VOICES,s.speaker)||!VISUALS.includes(s.visual)||typeof s.text!=='string'||!s.text.trim()||/[\r\n\t]/.test(s.text)||wrap(s.text).length>2) throw Error('Invalid scene '+i+' (max 46 characters)');
   validateStage(s.stage);
+  speechOptions(s,VOICES[s.speaker]);
   if(s.cast!==undefined&&(!Array.isArray(s.cast)||new Set(s.cast).size!==s.cast.length||s.cast.some(c=>!CAST.includes(c))))throw Error('Invalid cast visibility');
   if(VOICES[s.speaker].engine==='aquestalk'&&(typeof s.reading!=='string'||!s.reading.trim()||Array.from(s.reading).length>400||/[\u0000-\u001f]/u.test(s.reading)))throw Error('AquesTalk requires kana phonetic reading');
   if(s.speakerName!==undefined&&(typeof s.speakerName!=='string'||!s.speakerName.trim()||Array.from(s.speakerName).length>20||/[\r\n]/.test(s.speakerName)))throw Error('Invalid speaker name');
