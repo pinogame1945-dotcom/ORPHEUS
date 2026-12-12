@@ -1,0 +1,832 @@
+{
+  "version": 1,
+  "title": "ファイアウォールって何？ 改",
+  "scenes": [
+    {
+      "id": "office",
+      "layout": "SOLO",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "background": "fw-office",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "emotion": "happy",
+          "pose": "raise",
+          "box": {
+            "x": 1100,
+            "y": 150,
+            "width": 740,
+            "height": 740
+          }
+        }
+      },
+      "captionStyles": {
+        "right": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "今日から僕が会社のセキュリティ担当なのだ！",
+          "gain": 0.83,
+          "captionText": "今日から僕が会社の\nセキュリティ担当なのだ！",
+          "prosody": {
+            "speedScale": 1.1
+          },
+          "gapFrames": 10
+        },
+        {
+          "actor": "zundamon",
+          "text": "怪しい通信は全部止めればいいのだ。",
+          "gain": 0.83,
+          "emotion": "happy",
+          "pose": "point",
+          "captionText": "怪しい通信は\n全部止めればいいのだ。",
+          "gapFrames": 8
+        }
+      ]
+    },
+    {
+      "id": "boast",
+      "layout": "REACTION",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "backgroundColor": "#f2d99c",
+      "actors": {
+        "center": {
+          "actor": "zundamon",
+          "emotion": "happy",
+          "pose": "raise",
+          "box": {
+            "x": 460,
+            "y": -200,
+            "width": 1000,
+            "height": 1120
+          }
+        }
+      },
+      "captionStyles": {
+        "center": {
+          "fontSize": 52,
+          "maxWidth": 1720,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 14,
+          "lineHeight": 67,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "よし！ 全部拒否に設定したのだ！",
+          "gain": 0.83,
+          "highlight": [
+            {
+              "start": 4,
+              "end": 8,
+              "color": "#b83e39"
+            }
+          ],
+          "se": {
+            "asset": "test-surprise",
+            "frames": 14,
+            "gain": 0.3
+          },
+          "fx": [
+            {
+              "type": "radial",
+              "frames": 18,
+              "cx": 960,
+              "cy": 390,
+              "radius": 400,
+              "opacity": 0.6,
+              "z": 1
+            },
+            {
+              "type": "zoom",
+              "target": "center",
+              "frames": 18,
+              "start": 1,
+              "end": 1.13,
+              "hold": true
+            }
+          ],
+          "gapFrames": 12
+        }
+      ]
+    },
+    {
+      "id": "fail",
+      "layout": "SOLO",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "background": "fw-office-fail",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "emotion": "panic",
+          "pose": "neutral",
+          "box": {
+            "x": 1100,
+            "y": 150,
+            "width": 740,
+            "height": 740
+          }
+        }
+      },
+      "captionStyles": {
+        "right": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "あれ！？ メールもウェブも使えないのだ！",
+          "gain": 0.83,
+          "captionText": "あれ！？ メールも\nウェブも使えないのだ！",
+          "se": {
+            "asset": "test-cut",
+            "frames": 12,
+            "gain": 0.22
+          },
+          "fx": [
+            {
+              "type": "shake",
+              "frames": 16,
+              "amplitude": 18
+            }
+          ],
+          "prosody": {
+            "speedScale": 1.14
+          },
+          "gapFrames": 12
+        },
+        {
+          "actor": "zundamon",
+          "text": "安全になったはずなのに……。",
+          "gain": 0.83,
+          "emotion": "confused",
+          "pose": "think",
+          "gapFrames": 14
+        }
+      ]
+    },
+    {
+      "id": "correction",
+      "layout": "DIALOGUE",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "background": "fw-office",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "box": {
+            "x": 65,
+            "y": 105,
+            "width": 660,
+            "height": 770
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "box": {
+            "x": 1195,
+            "y": 105,
+            "width": 660,
+            "height": 770
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#cb6e9e",
+          "background": "#fffdf5",
+          "radius": 16
+        },
+        "right": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "それじゃあ、仕事も全部止まるでしょ！",
+          "gain": 0.83,
+          "emotion": "angry",
+          "pose": "point",
+          "captionText": "それじゃあ、仕事も\n全部止まるでしょ！",
+          "reactions": {
+            "zundamon": {
+              "emotion": "surprised",
+              "pose": "raise"
+            }
+          },
+          "se": {
+            "asset": "test-surprise",
+            "frames": 14,
+            "gain": 0.3
+          },
+          "fx": [
+            {
+              "type": "actor_shake",
+              "target": "right",
+              "frames": 12,
+              "amplitude": 20
+            }
+          ],
+          "gapFrames": 8
+        },
+        {
+          "actor": "zundamon",
+          "text": "えっ、全部止めちゃだめなのだ？",
+          "gain": 0.83,
+          "emotion": "confused",
+          "pose": "think",
+          "clear": [
+            "metan"
+          ],
+          "captionText": "えっ、全部止めちゃ\nだめなのだ？"
+        },
+        {
+          "actor": "metan",
+          "text": "ファイアウォールは通信の門番なのよ。",
+          "gain": 0.83,
+          "emotion": "normal",
+          "pose": "point",
+          "clear": [
+            "zundamon"
+          ],
+          "captionText": "ファイアウォールは\n通信の門番なのよ。",
+          "gapFrames": 10
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "layout": "EVIDENCE",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "backgroundColor": "#e9eee7",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "box": {
+            "x": 0,
+            "y": 270,
+            "width": 390,
+            "height": 590
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "box": {
+            "x": 1530,
+            "y": 270,
+            "width": 390,
+            "height": 590
+          }
+        }
+      },
+      "media": {
+        "center": {
+          "asset": "fw-allow",
+          "box": {
+            "x": 390,
+            "y": 65,
+            "width": 1140,
+            "height": 735
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#cb6e9e",
+          "background": "#fffdf5",
+          "radius": 16
+        },
+        "right": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "決められたルールに従って通信を制御するの。",
+          "gain": 0.83,
+          "emotion": "normal",
+          "pose": "point",
+          "captionText": "決められたルールで\n通信を制御するの。",
+          "gapFrames": 7
+        },
+        {
+          "actor": "zundamon",
+          "text": "必要な通信は通していいのだな。",
+          "gain": 0.83,
+          "emotion": "happy",
+          "pose": "think",
+          "clear": [
+            "metan"
+          ],
+          "captionText": "必要な通信は\n通していいのだな。",
+          "gapFrames": 8
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "layout": "COMPARE",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "backgroundColor": "#e9eee7",
+      "narrator": "metan",
+      "media": {
+        "left": {
+          "asset": "fw-compare-ok"
+        },
+        "right": {
+          "asset": "fw-compare-no"
+        }
+      },
+      "captionStyles": {
+        "narrator": {
+          "fontSize": 52,
+          "maxWidth": 1720,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 14,
+          "lineHeight": 67,
+          "borderColor": "#cb6e9e",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "例えば業務に必要な通信は許可する。",
+          "gain": 0.83,
+          "highlight": [
+            {
+              "start": 12,
+              "end": 14,
+              "color": "#21764f"
+            }
+          ],
+          "se": {
+            "asset": "test-cut",
+            "frames": 12,
+            "gain": 0.22
+          },
+          "gapFrames": 7
+        },
+        {
+          "actor": "metan",
+          "text": "ルールに合わない通信は拒否するのよ。",
+          "gain": 0.83,
+          "highlight": [
+            {
+              "start": 11,
+              "end": 13,
+              "color": "#b83e39"
+            }
+          ],
+          "gapFrames": 10
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "layout": "DIALOGUE",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "background": "fw-server",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "box": {
+            "x": 65,
+            "y": 105,
+            "width": 660,
+            "height": 770
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "box": {
+            "x": 1195,
+            "y": 105,
+            "width": 660,
+            "height": 770
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#cb6e9e",
+          "background": "#fffdf5",
+          "radius": 16
+        },
+        "right": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "じゃあ許可した通信なら絶対に安全なのだ！",
+          "gain": 0.83,
+          "emotion": "happy",
+          "pose": "raise",
+          "captionText": "許可した通信なら\n絶対に安全なのだ！",
+          "gapFrames": 8
+        },
+        {
+          "actor": "metan",
+          "text": "残念。そこが落とし穴なのよ。",
+          "gain": 0.83,
+          "emotion": "confused",
+          "pose": "think",
+          "reactions": {
+            "zundamon": {
+              "emotion": "surprised",
+              "pose": "neutral"
+            }
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "se": {
+            "asset": "test-cut",
+            "frames": 12,
+            "gain": 0.22
+          },
+          "fx": [
+            {
+              "type": "dim",
+              "frames": 18,
+              "color": "#13212a",
+              "opacity": 0.32,
+              "z": 1
+            }
+          ],
+          "gapFrames": 14
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "layout": "EVIDENCE",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "backgroundColor": "#f0e2df",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "box": {
+            "x": 0,
+            "y": 270,
+            "width": 390,
+            "height": 590
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "box": {
+            "x": 1530,
+            "y": 270,
+            "width": 390,
+            "height": 590
+          }
+        }
+      },
+      "media": {
+        "center": {
+          "asset": "fw-limit",
+          "box": {
+            "x": 390,
+            "y": 65,
+            "width": 1140,
+            "height": 735
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#cb6e9e",
+          "background": "#fffdf5",
+          "radius": 16
+        },
+        "right": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "許可された通信でも、アプリの脆弱性を悪用されることがある。",
+          "gain": 0.83,
+          "emotion": "normal",
+          "pose": "point",
+          "reading": "きょかされたつうしんでも、アプリのぜいじゃくせいをあくようされることがある。",
+          "captionText": "許可された通信にも\n攻撃が含まれるの。",
+          "gapFrames": 10
+        },
+        {
+          "actor": "zundamon",
+          "text": "門番だけじゃ全部は守れないのだ……。",
+          "gain": 0.83,
+          "emotion": "confused",
+          "pose": "think",
+          "clear": [
+            "metan"
+          ],
+          "captionText": "門番だけじゃ\n全部は守れないのだ……。",
+          "gapFrames": 8
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "layout": "EVIDENCE",
+      "bgm": {
+        "asset": "fw-bgm",
+        "gain": 0.2,
+        "fadeIn": 12,
+        "fadeOut": 15,
+        "duck": {
+          "gain": 0.45,
+          "attack": 4,
+          "release": 8
+        }
+      },
+      "backgroundColor": "#e9eee7",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "box": {
+            "x": 0,
+            "y": 270,
+            "width": 390,
+            "height": 590
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "box": {
+            "x": 1530,
+            "y": 270,
+            "width": 390,
+            "height": 590
+          }
+        }
+      },
+      "media": {
+        "center": {
+          "asset": "fw-recap",
+          "box": {
+            "x": 390,
+            "y": 65,
+            "width": 1140,
+            "height": 735
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#cb6e9e",
+          "background": "#fffdf5",
+          "radius": 16
+        },
+        "right": {
+          "fontSize": 48,
+          "maxWidth": 850,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 850,
+          "padding": 12,
+          "lineHeight": 62,
+          "borderColor": "#41995f",
+          "background": "#fffdf5",
+          "radius": 16
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "守る対象を把握して、必要な通信だけ許可する。",
+          "gain": 0.83,
+          "emotion": "happy",
+          "pose": "point",
+          "captionText": "守る対象を把握して\n必要な通信だけ許可。",
+          "gapFrames": 7
+        },
+        {
+          "actor": "metan",
+          "text": "そして、ほかの対策と組み合わせるのよ。",
+          "gain": 0.83,
+          "captionText": "ほかの対策と\n組み合わせるのよ。",
+          "gapFrames": 9
+        },
+        {
+          "actor": "zundamon",
+          "text": "通信の門番。でも万能の盾じゃないのだ！",
+          "gain": 0.83,
+          "emotion": "happy",
+          "pose": "raise",
+          "clear": [
+            "metan"
+          ],
+          "captionText": "通信の門番。\nでも万能の盾じゃない！",
+          "gapFrames": 30
+        }
+      ]
+    }
+  ],
+  "extraLayers": [
+    {
+      "id": "fw-credit",
+      "type": "text",
+      "text": "VOICEVOX：ずんだもん・四国めたん　｜　立ち絵：坂本アヒル",
+      "x": 30,
+      "y": 1025,
+      "width": 1860,
+      "height": 45,
+      "fontSize": 23,
+      "color": "#253544",
+      "background": "#fffdf5",
+      "padding": 3,
+      "z": 12,
+      "from": 0,
+      "to": "end"
+    }
+  ]
+}

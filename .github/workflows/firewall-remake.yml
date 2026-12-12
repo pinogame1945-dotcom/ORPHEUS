@@ -1,0 +1,68 @@
+name: ORPHEUS firewall remake
+on:
+  push:
+    branches: ['demo/firewall-remake']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/demo/firewall-remake'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regression and remake preflight
+        run: npm test
+      - name: Install dependencies
+        run: |
+          command -v ffmpeg
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          npm install --no-audit --no-fund
+          python3 -m venv /tmp/orpheus-cast-venv
+          /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
+      - name: Compile script and prepare portraits
+        run: |
+          node scripts/compile_script.mjs episodes/firewall-remake.json assets/firewall-remake.json
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
+      - name: Start VOICEVOX
+        run: |
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 5
+          done
+          docker logs voicevox
+          exit 1
+      - name: Generate speech and original audio
+        run: |
+          npm run prepareVideo -- out/script-dialogue.json
+          python3 scripts/generate_audio_fixtures.py
+          python3 scripts/generate_firewall_audio.py
+          node scripts/prepare_stage.mjs out/script-stage.json assets/firewall-remake.json
+      - name: Render and verify
+        run: |
+          npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+          node scripts/verify_stage.mjs
+          cp out/stage.mp4 out/firewall-remake.mp4
+      - name: Upload remake
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-firewall-remake
+          path: |
+            out/firewall-remake.mp4
+            out/script-dialogue.json
+            out/script-stage.json
+            out/stage-timeline.json
+            out/stage-quality.json
+            out/stage-preview-*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: VOICEVOX diagnostics
+        if: failure()
+        run: |
+          if docker inspect voicevox >/dev/null 2>&1; then docker logs --tail 100 voicevox; fi

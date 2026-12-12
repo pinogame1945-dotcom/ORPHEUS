@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "market",
+      "kind": "background",
+      "path": "stage-proof/market.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "shop",
+      "kind": "background",
+      "path": "stage-proof/room.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "clerk-image",
+      "kind": "character",
+      "path": "stage-proof/clerk.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "basket",
+      "kind": "prop",
+      "path": "stage-proof/basket.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "test-music",
+      "kind": "music",
+      "path": "generated/audio-fixtures/test-music.wav",
+      "source": "ORPHEUS procedural audio fixture",
+      "license": "Original synthetic test audio",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "test-cut",
+      "kind": "sfx",
+      "path": "generated/audio-fixtures/test-cut.wav",
+      "source": "ORPHEUS procedural audio fixture",
+      "license": "Original synthetic test audio",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "test-surprise",
+      "kind": "sfx",
+      "path": "generated/audio-fixtures/test-surprise.wav",
+      "source": "ORPHEUS procedural audio fixture",
+      "license": "Original synthetic test audio",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-office",
+      "kind": "background",
+      "path": "firewall-remake/fw-office.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-office-fail",
+      "kind": "background",
+      "path": "firewall-remake/fw-office-fail.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-server",
+      "kind": "background",
+      "path": "firewall-remake/fw-server.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-allow",
+      "kind": "evidence",
+      "path": "firewall-remake/fw-allow.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-deny",
+      "kind": "evidence",
+      "path": "firewall-remake/fw-deny.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-limit",
+      "kind": "evidence",
+      "path": "firewall-remake/fw-limit.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-compare-ok",
+      "kind": "evidence",
+      "path": "firewall-remake/fw-compare-ok.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-compare-no",
+      "kind": "evidence",
+      "path": "firewall-remake/fw-compare-no.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-recap",
+      "kind": "evidence",
+      "path": "firewall-remake/fw-recap.svg",
+      "source": "Original ORPHEUS firewall remake artwork",
+      "license": "Original project artwork",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "fw-bgm",
+      "kind": "music",
+      "path": "generated/firewall-audio/bgm.wav",
+      "source": "Original procedural composition for this demo",
+      "license": "Original project audio",
+      "credit": "ORPHEUS"
+    }
+  ],
+  "actors": [
+    {
+      "id": "zundamon",
+      "kind": "portrait",
+      "portrait": "a",
+      "speaker": "a"
+    },
+    {
+      "id": "clerk",
+      "kind": "static",
+      "asset": "clerk-image",
+      "speaker": "b"
+    },
+    {
+      "id": "metan",
+      "kind": "portrait",
+      "portrait": "b",
+      "speaker": "b"
+    }
+  ]
+}

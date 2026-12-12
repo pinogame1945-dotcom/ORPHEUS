@@ -1,0 +1,3 @@
+# Firewall remake — production experiment
+
+Snapshot of feat/v0.6-stage at 358ea3afa81a94ea6e406af030affbe384cbf1b6. No renderer or compiler changes. Nine scenes, 19 utterances, original SVG backgrounds and diagrams, original procedural BGM and existing synthetic SE. Existing VOICEVOX voices and Sakamoto Ahiru portraits. No private source media or AquesTalk evaluation audio in this public demo. Diagram motion is scene-based, not animated packet routing. Technical CI does not assess artistic quality. Workflow runs on this separate demo branch; not merged into main or the active development branch.
