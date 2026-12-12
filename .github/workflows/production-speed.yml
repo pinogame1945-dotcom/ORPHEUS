@@ -24,6 +24,13 @@ jobs:
           /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
           node scripts/compile_script.mjs
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
+      - name: Measure warm cast and verify identical variants
+        run: |
+          sha256sum public/generated/cast/*.png > out/cold-cast.sha256
+          cp out/cast-report.json out/cold-cast-report.json
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
+          sha256sum -c out/cold-cast.sha256
+          python3 -c "import json; r=json.load(open('out/cast-report.json')); assert all(a['cacheHit'] for a in r.values()); print({k:(a['cacheHit'],a['seconds']) for k,a in r.items()})"
       - name: Start VOICEVOX
         run: |
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
@@ -51,6 +58,8 @@ jobs:
       - name: Render fast preview
         run: |
           python3 scripts/generate_audio_fixtures.py
+          node --input-type=module -e "import fs from 'node:fs'; const p='episodes/script-proof.json'; const s=JSON.parse(fs.readFileSync(p)); s.scenes[0].dialogue[0].camera={shot:'BUST',target:'right'}; s.scenes[0].props[0].anchor='HEAD'; s.scenes[0].props[0].x=.1; s.scenes[0].props[0].y=-.08; fs.writeFileSync('out/camera-script.json',JSON.stringify(s));"
+          node scripts/compile_script.mjs out/camera-script.json
           node scripts/prepare_stage.mjs out/script-stage.json assets/manifest.json
           npm run previewStage
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json out/stage-preview.mp4
@@ -61,6 +70,8 @@ jobs:
           name: production-speed-proof
           path: |
             out/*-metrics.json
+            out/cold-cast-report.json
+            out/cast-report.json
             out/stage-preview.mp4
           if-no-files-found: error
           retention-days: 7

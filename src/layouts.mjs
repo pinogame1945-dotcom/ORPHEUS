@@ -52,7 +52,7 @@ export function expandLayouts(input,speech,anchor,duration,registry){
    actors.set(slot,a.actor);
    const {flip,...base}=p.actors[slot],g=geometry(base,a.box,true);
    const roleLine=a.roleLine??lines.find(l=>l.actor===a.actor)?.line??lines[0]?.line;
-   layers.push({id:prefix+slot,type:'actor',actor:a.actor,roleLine,...g,flip:a.flip??flip??false,blink:a.blink,lipSync:a.lipSync,eyes:a.eyes,mouth:a.mouth,acting:a.acting,z:2,...interval});
+   layers.push({id:prefix+slot,type:'actor',actor:a.actor,roleLine,...g,flip:a.flip??flip??false,blink:a.blink,lipSync:a.lipSync,eyes:a.eyes,mouth:a.mouth,acting:a.acting,...(a.anchors?{anchors:a.anchors}:{}),z:2,...interval});
   }
   for(const [slot,m] of slots(s.media??{},p.media,'media')){
    check(obj(m)&&[m.asset!==undefined,m.text!==undefined,m.chart!==undefined].filter(Boolean).length===1,'Media needs one asset, text or chart');

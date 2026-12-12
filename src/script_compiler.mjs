@@ -40,7 +40,7 @@ export function compileScript(script,manifest){
   const rendered={},byActor=new Map(),roles=new Map(),eyes=new Map(),mouths=new Map(),portraits=new Set();
   for(const [slot,raw] of Object.entries(actors)){
    const a=typeof raw==='string'?{actor:raw}:raw;
-   keys(a,['actor','emotion','pose','box','flip','blink','lipSync','eyes','mouth'],'actor');
+   keys(a,['actor','emotion','pose','box','flip','blink','lipSync','eyes','mouth','anchors'],'actor');
    const def=registry.actors.get(a.actor);
    check(def&&!byActor.has(a.actor),'Unknown/duplicate actor '+a.actor);
    byActor.set(a.actor,{slot,def});
@@ -61,7 +61,7 @@ export function compileScript(script,manifest){
   if(s.captionStyles!==undefined)check(obj(s.captionStyles)&&Object.keys(s.captionStyles).every(k=>Object.hasOwn(captions,k)),'Unknown caption style slot');
   const captionEvents=[];
   for(const l of s.dialogue){
-   keys(l,['actor','text','reading','prosody','emotion','pose','eyes','mouth','reactions','gapFrames','gain','caption','captionText','highlight','clear','se','fx'],'dialogue');
+   keys(l,['actor','text','reading','prosody','emotion','pose','eyes','mouth','reactions','gapFrames','gain','caption','captionText','highlight','clear','se','fx','camera'],'dialogue');
    const i=episode.scenes.length,def=registry.actors.get(l.actor);
    check(def&&captionActors.has(l.actor),'Actor not in scene '+l.actor);
    const changes=new Map();
@@ -130,12 +130,20 @@ export function compileScript(script,manifest){
    }
   }
   const next=episode.scenes.length;
+  for(const [j,l] of s.dialogue.entries())if(l.camera!==undefined){
+   const c=l.camera;keys(c,['shot','target','focus','scale'],'camera');
+   check(typeof c.shot==='string','Camera shot required');
+   const target=c.target??byActor.get(l.actor)?.slot;
+   const wide=['WIDE','TWO_SHOT'].includes(c.shot);
+   check(wide||Object.hasOwn(rendered,target),'Unknown camera actor slot');
+   (plan.cameras??=[]).push({...c,...(!wide?{target:'layout-'+s.id+'-'+target}:{}),from:at(from+j),to:at(from+j+1)});
+  }
   const scene={id:s.id,layout:s.layout,from:at(from),to:at(next),actors:rendered,captions,captionEvents};
   for(const k of ['background','backgroundColor','label','media','comments','commentInterval'])if(s[k]!==undefined)scene[k]=s[k];
   if(s.props!==undefined){
    check(Array.isArray(s.props),'Invalid props');
    for(const [j,p] of s.props.entries()){
-    keys(p,['asset','slot','x','y','width','height','flip','mirrorWithActor'],'prop');
+    keys(p,['asset','slot','x','y','width','height','flip','mirrorWithActor','anchor'],'prop');
     check(Object.hasOwn(rendered,p.slot)&&registry.assets.get(p.asset)?.kind==='prop','Invalid prop slot/asset');
     const {slot,...rest}=p;
     plan.layers.push({...rest,id:'script-prop-'+s.id+'-'+j,type:'image',attachTo:'layout-'+s.id+'-'+slot});
@@ -152,6 +160,7 @@ export function compileScript(script,manifest){
  validateEpisode(episode);
  const total=episode.scenes.length;
  plan.layoutScenes.at(-1).to='end';
+ for(const c of plan.cameras??[])if(c.to.speech===total)c.to='end';
  for(const [i,b] of beds.entries())plan.audio.push({id:'script-bgm-'+i,...b.bgm,from:at(b.from),to:b.next===total?'end':at(b.next)});
  for(const [input,key] of [['extraLayers','layers'],['extraEffects','effects'],['extraAudio','audio']]){
   if(script[input]!==undefined){check(Array.isArray(script[input]),'Invalid '+input);plan[key].push(...structuredClone(script[input]));}

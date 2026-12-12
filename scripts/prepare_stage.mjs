@@ -6,7 +6,9 @@ import {compileStage,stageAssets} from '../src/stage.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const plan=await read(process.argv[2]??'episodes/stage-proof.json');
 const manifest=process.argv[3]?await read(process.argv[3]):undefined;
-const stage=compileStage(plan,await read('out/timeline.json'),manifest);
+let castSizes={};
+try{const report=await read('out/cast-report.json');for(const [speaker,r] of Object.entries(report)){const size=Object.values(r.variants??{})[0]?.size;if(size?.length===2&&size.every(n=>Number.isFinite(n)&&n>0))castSizes[speaker]=size;}}catch{}
+const stage=compileStage(plan,await read('out/timeline.json'),manifest,castSizes);
 const qa=inspectStage(stage);
 await mkdir('out',{recursive:true});
 for(const p of stageAssets(stage)){

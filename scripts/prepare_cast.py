@@ -8,8 +8,10 @@ import subprocess
 import sys
 if __package__:
     from .cast_acting import export_variants
+    from .cast_cache import cached_prepare
 else:
     from cast_acting import export_variants
+    from cast_cache import cached_prepare
 import tempfile
 import zipfile
 import numpy as np
@@ -102,7 +104,11 @@ def main():
     report = {}
     with tempfile.TemporaryDirectory() as work:
         for speaker, source in SOURCES.items():
-            report[speaker] = prepare(speaker, source, Path(work), output, episode)
+            report[speaker] = (prepare(speaker, source, Path(work), output, episode)
+                               if os.environ.get('ORPHEUS_DISABLE_CAST_CACHE') == '1'
+                               else cached_prepare(speaker, source, Path(work), output, episode, prepare,
+                                                   Path(os.environ.get('ORPHEUS_CAST_CACHE_DIR', 'assets-local/cache/cast'))))
+            print('Cast cache', speaker, report[speaker].get('cacheHit', False), report[speaker].get('seconds'), flush=True)
     Path("out/cast-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Verified both author ZIPs and exported animated cast variants.")
 

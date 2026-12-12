@@ -8,11 +8,12 @@ import {compileChart} from './charts.mjs';
 import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
+import {anchorBox,validateAnchors,compileCameras} from './camera.mjs';
 export {assetPath} from './asset_registry.mjs';
 
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
 const int=(n)=>Number.isSafeInteger(n);
-export function compileStage(plan,legacy,manifest){
+export function compileStage(plan,legacy,manifest,castSizes={}){
  const registry=compileRegistry(manifest);
  check(plan?.version===1 && Array.isArray(plan.speech) && plan.speech.length && Array.isArray(plan.layers),'Invalid stage plan');
  check(Array.isArray(legacy?.scenes),'Missing prepared dialogue');
@@ -73,6 +74,8 @@ export function compileStage(plan,legacy,manifest){
   }
   if(out.type==='portrait'){
    check(CAST.includes(out.actor)&&int(l.roleLine)&&legacy.scenes[l.roleLine],'Invalid portrait '+l.id);
+   if(castSizes[out.actor])out.portraitSize=castSizes[out.actor];
+   if(out.anchors!==undefined)validateAnchors(out.anchors);
    out.role=roleFor(legacy.scenes[l.roleLine],out.actor);
    out.actingState=compilePortraitActing(out,legacy,anchor);
    for(const k of ['flip','blink','lipSync'])check(l[k]===undefined||typeof l[k]==='boolean','Invalid portrait '+k);
@@ -90,6 +93,7 @@ export function compileStage(plan,legacy,manifest){
   if(input.z===undefined)l.z=target.z+1;
   check(l.from>=target.from&&l.to<=target.to&&l.from<l.to&&l.z>target.z,'Prop outside actor interval or behind actor '+l.id);
   check(l.mirrorWithActor===undefined||typeof l.mirrorWithActor==='boolean','Invalid prop mirror flag');
+  if(l.anchor!==undefined){Object.assign(l,anchorBox(target,l));continue;}
   const mirror=target.flip===true&&l.mirrorWithActor!==false;
   l.x=target.x+(mirror?1-l.x-l.width:l.x)*target.width;
   l.y=target.y+l.y*target.height;
@@ -103,7 +107,8 @@ export function compileStage(plan,legacy,manifest){
  const audioTracks=compileAudio(plan.audio,registry,anchor,durationInFrames);
  const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
  for(const l of layers.filter(l=>l.type==='image'&&!l.asset))for(const a of registry.assets.values())if(a.path===l.src)used.add(a.id);
- return {durationInFrames,speech,layers,audioTracks,effects,layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
+ const cameras=compileCameras(plan.cameras,layers,anchor,durationInFrames);
+ return {durationInFrames,speech,layers,audioTracks,effects,...(cameras.length?{cameras}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);
