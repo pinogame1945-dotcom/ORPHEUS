@@ -4,4 +4,6 @@ export const CAPTION_FONTS=Object.freeze({
  roundedBlack:Object.freeze({family:'ORPHEUS Rounded Black',src:'generated/fonts/rounded-black.ttf',weight:900})
 });
 export function captionFont(preset){return Object.hasOwn(CAPTION_FONTS,preset)?CAPTION_FONTS[preset]:null;}
-export function requiredCaptionFonts(layers){return [...new Set(layers.filter(l=>l.captionLines).map(l=>captionFont(l.fontPreset)).filter(Boolean))];}
+export function requiredCaptionFonts(layers){return [...new Set(layers.map(l=>captionFont(l.fontPreset)).filter(Boolean))];}
+
+export function validateFontPreset(preset){if(preset!==undefined&&preset!=='sans'&&!captionFont(preset))throw Error('Unknown font preset '+preset);return preset;}

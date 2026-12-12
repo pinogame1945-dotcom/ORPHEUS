@@ -28,11 +28,12 @@ function music(input,registry){
  return {asset:v.asset,gain:v.gain??.12,loop:true,fadeIn:v.fadeIn??0,fadeOut:v.fadeOut??0,duck:v.duck??{gain:.45,attack:3,release:7}};
 }
 export function compileScript(script,manifest){
- keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions','extraVisualEffects','flows','flowTemplates','sceneTemplates'],'script');
+ keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions','extraVisualEffects','flows','flowTemplates','sceneTemplates','typography'],'script');
  check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=MAX_SCENES,'Invalid script version/scenes');
  const registry=compileRegistry(manifest);
  script=expandPerformances(expandSceneTemplates(boundedScriptCopy(script)),registry);
  const episode={title:script.title,scenes:[]},plan={version:1,speech:[],layers:[],layoutScenes:[],audio:[],effects:[]};
+ if(script.typography!==undefined)plan.typography=structuredClone(script.typography);
  const names=new Set(),beds=[];
  for(const s of script.scenes){
   keys(s,['id','layout','background','backgroundMedia','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue'],'scene');

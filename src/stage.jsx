@@ -12,9 +12,11 @@ import {trackVolume} from './audio.mjs';
 import {chartGeometry,chartNumber} from './charts.mjs';
 import {layerFx,shakeFx,activeOverlays,commentRows,radialPoints} from './effects.mjs';
 
-function Chart({chart:c,box}){
+const fontFamily=p=>captionFont(p)?'"'+captionFont(p).family+'", Noto Sans CJK JP, sans-serif':'Noto Sans CJK JP, sans-serif';
+const fontWeight=(p,fallback)=>captionFont(p)?.weight??fallback;
+function Chart({chart:c,box,preset}){
  const g=chartGeometry(c);
- return <svg viewBox="0 0 1000 600" style={box} fontFamily="Noto Sans CJK JP, sans-serif">
+ return <svg viewBox="0 0 1000 600" style={box} fontFamily={fontFamily(preset)}>
   <rect width="1000" height="600" rx="15" fill="#ffffff"/>
   <text x="500" y="51" fontSize="30" fontWeight="800" textAnchor="middle" fill="#17232d">{c.title}</text>
   <text x="32" y="85" fontSize="19" fill="#475569">{c.unit}</text>
@@ -36,7 +38,7 @@ function Layer({layer:l,speech,frame}){
   const s=l.shape,w=l.width,h=l.height,paint={fill:s.fill,stroke:s.stroke,strokeWidth:s.strokeWidth};
   return <svg style={{...box,overflow:'visible'}} viewBox={'0 0 '+w+' '+h}>{s.kind==='rect'?<rect width={w} height={h} rx={Math.min(w,h)*s.radius} {...paint}/>:s.kind==='ellipse'?<ellipse cx={w/2} cy={h/2} rx={w/2} ry={h/2} {...paint}/>:<polygon points={s.points.map(p=>p.x*w+','+p.y*h).join(' ')} {...paint}/>}</svg>;
  }
- if(l.type==='chart')return <Chart chart={l.chart} box={box}/>;
+ if(l.type==='chart')return <Chart chart={l.chart} box={box} preset={l.fontPreset}/>;
  if(l.type==='solid')return <div style={{...box,backgroundColor:l.color}}/>;
  if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined}}/>;
  if(l.type==='media'){
@@ -50,10 +52,11 @@ function Layer({layer:l,speech,frame}){
   const key=stagePortraitKey(l,speech,frame);
   return <Img src={staticFile('generated/cast/'+key+'.png')} style={{...box,objectFit:'contain',objectPosition:'center bottom',transform:l.flip?'scaleX(-1)':undefined}}/>;
  }
- if(l.captionLines)return <div style={{...box,display:'flex',flexDirection:'column',justifyContent:'center',alignItems:l.presentation==='popBox'?(l.align==='left'?'flex-start':l.align==='right'?'flex-end':'center'):'center',fontFamily:captionFont(l.fontPreset)?'"'+captionFont(l.fontPreset).family+'", Noto Sans CJK JP, sans-serif':'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize,fontWeight:captionFont(l.fontPreset)?.weight??800,backgroundColor:l.presentation==='outline'?'transparent':l.background,border:l.presentation==='outline'?'4px solid transparent':(l.borderWidth??4)+'px solid '+l.borderColor,borderRadius:l.radius,padding:l.padding,lineHeight:l.lineHeight+'px',whiteSpace:'pre',boxShadow:l.presentation==='outline'?'none':l.presentation==='popBox'?'0 0 0 2px #0004, 0 5px 9px #0006':'0 3px 8px #0002',...(l.presentation==='outline'?{WebkitTextStroke:'7px '+l.borderColor,paintOrder:'stroke fill',textShadow:'0 3px 5px #0008'}:{})}}>
+ if(l.captionLines)return <div style={{...box,display:'flex',flexDirection:'column',justifyContent:'center',alignItems:l.presentation==='popBox'?(l.align==='left'?'flex-start':l.align==='right'?'flex-end':'center'):'center',fontFamily:captionFont(l.fontPreset)?'"'+captionFont(l.fontPreset).family+'", Noto Sans CJK JP, sans-serif':'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize,fontWeight:captionFont(l.fontPreset)?.weight??800,backgroundColor:l.presentation==='outline'?'transparent':l.background,border:l.presentation==='outline'?'4px solid transparent':(l.borderWidth??4)+'px solid '+l.borderColor,borderRadius:l.radius,padding:l.captionRaster?0:l.padding,lineHeight:l.lineHeight+'px',whiteSpace:'pre',boxShadow:l.presentation==='outline'?'none':l.presentation==='popBox'?'0 0 0 2px #0004, 0 5px 9px #0006':'0 3px 8px #0002',...(l.presentation==='outline'?{WebkitTextStroke:'7px '+l.borderColor,paintOrder:'stroke fill',textShadow:'0 3px 5px #0008'}:{})}}>
   {l.captionRaster?<Img src={staticFile(l.captionRaster)} style={{position:'absolute',left:-(l.borderWidth??4),top:-(l.borderWidth??4),width:l.width,height:l.height,objectFit:'fill'}}/>:l.captionLines.map((line,i)=><div key={i} style={{height:l.lineHeight,flexShrink:0}}>{line.map((g,j)=><span key={j} style={{color:g.color}}>{g.text}</span>)}</div>)}
  </div>;
- return <div style={{...box,display:'flex',alignItems:'center',justifyContent:l.align==='left'?'flex-start':'center',textAlign:l.align??'center',fontFamily:'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize??48,fontWeight:l.fontWeight??700,color:l.color??'#111',backgroundColor:l.background??'transparent',border:l.borderColor?'4px solid '+l.borderColor:undefined,borderRadius:l.radius??0,padding:l.padding??12,lineHeight:1.35,whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{l.text}</div>;
+ if(l.textRaster)return <div style={{...box,backgroundColor:l.background??'transparent',border:l.borderColor?'4px solid '+l.borderColor:undefined,borderRadius:l.radius??0}}><Img src={staticFile(l.textRaster)} style={{position:'absolute',left:l.borderColor?-4:0,top:l.borderColor?-4:0,width:l.width,height:l.height,objectFit:'fill'}}/></div>;
+ return <div style={{...box,display:'flex',alignItems:'center',justifyContent:l.align==='left'?'flex-start':'center',textAlign:l.align??'center',fontFamily:fontFamily(l.fontPreset),fontSize:l.fontSize??48,fontWeight:fontWeight(l.fontPreset,l.fontWeight??700),color:l.color??'#111',backgroundColor:l.background??'transparent',border:l.borderColor?'4px solid '+l.borderColor:undefined,borderRadius:l.radius??0,padding:l.padding??12,lineHeight:1.35,whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{l.text}</div>;
 }
 function Overlay({effect:e,frame}){
  if(e.type==='dim')return <AbsoluteFill style={{backgroundColor:e.color,opacity:e.opacity}}/>;
@@ -62,8 +65,8 @@ function Overlay({effect:e,frame}){
   return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0}}><path d={`M0 0 H${WIDTH} V${HEIGHT} H0 Z M${r.x} ${r.y} h${r.width} v${r.height} h-${r.width} Z`} fill={e.color} opacity={e.opacity} fillRule="evenodd"/></svg>;
  }
  if(e.type==='radial')return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0,opacity:e.opacity}}>{Array.from({length:e.count},(_,i)=><polygon key={i} points={radialPoints(e,i)} fill={e.color}/>)}</svg>;
- if(e.type==='time_skip')return <AbsoluteFill style={{backgroundColor:e.background,color:e.color,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Noto Sans CJK JP, sans-serif',fontWeight:800,fontSize:e.fontSize,textAlign:'center',whiteSpace:'pre-wrap',padding:80,boxSizing:'border-box'}}>{e.text}</AbsoluteFill>;
- if(e.type==='comments')return <div style={{position:'absolute',left:e.x,top:e.y,width:e.width,height:e.height,overflow:'hidden',background:'#101010d9',padding:'0 20px',boxSizing:'border-box',borderRadius:14,fontFamily:'Noto Sans CJK JP, sans-serif',fontSize:e.fontSize,color:'#fff',fontWeight:700}}>
+ if(e.type==='time_skip')return <AbsoluteFill style={{backgroundColor:e.background,color:e.color,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:fontFamily(e.fontPreset),fontWeight:fontWeight(e.fontPreset,800),fontSize:e.fontSize,textAlign:'center',whiteSpace:'pre-wrap',padding:80,boxSizing:'border-box'}}>{e.text}</AbsoluteFill>;
+ if(e.type==='comments')return <div style={{position:'absolute',left:e.x,top:e.y,width:e.width,height:e.height,overflow:'hidden',background:'#101010d9',padding:'0 20px',boxSizing:'border-box',borderRadius:14,fontFamily:fontFamily(e.fontPreset),fontSize:e.fontSize,color:'#fff',fontWeight:fontWeight(e.fontPreset,700)}}>
   {commentRows(e,frame).map((text,i)=><div key={i} style={{height:e.rowHeight,display:'flex',alignItems:'center',borderBottom:'1px solid #ffffff33',boxSizing:'border-box',whiteSpace:'nowrap'}}>{text}</div>)}
  </div>;
  return null;
@@ -97,7 +100,7 @@ function loadCaptionFont(f){
  return loadedCaptionFonts.get(f.family);
 }
 function useCaptionFonts(layers){
- const fonts=requiredCaptionFonts(layers.filter(l=>!l.captionRaster));
+ const fonts=requiredCaptionFonts(layers.filter(l=>!l.captionRaster&&!l.textRaster));
  const [handle]=useState(()=>fonts.length?delayRender('Load caption fonts'):null);
  const identity=fonts.map(f=>f.family).sort().join('|');
  useEffect(()=>{
@@ -106,7 +109,7 @@ function useCaptionFonts(layers){
  },[handle,identity]);
 }
 function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=[],visualEffects=[]}){
- useCaptionFonts(layers);
+ useCaptionFonts([...layers,...effects]);
  const frame=useCurrentFrame(),shake=shakeFx(effects,frame);
  const camera=motionAt(motionTracks,'@camera',frame)??cameraAt(cameras,frame);
  const graph=graphMode(layers)?graphAt(layers,effects,motionTracks,frame):null;

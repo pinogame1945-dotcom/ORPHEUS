@@ -61,7 +61,7 @@ export function expandLayouts(input,speech,anchor,duration,registry){
     check(['evidence','image','background','video','gif'].includes(registry.assets.get(m.asset)?.kind),'Unknown media asset '+m.asset);
     layers.push({id:prefix+'media-'+slot,type:['video','gif'].includes(registry.assets.get(m.asset).kind)?'media':'image',asset:m.asset,...(m.media?{media:m.media}:{}),fit:m.fit??'contain',z:3,...g,...interval});
    }else if(m.chart!==undefined)layers.push({id:prefix+'media-'+slot,type:'chart',chart:m.chart,z:3,...g,...interval});
-   else layers.push({id:prefix+'media-'+slot,type:'text',text:m.text,fontSize:m.fontSize??62,color:m.color??'#19232d',background:m.background??'#ffffff',radius:16,padding:24,z:3,...g,...interval});
+   else layers.push({id:prefix+'media-'+slot,type:'text',text:m.text,fontSize:m.fontSize??62,...(m.fontPreset!==undefined?{fontPreset:m.fontPreset}:{}),color:m.color??'#19232d',background:m.background??'#ffffff',radius:16,padding:24,z:3,...g,...interval});
   }
   if(s.label!==undefined)layers.push({id:prefix+'label',type:'text',text:s.label,...box(560,10,800,70),fontSize:38,background:'#ffffff',z:6,...interval});
   const styles=Object.create(null);

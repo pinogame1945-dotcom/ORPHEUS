@@ -1,80 +1,165 @@
-"""Rasterize custom caption glyphs from explicit font files, never browser fallback.
-Preserve caption geometry, timing, boxes, highlights and layer ordering."""
+"""Measured typography: shape explicit font glyphs, fit boxes, rasterize text before QA."""
 import hashlib
 import json
 import math
 from pathlib import Path
 import subprocess
 import sys
+from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 
 PUBLIC = Path("public")
 DEST = PUBLIC / "generated/captions"
+S = 2
 FONT_PATHS = {
     "keifont": PUBLIC / "generated/fonts/keifont.ttf",
     "roundedBlack": PUBLIC / "generated/fonts/rounded-black.ttf",
 }
-EXPECTED = {
-    "keifont": "d5795bdff960c2b2ec5727ffeb79d836f8f11dac3015f6e16089a912e9cced6f",
-}
+EXPECTED = {"keifont":"d5795bdff960c2b2ec5727ffeb79d836f8f11dac3015f6e16089a912e9cced6f"}
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def charset(path):
-    raw = subprocess.check_output(["fc-query","--format=%{charset}",str(path)],text=True)
-    ranges = []
+@lru_cache(maxsize=512)
+def charset(path,index=0):
+    raw=subprocess.check_output(["fc-query","-i",str(index),"--format=%{charset}",str(path)],text=True)
+    ranges=[]
     for item in raw.split():
-        a, _, b = item.partition("-")
+        a,_,b=item.partition("-")
         ranges.append((int(a,16),int(b or a,16)))
-    if not ranges:
-        raise ValueError("No font character coverage: " + str(path))
+    if not ranges: raise ValueError("No font character coverage: "+str(path))
     return ranges
 
-def font(path, size):
-    return ImageFont.truetype(str(path), size)
+@lru_cache(maxsize=512)
+def font(path,size,index=0):
+    return ImageFont.truetype(str(path),size,index=index)
 
-def require_glyphs(text, ranges, name):
-    missing = sorted({c for c in text if not c.isspace() and not any(a <= ord(c) <= b for a,b in ranges)})
-    if missing:
-        raise ValueError(f"{name} lacks glyphs: {missing}")
+def has(path,index,ch):
+    return any(a<=ord(ch)<=b for a,b in charset(path,index))
 
-def raster(layer, path, ranges):
-    border = layer.get("borderWidth",4)
-    pad = layer["padding"] + border
-    width, height = math.ceil(layer["width"]), math.ceil(layer["height"])
-    scale = 2
-    f = font(path, round(layer["fontSize"]*scale))
-    image = Image.new("RGBA",(width*scale,height*scale))
-    draw = ImageDraw.Draw(image)
-    lh = layer["lineHeight"]*scale
-    content_w = (width-2*pad)*scale
-    for i, line in enumerate(layer["captionLines"]):
-        text = "".join(g["text"] for g in line)
-        require_glyphs(text,ranges,layer["fontPreset"])
-        length = f.getlength(text)
-        bbox = f.getbbox(text,anchor="lt")
-        if length > content_w+1 or bbox[2]-bbox[0] > content_w+1 or bbox[3]-bbox[1] > lh:
-            raise ValueError("Custom font caption exceeds compiled box: "+text)
-        x = pad*scale
-        align = layer.get("align","center")
-        if align == "center": x += (content_w-length)/2
-        elif align == "right": x += content_w-length
-        # Shared baseline within the line; apply highlight runs without splitting glyph positioning.
-        asc, desc = f.getmetrics()
-        baseline = pad*scale+i*lh+(lh-asc-desc)/2+asc
-        prefix = ""
-        for g in line:
-            ch=g["text"]
-            draw.text((x+f.getlength(prefix),baseline),ch,font=f,fill=g["color"],anchor="ls")
-            prefix += ch
-    if image.getbbox() is None:
-        raise ValueError("Empty raster: "+layer["id"])
-    identity = hashlib.sha256(image.tobytes()).hexdigest()
+@lru_cache(maxsize=512)
+def fallback(ch):
+    result=subprocess.check_output(["fc-match","-f","%{file}\n%{index}","sans-serif:lang=ja:charset="+format(ord(ch),"x")],text=True).splitlines()
+    path,index=Path(result[0]),int(result[1] or 0)
+    if not has(path,index,ch): raise ValueError("No available glyph for "+repr(ch))
+    return path,index
+
+def shape(glyphs,preset,size,missing):
+    path=FONT_PATHS[preset]
+    primary=font(path,size)
+    pos=0.
+    left=0.;right=0.;top=0.;bottom=0.
+    positioned=[]
+    for g in glyphs:
+        ch=g["text"]
+        if has(path,0,ch) or ch.isspace():
+            f=primary
+        else:
+            p,i=fallback(ch)
+            f=font(p,size,i)
+            missing[ch]=str(p.name)+":"+str(i)
+        x0,y0,x1,y1=f.getbbox(ch,anchor="ls")
+        # Trailing whitespace does not inflate the visible text box.
+        if not ch.isspace():
+            left=min(left,pos+x0)
+            right=max(right,pos+x1)
+            top=min(top,y0)
+            bottom=max(bottom,y1)
+            positioned.append((pos,ch,f,g["color"]))
+        pos+=f.getlength(ch)
+    return (positioned,math.floor(left),math.ceil(right),math.floor(top),math.ceil(bottom),glyphs)
+
+def measured_width(shaped):
+    return shaped[2]-shaped[1]
+
+def split_lines(paragraphs,preset,size,limit,missing):
+    result=[]
+    for paragraph in paragraphs:
+        row=[]
+        for g in paragraph:
+            trial=row+[g]
+            if row and measured_width(shape(trial,preset,size,missing))>limit:
+                result.append(shape(row,preset,size,missing))
+                row=[g]
+            else: row=trial
+        result.append(shape(row,preset,size,missing))
+    return result
+
+def line_image(shaped):
+    items,left,right,top,bottom,_=shaped
+    im=Image.new("RGBA",(max(1,right-left),max(1,bottom-top)))
+    d=ImageDraw.Draw(im)
+    for x,ch,f,color in items:
+        d.text((x-left,-top),ch,font=f,fill=color,anchor="ls")
+    bounds=im.getbbox()
+    return im.crop(bounds) if bounds else im
+
+def padding(l,caption):
+    base=l.get("padding",14 if caption else 12)
+    border=l.get("borderWidth",4) if caption else (4 if l.get("borderColor") else 0)
+    return tuple(l.get("padding"+k,base)+border for k in ("Left","Right","Top","Bottom"))
+
+def raster(l,by_id):
+    cap=bool(l.get("captionLines"))
+    preset=l["fontPreset"]
+    if cap:
+        # Compiler passes original paragraphs (including explicit newlines) in measured mode.
+        paragraphs=l["captionLines"]
+    else:
+        paragraphs=[[{"text":ch,"color":l.get("color","#111111")} for ch in line] for line in l["text"].split("\n")]
+    pl,pr,pt,pb=padding(l,cap)
+    maxw=l["maxWidth"] if cap else l["width"]
+    limit=math.floor((maxw-pl-pr)*S)
+    if limit<=0: raise ValueError("Text padding exceeds width: "+l["id"])
+    requested=l.get("fontSize",48)
+    size=max(1,round(requested*S))
+    missing={}
+    while True:
+        shaped=split_lines(paragraphs,preset,size,limit,missing)
+        ims=[line_image(line) for line in shaped]
+        ink_width=max(im.width for im in ims)
+        line_height=max(math.ceil(l.get("lineHeight",size/S*1.35)*S) if cap else math.ceil(size*1.35),max(im.height for im in ims))
+        content_height=line_height*len(ims)
+        if cap:
+            if len(ims)>l["maxLines"] or ink_width>limit:
+                raise ValueError("Measured caption exceeds configured width/lines: "+l["id"])
+            break
+        if ink_width<=limit and content_height<=(l["height"]-pt-pb)*S:
+            break
+        size-=2
+        if size<min(round(requested*S),32):
+            raise ValueError("Fixed text cannot fit: "+l["id"])
+    before={"x":l["x"],"y":l["y"],"width":l["width"],"height":l["height"]}
+    if cap:
+        if l.get("fitWidth","auto")=="auto":
+            l["width"]=math.ceil(ink_width/S+pl+pr)
+        else: l["width"]=l["maxWidth"]
+        l["height"]=math.ceil(content_height/S+pt+pb)
+        origin=l.pop("captionMeasure",None)
+        if origin:
+            anchor=origin["x"]
+            l["x"]=anchor-l["width"] if l.get("anchorX")=="right" else anchor-l["width"]/2 if l.get("anchorX")=="center" else anchor
+            previous=by_id.get(origin["previous"])
+            l["y"]=previous["y"]+previous["height"]+l.get("gap",10) if previous else origin["y"]
+        # Preserve measured line breaks and highlights for QA. Reconstruct from actual shaped positions.
+        l["captionLines"]=[line[5] for line in shaped]
+    width,height=math.ceil(l["width"]*S),math.ceil(l["height"]*S)
+    im=Image.new("RGBA",(width,height))
+    align=l.get("align","center")
+    available=width-round((pl+pr)*S)
+    base_y=round(pt*S+((height-(pt+pb)*S)-content_height)/2)
+    for i,row in enumerate(ims):
+        x=round(pl*S+(0 if align=="left" else available-row.width if align=="right" else (available-row.width)/2))
+        y=base_y+i*line_height+(line_height-row.height)//2
+        if x<0 or y<0 or x+row.width>width or y+row.height>height: raise ValueError("Text raster overflow: "+l["id"])
+        im.alpha_composite(row,(x,y))
+    if im.getbbox() is None: raise ValueError("Empty text raster: "+l["id"])
+    ident=hashlib.sha256(f"{width}x{height}:".encode()+im.tobytes()).hexdigest()
     DEST.mkdir(parents=True,exist_ok=True)
-    dest = DEST / (identity+".png")
-    image.save(dest)
-    layer["captionRaster"] = dest.relative_to(PUBLIC).as_posix()
-    return identity
+    dest=DEST/(ident+".png")
+    im.save(dest)
+    l["captionRaster" if cap else "textRaster"]=dest.relative_to(PUBLIC).as_posix()
+    return {"id":l["id"],"kind":"caption" if cap else "text","fontPreset":preset,"fontSize":size/S,"pixels":ident,"before":before,"after":{k:l[k] for k in before},"inkWidth":ink_width/S,"fallbackGlyphs":missing}
 
 def comparison(path, out):
     # Same text, same size, direct glyph rasterization; no font file in artifact.
@@ -100,32 +185,28 @@ def comparison(path, out):
     canvas.save(out)
     return {"sample":sample,"keifontPixels":a,"notoPixels":b,"different":True}
 
+
 def main():
-    stage_path=Path(sys.argv[1])
-    stage=json.loads(stage_path.read_text())
-    chosen=[l for l in stage["layers"] if l.get("captionLines") and l.get("fontPreset") in FONT_PATHS]
-    if not chosen:
-        print("No custom caption fonts");return
-    report={"fonts":{},"captions":[]}
-    coverage={}
+    p=Path(sys.argv[1])
+    stage=json.loads(p.read_text())
+    chosen=[l for l in stage["layers"] if l["type"]=="text" and l.get("fontPreset") in FONT_PATHS]
+    report={"fonts":{},"text":[]}
     for preset in sorted({l["fontPreset"] for l in chosen}):
         path=FONT_PATHS[preset]
         digest=sha(path)
-        if preset in EXPECTED and digest != EXPECTED[preset]:
-            raise ValueError("Font digest mismatch: "+preset)
+        if preset in EXPECTED and digest!=EXPECTED[preset]: raise ValueError("Font digest mismatch: "+preset)
         name=font(path,52).getname()
-        if preset=="keifont" and not any("kei" in s.lower() or "けい" in s for s in name):
-            raise ValueError("Unexpected Keifont family: "+str(name))
-        coverage[preset]=charset(path)
+        if preset=="keifont" and not any("kei" in s.lower() or "けい" in s for s in name): raise ValueError("Unexpected font: "+str(name))
         report["fonts"][preset]={"name":name,"sha256":digest}
-    for l in chosen:
-        digest=raster(l,FONT_PATHS[l["fontPreset"]],coverage[l["fontPreset"]])
-        report["captions"].append({"id":l["id"],"fontPreset":l["fontPreset"],"pixels":digest})
-    if "keifont" in coverage:
-        report["comparison"]=comparison(FONT_PATHS["keifont"],stage_path.parent/"caption-font-comparison.png")
-    stage_path.write_text(json.dumps(stage,ensure_ascii=False,indent=2))
-    (stage_path.parent/"caption-font-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
-    print("Direct font rasters:",len(chosen),report["fonts"])
+    by_id={l["id"]:l for l in stage["layers"]}
+    # Caption stack dependencies are emitted in order; earlier caption geometry is finalized first.
+    for l in sorted(chosen,key=lambda l:(l.get("order",0),l["from"])):
+        report["text"].append(raster(l,by_id))
+    if "keifont" in report["fonts"]:
+        report["comparison"]=comparison(FONT_PATHS["keifont"],p.parent/"caption-font-comparison.png")
+    p.write_text(json.dumps(stage,ensure_ascii=False,indent=2))
+    (p.parent/"caption-font-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
+    print("Measured typography:",len(chosen),"text layers;",sum(r["kind"]=="caption" for r in report["text"]),"captions")
 
 if __name__=="__main__":
     main()

@@ -38,6 +38,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           python3 -m venv /tmp/orpheus-cast-venv
           /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
+          /tmp/orpheus-cast-venv/bin/python -m unittest discover -s test -p 'test_typography.py'
       - name: Prepare scene and portraits
         run: |
           python3 scripts/import_asset_packs.py
@@ -72,7 +73,7 @@ jobs:
       - name: Upload combined video and reports only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ORPHEUS-firewall-v4-keifont-direct
+          name: ORPHEUS-firewall-v4-typography
           path: |
             out/firewall-v4.mp4
             out/stage-credits.json

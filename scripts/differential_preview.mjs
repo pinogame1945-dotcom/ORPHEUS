@@ -37,7 +37,7 @@ async function get(key,ext,validate,render){
 }
 const segments=[];
 for(const r of segmentRanges(t,cfg.maxFrames)){
- const v=visualInputs(t,r),assetPaths=stageAssets({layers:v.layers,speech:[],audioTracks:[]}).sort();
+ const v=visualInputs(t,r),assetPaths=stageAssets({layers:v.layers,effects:v.effects,speech:[],audioTracks:[]}).sort();
  const key=cacheKey({identity,scale:cfg.scale,crf:cfg.crf,input:v,assets:await Promise.all(assetPaths.map(assetHash))});
  const item=await get(key,'.mp4',p=>validVideo(p,r.to-r.from),p=>remotion('ORPHEUSStage',p,['--muted','--codec=h264','--scale='+cfg.scale,'--crf='+cfg.crf,'--frames='+r.from+'-'+(r.to-1)]));
  segments.push({...r,...item});

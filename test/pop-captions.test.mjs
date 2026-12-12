@@ -31,3 +31,14 @@ test('rasterized caption pixels are stage asset dependencies',async()=>{
  l.captionRaster='generated/captions/test.png';
  assert.ok(stageAssets({layers:[l],speech:[],audioTracks:[]}).includes(l.captionRaster));
 });
+
+test('measured captions preserve explicit paragraphs and stack dependencies for final typography QA',()=>{
+ const config={styles:{a:{...styles.a,maxWidth:180,maxLines:1,paddingLeft:8,paddingRight:12}},events:[event(0,'a','REPLACE','長い字幕を実測する'),event(10,'a','APPEND','次の台詞')]};
+ const [a,b]=compileCaptions(config,[],x=>x,30,registry,new Set(),'measured-',{fontPreset:'keifont',defer:true});
+ assert.equal(a.captionLines.length,1);assert.equal(a.captionMeasure.x,80);assert.equal(b.captionMeasure.previous,a.id);
+ assert.equal(a.paddingLeft,8);assert.equal(a.paddingRight,12);
+});
+test('non-caption text and effects have font asset dependencies',async()=>{
+ const {stageAssets}=await import('../src/stage.mjs');
+ assert.deepEqual(stageAssets({layers:[{type:'text',fontPreset:'keifont',textRaster:'generated/captions/text.png'}],effects:[{type:'time_skip',fontPreset:'roundedBlack'}],speech:[],audioTracks:[]}),['generated/fonts/keifont.ttf','generated/fonts/rounded-black.ttf','generated/captions/text.png']);
+});

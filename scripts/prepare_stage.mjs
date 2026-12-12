@@ -10,9 +10,14 @@ const plan=await read(process.argv[2]??'episodes/stage-proof.json');
 const manifest=process.argv[3]?await read(process.argv[3]):undefined;
 let castSizes={};
 try{const report=await read('out/cast-report.json');for(const [speaker,r] of Object.entries(report)){const size=Object.values(r.variants??{})[0]?.size;if(size?.length===2&&size.every(n=>Number.isFinite(n)&&n>0))castSizes[speaker]=size;}}catch{}
-const stage=compileStage(plan,await read('out/timeline.json'),manifest,castSizes);
-const qa=inspectStage(stage);
+let stage=compileStage(plan,await read('out/timeline.json'),manifest,castSizes,{deferTypography:true});
 await mkdir('out',{recursive:true});
+if(requiredCaptionFonts([...stage.layers,...stage.effects]).length){
+ await writeFile('out/stage-timeline.json',JSON.stringify(stage,null,2));
+ execFileSync(process.env.ORPHEUS_CAPTION_PYTHON??'python3',['scripts/raster_caption_fonts.py','out/stage-timeline.json'],{stdio:'inherit'});
+ stage=await read('out/stage-timeline.json');
+}
+const qa=inspectStage(stage);
 for(const p of stageAssets(stage)){
  try{await access('public/'+p);}catch{qa.issues.push({severity:'error',code:'ASSET_MISSING',subject:p,detail:'Asset file missing'});qa.errors++;}
 }
@@ -24,5 +29,4 @@ await mkdir('public/generated',{recursive:true});
 const audio=await prepareAudio(stage),media=await prepareMedia(stage);
 await writeFile('out/preparation-cache-metrics.json',JSON.stringify({audio,media},null,2));
 await writeFile('out/stage-timeline.json',JSON.stringify(stage,null,2));
-if(requiredCaptionFonts(stage.layers).length)execFileSync(process.env.ORPHEUS_CAPTION_PYTHON??'python3',['scripts/raster_caption_fonts.py','out/stage-timeline.json'],{stdio:'inherit'});
 console.log('Stage compiled:',stage.durationInFrames,'frames;',stage.layers.length,'layers;',stage.speech.length,'speech clips');
