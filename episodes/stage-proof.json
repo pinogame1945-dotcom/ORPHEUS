@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "speech": [
+    {
+      "line": 0,
+      "gapAfterFrames": 3
+    },
+    {
+      "line": 1,
+      "gapAfterFrames": 6
+    },
+    {
+      "line": 2,
+      "gapAfterFrames": 12
+    }
+  ],
+  "layers": [
+    {
+      "id": "background",
+      "type": "solid",
+      "color": "#f4ead9",
+      "z": 0
+    },
+    {
+      "id": "room",
+      "type": "image",
+      "src": "stage-proof/room.svg",
+      "fit": "cover",
+      "z": 1
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "text": "ある日の会話",
+      "x": 650,
+      "y": 20,
+      "width": 620,
+      "height": 80,
+      "fontSize": 42,
+      "background": "#ffffff",
+      "z": 3
+    },
+    {
+      "id": "a-first",
+      "type": "portrait",
+      "actor": "a",
+      "roleLine": 0,
+      "x": 1270,
+      "y": 150,
+      "width": 650,
+      "height": 1000,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "a-reaction",
+      "type": "portrait",
+      "actor": "a",
+      "roleLine": 2,
+      "x": 1270,
+      "y": 150,
+      "width": 650,
+      "height": 1000,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "b",
+      "type": "portrait",
+      "actor": "b",
+      "roleLine": 1,
+      "x": -35,
+      "y": 150,
+      "width": 650,
+      "height": 1000,
+      "blink": false,
+      "z": 2,
+      "from": {
+        "speech": 1,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "a-caption-1",
+      "type": "text",
+      "speech": 0,
+      "x": 1100,
+      "y": 565,
+      "width": 765,
+      "height": 160,
+      "fontSize": 45,
+      "background": "#ffffff",
+      "borderColor": "#39864c",
+      "radius": 24,
+      "z": 4,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "b-caption",
+      "type": "text",
+      "speech": 1,
+      "x": 40,
+      "y": 565,
+      "width": 780,
+      "height": 180,
+      "fontSize": 43,
+      "background": "#ffffff",
+      "borderColor": "#c468a2",
+      "radius": 24,
+      "z": 4,
+      "from": {
+        "speech": 1,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "a-caption-2",
+      "type": "text",
+      "speech": 2,
+      "x": 1100,
+      "y": 565,
+      "width": 765,
+      "height": 160,
+      "fontSize": 45,
+      "background": "#ffffff",
+      "borderColor": "#39864c",
+      "radius": 24,
+      "z": 4,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "evidence",
+      "type": "image",
+      "src": "stage-proof/evidence.svg",
+      "x": 650,
+      "y": 175,
+      "width": 620,
+      "height": 335,
+      "z": 3,
+      "from": {
+        "speech": 1,
+        "edge": "start"
+      }
+    }
+  ]
+}
