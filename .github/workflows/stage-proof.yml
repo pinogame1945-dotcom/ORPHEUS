@@ -1,0 +1,76 @@
+name: ORPHEUS stage proof
+on:
+  pull_request:
+    paths:
+      - 'src/stage*'
+      - 'scripts/*stage*'
+      - 'episodes/stage-proof.json'
+      - 'public/stage-proof/**'
+      - 'test/stage.test.mjs'
+      - '.github/workflows/stage-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+  render:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install system packages and Japanese fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          fc-match 'Noto Sans CJK JP'
+      - run: npm install --no-audit --no-fund
+      - name: Prepare author portraits
+        run: |
+          python3 -m venv /tmp/orpheus-cast-venv
+          /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
+          /tmp/orpheus-cast-venv/bin/python -m unittest discover -s test -p 'test_*.py'
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py
+      - name: Start VOICEVOX
+        run: |
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 5
+          done
+          docker logs voicevox
+          exit 1
+      - name: Generate speech and timeline
+        run: npm run prepareVideo
+      - name: Compile independent stage timeline
+        run: node scripts/prepare_stage.mjs
+      - name: Render stage proof
+        run: npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+      - name: Verify stage output and extract previews
+        run: node scripts/verify_stage.mjs
+      - name: Upload verified stage proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-stage-proof
+          path: |
+            out/stage.mp4
+            out/stage-timeline.json
+            out/stage-quality.json
+            out/stage-preview-*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: VOICEVOX diagnostics
+        if: failure()
+        run: |
+          if docker inspect voicevox >/dev/null 2>&1; then docker logs --tail 100 voicevox; fi
