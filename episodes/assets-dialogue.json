@@ -1,0 +1,56 @@
+{
+  "title": "売り切れの朝（演出実験）",
+  "scenes": [
+    {
+      "speaker": "a",
+      "text": "お米が全部売り切れなのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "こうなったら別のお店へ行くぞ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "think"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "すみません、お米はありますか？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "speakerName": "店主（仮音声）",
+      "text": "ごめんね。今日はもう売り切れだよ。",
+      "visual": "intro",
+      "cast": []
+    },
+    {
+      "speaker": "a",
+      "text": "ここもか！今日は何を食べるんだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "raise"
+        }
+      }
+    }
+  ]
+}

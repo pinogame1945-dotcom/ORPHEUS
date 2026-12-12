@@ -1,14 +1,13 @@
 import {FPS, WIDTH, HEIGHT, CAST} from './model.mjs';
 import {roleFor} from './acting.mjs';
 import {mouthAt, blinkAt} from './motion.mjs';
+import {assetPath,compileRegistry} from './asset_registry.mjs';
+export {assetPath} from './asset_registry.mjs';
 
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
 const int=(n)=>Number.isSafeInteger(n);
-export function assetPath(s){
- check(typeof s==='string' && /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)+$/.test(s),'Invalid asset path: '+s);
- return s;
-}
-export function compileStage(plan,legacy){
+export function compileStage(plan,legacy,manifest){
+ const registry=compileRegistry(manifest);
  check(plan?.version===1 && Array.isArray(plan.speech) && plan.speech.length && Array.isArray(plan.layers),'Invalid stage plan');
  check(Array.isArray(legacy?.scenes),'Missing prepared dialogue');
  let cursor=0;
@@ -16,7 +15,8 @@ export function compileStage(plan,legacy){
   const source=legacy.scenes[s.line],gap=s.gapAfterFrames??0;
   check(int(s.line)&&source&&int(gap)&&gap>=0,'Invalid speech '+i);
   check(int(source.audioFrames)&&source.audioFrames>0&&Array.isArray(source.mouth),'Invalid prepared speech '+i);
-  const out={line:s.line,speaker:source.speaker,text:source.text,audio:assetPath(source.audio),mouth:source.mouth,from:cursor,to:cursor+source.audioFrames};
+  if(s.actor!==undefined)check(registry.actors.get(s.actor)?.speaker===source.speaker,'Speech actor/voice mismatch '+i);
+  const out={actor:s.actor,line:s.line,speaker:source.speaker,text:source.text,audio:assetPath(source.audio),mouth:source.mouth,from:cursor,to:cursor+source.audioFrames};
   cursor=out.to+gap;return out;
  });
  const durationInFrames=cursor;
@@ -32,32 +32,65 @@ export function compileStage(plan,legacy){
   check(l&&typeof l.id==='string'&&l.id&&!ids.has(l.id),'Duplicate/missing layer id');ids.add(l.id);
   const from=anchor(l.from??0),to=anchor(l.to??'end'),z=l.z??0;
   check(int(from)&&int(to)&&from>=0&&to>from&&to<=durationInFrames&&int(z),'Invalid interval '+l.id);
-  check(['solid','image','text','portrait'].includes(l.type),'Unknown layer type '+l.id);
-  const x=l.x??0,y=l.y??0,width=l.width??WIDTH,height=l.height??HEIGHT;
+  check(['solid','image','text','portrait','actor'].includes(l.type),'Unknown layer type '+l.id);
+  const x=l.x??0,y=l.y??0,width=l.width??(l.attachTo?1:WIDTH),height=l.height??(l.attachTo?1:HEIGHT);
   check([x,y,width,height].every(Number.isFinite)&&width>0&&height>0,'Invalid geometry '+l.id);
   check(l.opacity===undefined||(Number.isFinite(l.opacity)&&l.opacity>=0&&l.opacity<=1),'Invalid opacity');
   const out={...l,from,to,z,x,y,width,height,order:i};
-  if(l.type==='image')assetPath(l.src);
+  if(l.type==='actor'){
+   const a=registry.actors.get(l.actor);
+   check(a,'Unknown actor '+l.actor);
+   out.actorId=a.id;
+   if(a.kind==='static'){out.type='image';out.asset=a.asset;out.src=registry.assets.get(a.asset).path;}
+   else {out.type='portrait';out.actor=a.portrait;}
+  }
+  if(out.type==='image'){
+   if(l.asset!==undefined){
+    check(l.type==='image'&&!l.src&&registry.assets.has(l.asset),'Unknown or ambiguous asset '+l.id);
+    out.src=registry.assets.get(l.asset).path;
+   }
+   assetPath(out.src);
+   check(out.flip===undefined||typeof out.flip==='boolean','Invalid image flip');
+  }
   if(l.type==='solid')check(typeof l.color==='string'&&l.color.length>0,'Missing color');
   if(l.type==='text'){
    if(l.speech!==undefined){check(int(l.speech)&&speech[l.speech],'Invalid text speech');out.text=speech[l.speech].text;}
    check(typeof out.text==='string'&&out.text.length>0,'Missing text '+l.id);
    check(l.fontSize===undefined||(Number.isFinite(l.fontSize)&&l.fontSize>0),'Invalid font size');
   }
-  if(l.type==='portrait'){
-   check(CAST.includes(l.actor)&&int(l.roleLine)&&legacy.scenes[l.roleLine],'Invalid portrait '+l.id);
-   out.role=roleFor(legacy.scenes[l.roleLine],l.actor);
+  if(out.type==='portrait'){
+   check(CAST.includes(out.actor)&&int(l.roleLine)&&legacy.scenes[l.roleLine],'Invalid portrait '+l.id);
+   out.role=roleFor(legacy.scenes[l.roleLine],out.actor);
    for(const k of ['flip','blink','lipSync'])check(l[k]===undefined||typeof l[k]==='boolean','Invalid portrait '+k);
   }
   return out;
- }).sort((a,b)=>a.z-b.z||a.order-b.order);
- return {durationInFrames,speech,layers};
+ });
+ const byId=new Map(layers.map(l=>[l.id,l]));
+ for(const l of layers){
+  if(l.attachTo===undefined)continue;
+  const target=byId.get(l.attachTo),input=plan.layers[l.order];
+  check(l.type==='image'&&registry.assets.get(l.asset)?.kind==='prop'&&target&&target!==l&&target.attachTo===undefined&&(target.type==='portrait'||target.actorId),'Invalid prop attachment '+l.id);
+  check(l.width<=3&&l.height<=3&&Math.abs(l.x)<=3&&Math.abs(l.y)<=3,'Invalid relative prop geometry '+l.id);
+  if(input.from===undefined)l.from=target.from;
+  if(input.to===undefined)l.to=target.to;
+  if(input.z===undefined)l.z=target.z+1;
+  check(l.from>=target.from&&l.to<=target.to&&l.from<l.to&&l.z>target.z,'Prop outside actor interval or behind actor '+l.id);
+  check(l.mirrorWithActor===undefined||typeof l.mirrorWithActor==='boolean','Invalid prop mirror flag');
+  const mirror=target.flip===true&&l.mirrorWithActor!==false;
+  l.x=target.x+(mirror?1-l.x-l.width:l.x)*target.width;
+  l.y=target.y+l.y*target.height;
+  l.width*=target.width;l.height*=target.height;
+  l.flip=Boolean(l.flip)!==mirror;
+ }
+ layers.sort((a,b)=>a.z-b.z||a.order-b.order);
+ const used=new Set(layers.filter(l=>l.asset).map(l=>l.asset));
+ return {durationInFrames,speech,layers,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);
 }
 export function stagePortraitKey(layer,speech,frame){
- const line=speech.find(s=>s.speaker===layer.actor&&frame>=s.from&&frame<s.to);
+ const line=speech.find(s=>(layer.actorId?s.actor===layer.actorId:s.speaker===layer.actor)&&frame>=s.from&&frame<s.to);
  const level=layer.lipSync===false||!line?0:mouthAt(line.mouth,frame-line.from,true);
  const mouth=level<0.12?'closed':level<0.55?'mid':'open';
  const eyes=layer.blink!==false&&blinkAt(frame,layer.actor==='a'?22:57)<0.5?'blink':'eyes';

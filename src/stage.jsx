@@ -6,7 +6,7 @@ import {visibleLayers,stagePortraitKey} from './stage.mjs';
 function Layer({layer:l,speech,frame}){
  const box={position:'absolute',left:l.x,top:l.y,width:l.width,height:l.height,opacity:l.opacity??1,boxSizing:'border-box'};
  if(l.type==='solid')return <div style={{...box,backgroundColor:l.color}}/>;
- if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain'}}/>;
+ if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined}}/>;
  if(l.type==='portrait'){
   const key=stagePortraitKey(l,speech,frame);
   return <Img src={staticFile('generated/cast/'+key+'.png')} style={{...box,objectFit:'contain',objectPosition:'center bottom',transform:l.flip?'scaleX(-1)':undefined}}/>;

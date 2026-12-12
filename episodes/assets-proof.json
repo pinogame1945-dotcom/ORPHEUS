@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "speech": [
+    {
+      "line": 0,
+      "actor": "zundamon",
+      "gapAfterFrames": 3
+    },
+    {
+      "line": 1,
+      "actor": "zundamon",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 2,
+      "actor": "zundamon",
+      "gapAfterFrames": 3
+    },
+    {
+      "line": 3,
+      "actor": "clerk",
+      "gapAfterFrames": 3
+    },
+    {
+      "line": 4,
+      "actor": "zundamon",
+      "gapAfterFrames": 10
+    }
+  ],
+  "layers": [
+    {
+      "id": "market",
+      "type": "image",
+      "asset": "market",
+      "fit": "cover",
+      "z": 0,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "shop",
+      "type": "image",
+      "asset": "shop",
+      "fit": "cover",
+      "z": 0,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "z-market",
+      "type": "actor",
+      "actor": "zundamon",
+      "roleLine": 0,
+      "x": 1220,
+      "y": 115,
+      "width": 700,
+      "height": 1020,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "z-shop",
+      "type": "actor",
+      "actor": "zundamon",
+      "roleLine": 2,
+      "x": 1220,
+      "y": 115,
+      "width": 700,
+      "height": 1020,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "z-react",
+      "type": "actor",
+      "actor": "zundamon",
+      "roleLine": 4,
+      "x": 1220,
+      "y": 115,
+      "width": 700,
+      "height": 1020,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "from": {
+        "speech": 4,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "clerk",
+      "type": "actor",
+      "actor": "clerk",
+      "x": -20,
+      "y": 140,
+      "width": 690,
+      "height": 940,
+      "z": 2,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "basket",
+      "type": "image",
+      "asset": "basket",
+      "attachTo": "z-market",
+      "x": 0.64,
+      "y": 0.69,
+      "width": 0.45,
+      "height": 0.28
+    },
+    {
+      "id": "market-label",
+      "type": "text",
+      "text": "スーパー",
+      "x": 650,
+      "y": 30,
+      "width": 620,
+      "height": 80,
+      "background": "#fff",
+      "fontSize": 44,
+      "z": 4,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "shop-label",
+      "type": "text",
+      "text": "別の店",
+      "x": 650,
+      "y": 30,
+      "width": 620,
+      "height": 80,
+      "background": "#fff",
+      "fontSize": 44,
+      "z": 4,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "caption-0",
+      "type": "text",
+      "speech": 0,
+      "x": 1080,
+      "y": 540,
+      "width": 790,
+      "height": 122,
+      "fontSize": 46,
+      "background": "#fff",
+      "borderColor": "#39864c",
+      "radius": 22,
+      "z": 5,
+      "from": {
+        "speech": 0,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "caption-1",
+      "type": "text",
+      "speech": 1,
+      "x": 1080,
+      "y": 672,
+      "width": 790,
+      "height": 122,
+      "fontSize": 46,
+      "background": "#fff",
+      "borderColor": "#39864c",
+      "radius": 22,
+      "z": 5,
+      "from": {
+        "speech": 1,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "caption-2",
+      "type": "text",
+      "speech": 2,
+      "x": 1080,
+      "y": 540,
+      "width": 790,
+      "height": 122,
+      "fontSize": 46,
+      "background": "#fff",
+      "borderColor": "#39864c",
+      "radius": 22,
+      "z": 5,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "caption-3",
+      "type": "text",
+      "speech": 3,
+      "x": 40,
+      "y": 540,
+      "width": 790,
+      "height": 122,
+      "fontSize": 46,
+      "background": "#fff",
+      "borderColor": "#cc8800",
+      "radius": 22,
+      "z": 5,
+      "from": {
+        "speech": 3,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "caption-4",
+      "type": "text",
+      "speech": 4,
+      "x": 1080,
+      "y": 540,
+      "width": 790,
+      "height": 122,
+      "fontSize": 46,
+      "background": "#fff",
+      "borderColor": "#39864c",
+      "radius": 22,
+      "z": 5,
+      "from": {
+        "speech": 4,
+        "edge": "start"
+      }
+    }
+  ]
+}

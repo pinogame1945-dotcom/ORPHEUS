@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'src/stage*'
+      - 'src/asset_registry.mjs'
+      - 'assets/**'
+      - 'episodes/assets-*.json'
+      - 'test/asset-registry.test.mjs'
       - 'scripts/*stage*'
       - 'episodes/stage-proof.json'
       - 'public/stage-proof/**'
@@ -63,6 +67,27 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ORPHEUS-stage-proof
+          path: |
+            out/stage.mp4
+            out/stage-timeline.json
+            out/stage-quality.json
+            out/stage-preview-*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Prepare asset proof portraits and dialogue
+        run: |
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py episodes/assets-dialogue.json
+          npm run prepareVideo -- episodes/assets-dialogue.json
+          rm -f out/stage-preview-*.png
+      - name: Compile and render asset proof
+        run: |
+          node scripts/prepare_stage.mjs episodes/assets-proof.json assets/manifest.json
+          npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+          node scripts/verify_stage.mjs
+      - name: Upload asset proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-assets-proof
           path: |
             out/stage.mp4
             out/stage-timeline.json

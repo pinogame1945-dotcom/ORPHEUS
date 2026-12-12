@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "market",
+      "kind": "background",
+      "path": "stage-proof/market.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "shop",
+      "kind": "background",
+      "path": "stage-proof/room.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "clerk-image",
+      "kind": "character",
+      "path": "stage-proof/clerk.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "basket",
+      "kind": "prop",
+      "path": "stage-proof/basket.svg",
+      "source": "ORPHEUS original test fixture",
+      "license": "Original project fixture; no external asset",
+      "credit": "ORPHEUS"
+    }
+  ],
+  "actors": [
+    {
+      "id": "zundamon",
+      "kind": "portrait",
+      "portrait": "a",
+      "speaker": "a"
+    },
+    {
+      "id": "clerk",
+      "kind": "static",
+      "asset": "clerk-image",
+      "speaker": "b"
+    }
+  ]
+}
