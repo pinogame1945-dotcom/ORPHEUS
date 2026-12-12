@@ -1,0 +1,366 @@
+{
+  "POP": {
+    "params": [
+      "target",
+      "frames"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.8
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 0.12,
+            "opacity": 0,
+            "ease": "spring",
+            "spring": {
+              "mass": 1,
+              "stiffness": 180,
+              "damping": 11,
+              "seconds": 0.65
+            }
+          },
+          {
+            "at": 1,
+            "scale": 1,
+            "opacity": 1
+          }
+        ]
+      }
+    }
+  },
+  "JELLY": {
+    "params": [
+      "target",
+      "frames"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "ease": "easeOut"
+          },
+          {
+            "at": 0.22,
+            "scaleX": 1.25,
+            "scaleY": 0.78,
+            "ease": "spring",
+            "spring": {
+              "mass": 1,
+              "stiffness": 180,
+              "damping": 11,
+              "seconds": 0.65
+            }
+          },
+          {
+            "at": 1,
+            "scaleX": 1,
+            "scaleY": 1
+          }
+        ]
+      }
+    }
+  },
+  "DROP": {
+    "params": [
+      "target",
+      "frames"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 1
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "y": -220,
+            "opacity": 0,
+            "scaleX": 0.82,
+            "scaleY": 1.18,
+            "ease": "easeIn"
+          },
+          {
+            "at": 0.48,
+            "y": 0,
+            "opacity": 1,
+            "scaleX": 1.24,
+            "scaleY": 0.8,
+            "ease": "spring",
+            "spring": {
+              "mass": 1,
+              "stiffness": 180,
+              "damping": 11,
+              "seconds": 0.65
+            }
+          },
+          {
+            "at": 1,
+            "y": 0,
+            "scaleX": 1,
+            "scaleY": 1
+          }
+        ]
+      }
+    }
+  },
+  "STAMP": {
+    "params": [
+      "target",
+      "frames"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 2.2,
+            "opacity": 0,
+            "ease": "easeIn"
+          },
+          {
+            "at": 0.42,
+            "scale": 0.83,
+            "opacity": 1,
+            "ease": "spring",
+            "spring": {
+              "mass": 1,
+              "stiffness": 180,
+              "damping": 11,
+              "seconds": 0.65
+            }
+          },
+          {
+            "at": 1,
+            "scale": 1
+          }
+        ]
+      }
+    }
+  },
+  "TREMBLE": {
+    "params": [
+      "target",
+      "frames"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "x": 0,
+            "rotation": 0
+          },
+          {
+            "at": 0.15,
+            "x": -12,
+            "rotation": -5
+          },
+          {
+            "at": 0.3,
+            "x": 12,
+            "rotation": 5
+          },
+          {
+            "at": 0.45,
+            "x": -9,
+            "rotation": -3
+          },
+          {
+            "at": 0.6,
+            "x": 8,
+            "rotation": 3
+          },
+          {
+            "at": 0.8,
+            "x": -3,
+            "rotation": -1
+          },
+          {
+            "at": 1,
+            "x": 0,
+            "rotation": 0
+          }
+        ]
+      }
+    }
+  },
+  "FLOAT": {
+    "params": [
+      "target",
+      "frames"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "y": 0
+          },
+          {
+            "at": 0.25,
+            "y": -24
+          },
+          {
+            "at": 0.75,
+            "y": 12
+          },
+          {
+            "at": 1,
+            "y": 0
+          }
+        ]
+      }
+    }
+  },
+  "THROW": {
+    "params": [
+      "target",
+      "frames",
+      "dx",
+      "dy"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "x": {
+              "$arg": "dx"
+            },
+            "y": {
+              "$arg": "dy"
+            },
+            "scale": 0.55,
+            "opacity": 0,
+            "rotation": -15,
+            "ease": "easeOut"
+          },
+          {
+            "at": 0.35,
+            "y": -180,
+            "scale": 1.12,
+            "opacity": 1,
+            "rotation": 10,
+            "ease": "smooth"
+          },
+          {
+            "at": 1,
+            "x": 0,
+            "y": 0,
+            "scale": 1,
+            "rotation": 0
+          }
+        ]
+      }
+    }
+  },
+  "ABSORB": {
+    "params": [
+      "target",
+      "frames"
+    ],
+    "body": {
+      "op": "motion",
+      "frames": {
+        "$arg": "frames"
+      },
+      "data": {
+        "target": {
+          "$arg": "target"
+        },
+        "pivot": {
+          "x": 0.5,
+          "y": 0.5
+        },
+        "keyframes": [
+          {
+            "at": 0,
+            "scale": 1,
+            "opacity": 1,
+            "rotation": 0,
+            "ease": "easeIn"
+          },
+          {
+            "at": 1,
+            "scale": 0.05,
+            "opacity": 0,
+            "rotation": 35
+          }
+        ]
+      }
+    }
+  }
+}
