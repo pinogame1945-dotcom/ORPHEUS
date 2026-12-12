@@ -146,3 +146,5 @@ export function graphAt(layers,effects,motions,frame){
  }
  return {state:id=>state(byId.get(id)),path:id=>getPath(byId.get(id))};
 }
+
+export function graphMode(layers){return layers.some(l=>l.parentId||l.pathFollow||l.type==='group'||l.type==='path');}

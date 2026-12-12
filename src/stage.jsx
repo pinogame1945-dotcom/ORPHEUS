@@ -3,7 +3,7 @@ import {AbsoluteFill,Composition,Sequence,Audio,Img,OffthreadVideo,staticFile,re
 import {cameraAt} from './camera.mjs';
 import {motionAt} from './keyframes.mjs';
 import {mediaFrame} from './media.mjs';
-import {graphAt,partialPath,samplePath} from './graph.mjs';
+import {graphAt,partialPath,samplePath,graphMode} from './graph.mjs';
 import {filterAt,cameraFor,activeVisualOverlays,transitionCoverage,visualProgress,particleState} from './visual_effects.mjs';
 import {FPS,WIDTH,HEIGHT} from './model.mjs';
 import {visibleLayers,stagePortraitKey} from './stage.mjs';
@@ -89,7 +89,7 @@ function VisualOverlay({effect:e,frame}){
 function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=[],visualEffects=[]}){
  const frame=useCurrentFrame(),shake=shakeFx(effects,frame);
  const camera=motionAt(motionTracks,'@camera',frame)??cameraAt(cameras,frame);
- const graph=layers.some(l=>l.parentId||l.pathFollow||l.type==='group'||l.type==='path')?graphAt(layers,effects,motionTracks,frame):null;
+ const graph=graphMode(layers)?graphAt(layers,effects,motionTracks,frame):null;
  const ordered=[...visibleLayers({layers},frame).map(l=>({l,z:l.z,order:l.order})),...activeOverlays(effects,frame).map(e=>({e,z:e.z,order:e.order}))].sort((a,b)=>a.z-b.z||a.order-b.order);
  return <AbsoluteFill style={{backgroundColor:'#000',overflow:'hidden'}}>
   <AbsoluteFill style={{transform:`translate(${shake.x}px,${shake.y}px) scale(${shake.scale})`}}>

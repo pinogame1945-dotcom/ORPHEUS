@@ -1,5 +1,5 @@
 import {expandPerformances} from './performance.mjs';
-import {expandSceneTemplates} from './flow.mjs';
+import {expandSceneTemplates,boundedScriptCopy} from './flow.mjs';
 import {compileRegistry} from './asset_registry.mjs';
 import {validateEpisode,MAX_SCENES,MAX_UTTERANCES} from './model.mjs';
 import {PRESETS} from './layouts.mjs';
@@ -31,7 +31,7 @@ export function compileScript(script,manifest){
  keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions','extraVisualEffects','flows','flowTemplates','sceneTemplates'],'script');
  check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=MAX_SCENES,'Invalid script version/scenes');
  const registry=compileRegistry(manifest);
- script=expandPerformances(expandSceneTemplates(script),registry);
+ script=expandPerformances(expandSceneTemplates(boundedScriptCopy(script)),registry);
  const episode={title:script.title,scenes:[]},plan={version:1,speech:[],layers:[],layoutScenes:[],audio:[],effects:[]};
  const names=new Set(),beds=[];
  for(const s of script.scenes){

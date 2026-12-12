@@ -4,15 +4,25 @@ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const int=Number.isSafeInteger;
 const id=v=>typeof v==='string'&&/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(v);
 function keys(o,names){check(obj(o)&&Object.keys(o).every(k=>names.includes(k)),'Invalid flow fields');}
-function substitute(v,args){
- if(Array.isArray(v))return v.map(x=>substitute(x,args));
- if(!obj(v))return v;
- if(Object.hasOwn(v,'$arg')){
-  check(Object.keys(v).length===1&&typeof v.$arg==='string'&&Object.hasOwn(args,v.$arg),'Unknown template parameter '+v.$arg);
-  return structuredClone(args[v.$arg]);
- }
- return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,substitute(x,args)]));
+// Charge each copied node and string BEFORE allocating expanded output.
+// Literal arguments are copied, not interpreted as template expressions.
+function budget(maxNodes=100000,maxChars=8000000){return {nodes:maxNodes,chars:maxChars};}
+function charge(b,v,depth){
+ check(depth<=64&&--b.nodes>=0,'Template data expansion limit');
+ if(typeof v==='string'){b.chars-=v.length;check(b.chars>=0,'Template text expansion limit');}
 }
+function copy(v,b,args,depth=0){
+ charge(b,v,depth);
+ if(Array.isArray(v))return v.map(x=>copy(x,b,args,depth+1));
+ if(!obj(v))return v;
+ if(args&&Object.hasOwn(v,'$arg')){
+  check(Object.keys(v).length===1&&typeof v.$arg==='string'&&Object.hasOwn(args,v.$arg),'Unknown template parameter '+v.$arg);
+  return copy(args[v.$arg],b,null,depth+1);
+ }
+ return Object.fromEntries(Object.entries(v).map(([k,x])=>{charge(b,k,depth+1);return [k,copy(x,b,args,depth+1)];}));
+}
+export function boundedScriptCopy(v){return copy(v,budget(500000,16000000),null);}
+function substitute(v,args,b){return copy(v,b,args);}
 export function compileFlows(input,templates,anchor,duration){
  const result={motionTracks:[],effects:[],visualEffects:[],audio:[]};
  if(input===undefined)return result;
@@ -23,6 +33,7 @@ export function compileFlows(input,templates,anchor,duration){
   check(id(name),'Invalid template name');keys(t,['params','body']);
   check(Array.isArray(t.params)&&t.params.length<=32&&t.params.every(id)&&new Set(t.params).size===t.params.length&&obj(t.body),'Invalid template definition '+name);
  }
+ const expansion=budget();
  let count=0,serial=0;
  function walk(n,start,stack=[],depth=0){
   check(++count<=4000&&depth<=32&&obj(n),'Flow expansion limit');
@@ -54,12 +65,12 @@ export function compileFlows(input,templates,anchor,duration){
     keys(n,['op','name','args']);const t=Object.hasOwn(library,n.name)?library[n.name]:null;
     check(t&&!stack.includes(n.name),'Unknown or cyclic flow template '+n.name);
     const args=n.args??{};check(obj(args)&&Object.keys(args).length===t.params.length&&t.params.every(k=>Object.hasOwn(args,k)),'Template argument mismatch '+n.name);
-    return within(walk(substitute(t.body,args),start,[...stack,n.name],depth+1));
+    return within(walk(substitute(t.body,args,expansion),start,[...stack,n.name],depth+1));
    }
    case 'motion':case 'effect':case 'visual':case 'audio':{
     keys(n,['op','frames','data']);const end=within(start+frames(n.frames));check(end>start&&obj(n.data)&&!['from','to','id'].some(k=>Object.hasOwn(n.data,k)),'Invalid flow action data');
     const k={motion:'motionTracks',effect:'effects',visual:'visualEffects',audio:'audio'}[n.op];
-    result[k].push({...structuredClone(n.data),...(n.op==='motion'?{}:{id:'flow-'+serial++}),from:start,to:end});return end;
+    result[k].push({...copy(n.data,expansion,null),...(n.op==='motion'?{}:{id:'flow-'+serial++}),from:start,to:end});return end;
    }
    default:throw Error('Unknown flow op '+n.op);
   }
@@ -79,11 +90,12 @@ export function expandSceneTemplates(script){
   check(id(name),'Invalid scene template name');keys(t,['params','body']);
   check(Array.isArray(t.params)&&t.params.length<=32&&t.params.every(id)&&new Set(t.params).size===t.params.length&&obj(t.body)&&!Object.hasOwn(t.body,'template'),'Invalid scene template definition '+name);
  }
+ const expansion=budget();
  return {...script,scenes:script.scenes.map(s=>{
   if(!s||!Object.hasOwn(s,'template'))return s;
   keys(s,['template','args']);const t=Object.hasOwn(library,s.template)?library[s.template]:null;
   check(t,'Unknown scene template '+s.template);
   const args=s.args??{};check(obj(args)&&Object.keys(args).length===t.params.length&&t.params.every(k=>Object.hasOwn(args,k)),'Scene template argument mismatch');
-  return substitute(t.body,args);
+  return substitute(t.body,args,expansion);
  })};
 }
