@@ -1,4 +1,4 @@
-# ORPHEUS v0.3.1 — From Knowledge to Narrative
+# ORPHEUS v0.3.2 — From Knowledge to Narrative
 
 台本 JSON を、二人の掛け合い・字幕・アニメーション図解・レイヤー式立ち絵付きの MP4 に変換する技術実証。外部 AI や BGM はまだ不要。
 
@@ -27,3 +27,6 @@ npm run verify
 - 利用規約: https://zunko.jp/guideline.html
 
 直接取得ができない場合、配布元の規約を確認してZIPを手動ダウンロードし、ローカルの assets-local/a.zip と assets-local/b.zip に保存して prepare_cast.py を実行できる。異なるファイル・取得エラー時は停止し、代替イラストを出力しない。PSDレイヤー名一覧は cast-report.json に記録する。原素材PNG/PSD/ZIPは単体で配布しない。
+
+### PSD透過処理 v0.3.2
+psd-tools 1.10.8 の composite_pil は保存済みプレビューの透過情報により合成結果のアルファを省略する場合がある。レイヤーコンポジタから色とアルファを直接受け取りRGBAに変換する。RGBの実PSDを使う回帰テストを追加。全面不透明・完全透明は引き続きエラーとする。

@@ -7,7 +7,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 import zipfile
+import numpy as np
 from psd_tools import PSDImage
+from psd_tools.composite import composite
 from PIL import Image
 
 SOURCES = {
@@ -30,28 +32,31 @@ def describe(group):
              "children": describe(layer) if layer.is_group() else []}
             for layer in group]
 
+def layer_rgba(psd, layer_filter=None):
+    # psd-tools 1.10.8 composite_pil drops alpha according to merged-preview
+    # metadata even with ignore_preview=True. Use the layer compositor's
+    # actual color and alpha arrays instead; do not force vector redraw.
+    color, _, alpha = composite(psd, alpha=0.0, layer_filter=layer_filter)
+    if color.ndim != 3 or color.shape[2] != 3 or alpha.shape != color.shape[:2] + (1,):
+        raise RuntimeError(f"Expected RGB layer composition, got {color.shape}, {alpha.shape}")
+    rgba = np.concatenate((color, alpha), axis=2)
+    if not np.isfinite(rgba).all():
+        raise RuntimeError("PSD composition contains non-finite values")
+    return Image.fromarray(np.rint(np.clip(rgba, 0, 1) * 255).astype(np.uint8))
+
+
 def transparent_composite(psd):
-    # A PSD's flattened preview can be RGB even when the layers contain alpha.
-    image = psd.composite(ignore_preview=True, alpha=0.0)
-    if image is None:
-        raise RuntimeError("PSD layer composition returned no image")
-    image = image.convert("RGBA")
-    alpha = image.getchannel("A")
-    print("Layer composite alpha:", alpha.getextrema(), flush=True)
-    if alpha.getextrema()[0] == 255:
-        # Remove only explicitly named top-level background layers.
+    image = layer_rgba(psd)
+    print("Raw layer alpha:", image.getchannel("A").getextrema(), flush=True)
+    if image.getchannel("A").getextrema()[0] == 255:
         names = {"背景", "背景色", "background", "background color"}
         backgrounds = {id(layer) for layer in psd
                        if layer.name.strip().casefold() in names and layer.is_visible()}
         if backgrounds:
-            image = psd.composite(ignore_preview=True, alpha=0.0,
-                                  layer_filter=lambda layer: layer.is_visible() and id(layer) not in backgrounds)
-            if image is None:
-                raise RuntimeError("PSD composition without background returned no image")
-            image = image.convert("RGBA")
+            image = layer_rgba(psd, lambda layer: layer.is_visible() and id(layer) not in backgrounds)
             print("Without explicit background alpha:", image.getchannel("A").getextrema(), flush=True)
     alpha = image.getchannel("A")
-    if not alpha.getbbox() or alpha.getextrema()[0] == 255:
+    if alpha.getextrema()[0] == 255 or alpha.getextrema()[1] == 0:
         raise RuntimeError("No transparent portrait; inspect logged layer structure")
     return image
 
