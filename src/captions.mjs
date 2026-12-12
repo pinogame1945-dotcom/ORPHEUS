@@ -1,0 +1,83 @@
+import {WIDTH,HEIGHT} from './model.mjs';
+const check=(ok,msg)=>{if(!ok)throw Error(msg);};
+const integer=Number.isSafeInteger;
+const finite=Number.isFinite;
+function layout(text,style,highlight){
+ const glyphs=Array.from(text);
+ const maxChars=Math.floor((style.maxWidth-2*style.padding-8)/(style.fontSize*1.08));
+ check(maxChars>=1,'Caption width too small');
+ const colored=new Map();
+ if(highlight!==undefined){
+  check(Array.isArray(highlight),'Invalid caption highlights');
+  for(const h of highlight){
+   check(h&&integer(h.start)&&integer(h.end)&&h.start>=0&&h.end>h.start&&h.end<=glyphs.length&&typeof h.color==='string'&&/^#[0-9a-f]{6}$/i.test(h.color),'Invalid highlight range');
+   for(let i=h.start;i<h.end;i++)colored.set(i,h.color);
+  }
+ }
+ const lines=[[]];
+ for(const [i,c] of glyphs.entries()){
+  let line=lines.at(-1);
+  if(c==='\n'){lines.push([]);continue;}
+  if(line.length>=maxChars){line=[];lines.push(line);}
+  line.push({text:c,color:colored.get(i)??style.color});
+ }
+ check(lines.length<=style.maxLines&&lines.every(l=>l.length>0),'Caption exceeds line limit or has empty line: '+text);
+ const width=Math.ceil(Math.max(...lines.map(l=>l.length))*style.fontSize*1.08+2*style.padding+8);
+ const height=lines.length*style.lineHeight+2*style.padding+8;
+ return {captionLines:lines,width,height};
+}
+export function compileCaptions(config,speech,anchor,duration,registry,ids){
+ if(config===undefined)return [];
+ check(config&&Array.isArray(config.events)&&config.styles&&typeof config.styles==='object'&&!Array.isArray(config.styles),'Invalid captions');
+ const styles=new Map(),active=new Map(),out=[];
+ for(const [actor,input] of Object.entries(config.styles)){
+  check(registry.actors.has(actor)&&input&&typeof input==='object','Unknown caption actor '+actor);
+  const s={fontSize:44,padding:14,gap:10,maxLines:2,maxStack:3,color:'#111111',background:'#ffffff',borderColor:'#39864c',radius:22,z:10,align:'center',anchorX:'left',...input};
+  s.lineHeight=s.lineHeight??Math.ceil(s.fontSize*1.35);
+  check([s.x,s.y,s.maxWidth,s.fontSize,s.padding,s.gap,s.lineHeight,s.radius].every(finite)&&s.x>=0&&s.y>=0&&s.fontSize>0&&s.padding>=0&&s.gap>=0&&s.lineHeight>=s.fontSize&&s.radius>=0&&s.maxWidth>0,'Invalid caption style '+actor);
+  check(integer(s.maxLines)&&s.maxLines>=1&&s.maxLines<=4&&integer(s.maxStack)&&s.maxStack>=1&&s.maxStack<=6&&integer(s.z)&&['left','right','center'].includes(s.anchorX),'Invalid caption limits '+actor);
+  const left=s.anchorX==='right'?s.x-s.maxWidth:s.anchorX==='center'?s.x-s.maxWidth/2:s.x;
+  check(left>=0&&left+s.maxWidth<=WIDTH&&s.y<HEIGHT,'Caption region outside screen '+actor);
+  styles.set(actor,s);active.set(actor,[]);
+ }
+ const ordered=config.events.map((e,i)=>{
+  check(e&&['REPLACE','APPEND','KEEP','CLEAR','CLEAR_ALL'].includes(e.op),'Invalid caption operation');
+  const from=anchor(e.at);
+  check(integer(from)&&from>=0&&from<duration,'Invalid caption time');
+  return {...e,from,i};
+ }).sort((a,b)=>a.from-b.from||a.i-b.i);
+ function clear(actor,at){
+  for(const l of active.get(actor)){
+   l.to=at;
+  }
+  active.set(actor,[]);
+ }
+ for(const e of ordered){
+  if(e.op==='CLEAR_ALL'){for(const actor of active.keys())clear(actor,e.from);continue;}
+  const s=styles.get(e.actor);check(s,'Unknown caption style '+e.actor);
+  if(e.op==='KEEP')continue;
+  if(e.op==='CLEAR'){clear(e.actor,e.from);continue;}
+  if(e.op==='REPLACE')clear(e.actor,e.from);
+  let text=e.text;
+  if(e.speech!==undefined){
+   check(integer(e.speech)&&speech[e.speech]?.actor===e.actor&&text===undefined,'Caption speech actor mismatch');
+   text=speech[e.speech].text;
+  }
+  check(typeof text==='string'&&text.trim()&&!/[\r\t]/.test(text),'Missing caption text');
+  const stack=active.get(e.actor);
+  check(stack.length<s.maxStack,'Caption stack limit '+e.actor);
+  const box=layout(text,s,e.highlight);
+  const y=stack.length?stack.at(-1).y+stack.at(-1).height+s.gap:s.y;
+  const x=s.anchorX==='right'?s.x-box.width:s.anchorX==='center'?s.x-box.width/2:s.x;
+  check(y+box.height<=HEIGHT&&x>=0&&x+box.width<=WIDTH,'Caption overflow '+e.actor);
+  const id='caption-event-'+e.i;check(!ids.has(id),'Duplicate caption layer '+id);ids.add(id);
+  const l={...s,...box,id,type:'text',actorId:e.actor,text,x,y,from:e.from,to:duration,order:100000+e.i};
+  stack.push(l);out.push(l);
+ }
+ const visible=out.filter(l=>l.to>l.from);
+ for(let i=0;i<visible.length;i++)for(let j=i+1;j<visible.length;j++){
+  const a=visible[i],b=visible[j];
+  check(!(a.from<b.to&&b.from<a.to&&a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height),'Overlapping captions '+a.id+' / '+b.id);
+ }
+ return visible;
+}

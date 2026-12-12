@@ -2,6 +2,7 @@ import {FPS, WIDTH, HEIGHT, CAST} from './model.mjs';
 import {roleFor} from './acting.mjs';
 import {mouthAt, blinkAt} from './motion.mjs';
 import {assetPath,compileRegistry} from './asset_registry.mjs';
+import {compileCaptions} from './captions.mjs';
 export {assetPath} from './asset_registry.mjs';
 
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -82,6 +83,7 @@ export function compileStage(plan,legacy,manifest){
   l.width*=target.width;l.height*=target.height;
   l.flip=Boolean(l.flip)!==mirror;
  }
+ layers.push(...compileCaptions(plan.captions,speech,anchor,durationInFrames,registry,ids));
  layers.sort((a,b)=>a.z-b.z||a.order-b.order);
  const used=new Set(layers.filter(l=>l.asset).map(l=>l.asset));
  return {durationInFrames,speech,layers,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};

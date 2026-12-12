@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "speech": [
+    {
+      "line": 0,
+      "actor": "zundamon",
+      "gapAfterFrames": 3
+    },
+    {
+      "line": 1,
+      "actor": "zundamon",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 2,
+      "actor": "zundamon",
+      "gapAfterFrames": 3
+    },
+    {
+      "line": 3,
+      "actor": "clerk",
+      "gapAfterFrames": 3
+    },
+    {
+      "line": 4,
+      "actor": "zundamon",
+      "gapAfterFrames": 10
+    }
+  ],
+  "layers": [
+    {
+      "id": "market",
+      "type": "image",
+      "asset": "market",
+      "fit": "cover",
+      "z": 0,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "shop",
+      "type": "image",
+      "asset": "shop",
+      "fit": "cover",
+      "z": 0,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "z-market",
+      "type": "actor",
+      "actor": "zundamon",
+      "roleLine": 0,
+      "x": 1220,
+      "y": 115,
+      "width": 700,
+      "height": 1020,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "z-shop",
+      "type": "actor",
+      "actor": "zundamon",
+      "roleLine": 2,
+      "x": 1220,
+      "y": 115,
+      "width": 700,
+      "height": 1020,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "z-react",
+      "type": "actor",
+      "actor": "zundamon",
+      "roleLine": 4,
+      "x": 1220,
+      "y": 115,
+      "width": 700,
+      "height": 1020,
+      "flip": true,
+      "blink": false,
+      "z": 2,
+      "from": {
+        "speech": 4,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "clerk",
+      "type": "actor",
+      "actor": "clerk",
+      "x": -20,
+      "y": 140,
+      "width": 690,
+      "height": 940,
+      "z": 2,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "basket",
+      "type": "image",
+      "asset": "basket",
+      "attachTo": "z-market",
+      "x": 0.64,
+      "y": 0.69,
+      "width": 0.45,
+      "height": 0.28
+    },
+    {
+      "id": "market-label",
+      "type": "text",
+      "text": "スーパー",
+      "x": 650,
+      "y": 30,
+      "width": 620,
+      "height": 80,
+      "background": "#fff",
+      "fontSize": 44,
+      "z": 4,
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "shop-label",
+      "type": "text",
+      "text": "別の店",
+      "x": 650,
+      "y": 30,
+      "width": 620,
+      "height": 80,
+      "background": "#fff",
+      "fontSize": 44,
+      "z": 4,
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      }
+    }
+  ],
+  "captions": {
+    "styles": {
+      "zundamon": {
+        "x": 1870,
+        "y": 535,
+        "maxWidth": 790,
+        "anchorX": "right",
+        "borderColor": "#39864c"
+      },
+      "clerk": {
+        "x": 40,
+        "y": 535,
+        "maxWidth": 790,
+        "anchorX": "left",
+        "borderColor": "#cc8800"
+      }
+    },
+    "events": [
+      {
+        "at": {
+          "speech": 0,
+          "edge": "start"
+        },
+        "op": "REPLACE",
+        "actor": "zundamon",
+        "speech": 0,
+        "highlight": [
+          {
+            "start": 5,
+            "end": 9,
+            "color": "#b51d1d"
+          }
+        ]
+      },
+      {
+        "at": {
+          "speech": 1,
+          "edge": "start"
+        },
+        "op": "APPEND",
+        "actor": "zundamon",
+        "speech": 1
+      },
+      {
+        "at": {
+          "speech": 2,
+          "edge": "start"
+        },
+        "op": "CLEAR_ALL"
+      },
+      {
+        "at": {
+          "speech": 2,
+          "edge": "start"
+        },
+        "op": "REPLACE",
+        "actor": "zundamon",
+        "speech": 2
+      },
+      {
+        "at": {
+          "speech": 3,
+          "edge": "start"
+        },
+        "op": "KEEP",
+        "actor": "zundamon"
+      },
+      {
+        "at": {
+          "speech": 3,
+          "edge": "start"
+        },
+        "op": "REPLACE",
+        "actor": "clerk",
+        "speech": 3
+      },
+      {
+        "at": {
+          "speech": 4,
+          "edge": "start"
+        },
+        "op": "REPLACE",
+        "actor": "zundamon",
+        "speech": 4
+      }
+    ]
+  }
+}

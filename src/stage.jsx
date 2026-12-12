@@ -11,6 +11,9 @@ function Layer({layer:l,speech,frame}){
   const key=stagePortraitKey(l,speech,frame);
   return <Img src={staticFile('generated/cast/'+key+'.png')} style={{...box,objectFit:'contain',objectPosition:'center bottom',transform:l.flip?'scaleX(-1)':undefined}}/>;
  }
+ if(l.captionLines)return <div style={{...box,display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',fontFamily:'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize,fontWeight:800,backgroundColor:l.background,border:'4px solid '+l.borderColor,borderRadius:l.radius,padding:l.padding,lineHeight:l.lineHeight+'px',whiteSpace:'pre',boxShadow:'0 3px 8px #0002'}}>
+  {l.captionLines.map((line,i)=><div key={i} style={{height:l.lineHeight,flexShrink:0}}>{line.map((g,j)=><span key={j} style={{color:g.color}}>{g.text}</span>)}</div>)}
+ </div>;
  return <div style={{...box,display:'flex',alignItems:'center',justifyContent:l.align==='left'?'flex-start':'center',textAlign:l.align??'center',fontFamily:'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize??48,fontWeight:l.fontWeight??700,color:l.color??'#111',backgroundColor:l.background??'transparent',border:l.borderColor?'4px solid '+l.borderColor:undefined,borderRadius:l.radius??0,padding:l.padding??12,lineHeight:1.35,whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{l.text}</div>;
 }
 function Stage({layers,speech,durationInFrames}){
