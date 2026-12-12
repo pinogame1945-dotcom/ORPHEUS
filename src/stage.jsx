@@ -3,10 +3,29 @@ import {AbsoluteFill,Composition,Sequence,Audio,Img,staticFile,registerRoot,useC
 import {FPS,WIDTH,HEIGHT} from './model.mjs';
 import {visibleLayers,stagePortraitKey} from './stage.mjs';
 import {trackVolume} from './audio.mjs';
+import {chartGeometry,chartNumber} from './charts.mjs';
 import {layerFx,shakeFx,activeOverlays,commentRows,radialPoints} from './effects.mjs';
 
+function Chart({chart:c,box}){
+ const g=chartGeometry(c);
+ return <svg viewBox="0 0 1000 600" style={box} fontFamily="Noto Sans CJK JP, sans-serif">
+  <rect width="1000" height="600" rx="15" fill="#ffffff"/>
+  <text x="500" y="51" fontSize="30" fontWeight="800" textAnchor="middle" fill="#17232d">{c.title}</text>
+  <text x="32" y="85" fontSize="19" fill="#475569">{c.unit}</text>
+  {g.ticks.map((t,i)=><g key={i}><line x1={g.left} x2={g.right} y1={t.y} y2={t.y} stroke="#d6dce2"/><text x={g.left-14} y={t.y+7} fontSize="20" textAnchor="end" fill="#475569">{chartNumber(t.value)}</text></g>)}
+  <line x1={g.left} x2={g.right} y1={g.bottom} y2={g.bottom} stroke="#334155" strokeWidth="2"/>
+  {c.type==='line'&&<polyline fill="none" stroke={c.color} strokeWidth="5" points={g.points.map(p=>p.x+','+p.y).join(' ')}/>}
+  {g.points.map((p,i)=><g key={i}>
+   {c.type==='bar'?<rect x={p.x-g.barWidth/2} y={p.y} width={g.barWidth} height={g.bottom-p.y} fill={c.color}/>:<circle cx={p.x} cy={p.y} r="7" fill={c.color}/>}
+   <text x={p.x} y={p.y-13} fontSize="21" fontWeight="700" textAnchor="middle" fill="#17232d">{chartNumber(p.value)}</text>
+   <text x={p.x} y="523" fontSize="19" textAnchor="middle" fill="#334155">{p.label}</text>
+  </g>)}
+  <text x="30" y="574" fontSize="18" fill="#475569">出典：{c.source}</text>
+ </svg>;
+}
 function Layer({layer:l,speech,frame}){
  const box={position:'absolute',left:l.x,top:l.y,width:l.width,height:l.height,opacity:l.opacity??1,boxSizing:'border-box'};
+ if(l.type==='chart')return <Chart chart={l.chart} box={box}/>;
  if(l.type==='solid')return <div style={{...box,backgroundColor:l.color}}/>;
  if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined}}/>;
  if(l.type==='portrait'){

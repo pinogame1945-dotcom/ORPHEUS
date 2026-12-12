@@ -25,8 +25,8 @@ test('one script produces dialogue, layouts, captions, prop, continuous music an
  assert.equal(caps(s.speech[1].from).length,2);
  assert.equal(caps(s.speech[2].from).length,1);
  const z=s.layers.find(l=>l.id==='layout-shop-right');
- assert.equal(stagePortraitKey(z,s.speech[3].from),'a-surprised-raise-eyes-closed');
- assert.equal(stagePortraitKey(z,s.speech[4].from),'a-surprised-raise-eyes-open');
+ assert.equal(stagePortraitKey(z,s.speech,s.speech[3].from),'a-surprised-raise-eyes-closed');
+ assert.equal(stagePortraitKey(z,s.speech,s.speech[4].from),'a-surprised-raise-eyes-open');
  assert.ok(stageAssets(s).includes('generated/cast/a-surprised-raise-eyes-closed.png'));
  const prop=s.layers.find(l=>l.id==='script-prop-market-0');
  assert.equal(prop.to,s.speech[2].from);

@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "layers": [],
+  "speech": [
+    {
+      "line": 0,
+      "actor": "zundamon",
+      "gapAfterFrames": 10
+    },
+    {
+      "line": 5,
+      "actor": "clerk",
+      "gapAfterFrames": 10
+    }
+  ],
+  "layoutScenes": [
+    {
+      "id": "bar",
+      "layout": "NARRATION",
+      "from": {
+        "speech": 0,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 1,
+        "edge": "start"
+      },
+      "captions": {
+        "narrator": {
+          "actor": "zundamon"
+        }
+      },
+      "media": {
+        "center": {
+          "chart": {
+            "type": "bar",
+            "title": "店舗別の在庫（仮データ）",
+            "unit": "袋",
+            "source": "ORPHEUS テスト用架空データ",
+            "values": [
+              {
+                "label": "店舗A",
+                "value": 0
+              },
+              {
+                "label": "店舗B",
+                "value": 8
+              },
+              {
+                "label": "店舗C",
+                "value": 15
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "line",
+      "layout": "NARRATION",
+      "from": {
+        "speech": 1,
+        "edge": "start"
+      },
+      "to": "end",
+      "captions": {
+        "narrator": {
+          "actor": "clerk"
+        }
+      },
+      "media": {
+        "center": {
+          "chart": {
+            "type": "line",
+            "title": "在庫の推移（仮データ）",
+            "unit": "袋",
+            "source": "ORPHEUS テスト用架空データ",
+            "values": [
+              {
+                "label": "月",
+                "value": 12
+              },
+              {
+                "label": "火",
+                "value": 8
+              },
+              {
+                "label": "水",
+                "value": 4
+              },
+              {
+                "label": "木",
+                "value": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

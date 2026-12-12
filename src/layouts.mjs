@@ -55,12 +55,13 @@ export function expandLayouts(input,speech,anchor,duration,registry){
    layers.push({id:prefix+slot,type:'actor',actor:a.actor,roleLine,...g,flip:a.flip??flip??false,blink:a.blink,lipSync:a.lipSync,eyes:a.eyes,mouth:a.mouth,acting:a.acting,z:2,...interval});
   }
   for(const [slot,m] of slots(s.media??{},p.media,'media')){
-   check(obj(m)&&((typeof m.asset==='string')!==(typeof m.text==='string')),'Media needs one asset or text');
+   check(obj(m)&&[m.asset!==undefined,m.text!==undefined,m.chart!==undefined].filter(Boolean).length===1,'Media needs one asset, text or chart');
    const g=geometry(p.media[slot],m.box);
    if(m.asset!==undefined){
     check(['evidence','image','background'].includes(registry.assets.get(m.asset)?.kind),'Unknown media asset '+m.asset);
     layers.push({id:prefix+'media-'+slot,type:'image',asset:m.asset,fit:m.fit??'contain',z:3,...g,...interval});
-   }else layers.push({id:prefix+'media-'+slot,type:'text',text:m.text,fontSize:m.fontSize??62,color:m.color??'#19232d',background:m.background??'#ffffff',radius:16,padding:24,z:3,...g,...interval});
+   }else if(m.chart!==undefined)layers.push({id:prefix+'media-'+slot,type:'chart',chart:m.chart,z:3,...g,...interval});
+   else layers.push({id:prefix+'media-'+slot,type:'text',text:m.text,fontSize:m.fontSize??62,color:m.color??'#19232d',background:m.background??'#ffffff',radius:16,padding:24,z:3,...g,...interval});
   }
   if(s.label!==undefined)layers.push({id:prefix+'label',type:'text',text:s.label,...box(560,10,800,70),fontSize:38,background:'#ffffff',z:6,...interval});
   const styles=Object.create(null);

@@ -4,6 +4,7 @@ import {mouthAt, blinkAt} from './motion.mjs';
 import {assetPath,compileRegistry} from './asset_registry.mjs';
 import {compileCaptions} from './captions.mjs';
 import {expandLayouts} from './layouts.mjs';
+import {compileChart} from './charts.mjs';
 import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
@@ -42,7 +43,7 @@ export function compileStage(plan,legacy,manifest){
   check(l&&typeof l.id==='string'&&l.id&&!ids.has(l.id),'Duplicate/missing layer id');ids.add(l.id);
   const from=anchor(l.from??0),to=anchor(l.to??'end'),z=l.z??0;
   check(int(from)&&int(to)&&from>=0&&to>from&&to<=durationInFrames&&int(z),'Invalid interval '+l.id);
-  check(['solid','image','text','portrait','actor'].includes(l.type),'Unknown layer type '+l.id);
+  check(['solid','image','text','portrait','actor','chart'].includes(l.type),'Unknown layer type '+l.id);
   const x=l.x??0,y=l.y??0,width=l.width??(l.attachTo?1:WIDTH),height=l.height??(l.attachTo?1:HEIGHT);
   check([x,y,width,height].every(Number.isFinite)&&width>0&&height>0,'Invalid geometry '+l.id);
   check(l.opacity===undefined||(Number.isFinite(l.opacity)&&l.opacity>=0&&l.opacity<=1),'Invalid opacity');
@@ -63,6 +64,7 @@ export function compileStage(plan,legacy,manifest){
    if(out.asset)check(!['music','sfx'].includes(registry.assets.get(out.asset)?.kind),'Audio asset cannot be image');
    check(out.flip===undefined||typeof out.flip==='boolean','Invalid image flip');
   }
+  if(l.type==='chart')out.chart=compileChart(l.chart);
   if(l.type==='solid')check(typeof l.color==='string'&&l.color.length>0,'Missing color');
   if(l.type==='text'){
    if(l.speech!==undefined){check(int(l.speech)&&speech[l.speech],'Invalid text speech');out.text=speech[l.speech].text;}

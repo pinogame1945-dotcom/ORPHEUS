@@ -5,6 +5,8 @@ on:
       - 'src/**'
       - 'scripts/**'
       - 'episodes/script-proof.json'
+      - 'episodes/chart-proof.json'
+      - 'test/charts.test.mjs'
       - 'assets/manifest.json'
       - 'test/script-compiler.test.mjs'
       - '.github/workflows/script-proof.yml'
@@ -68,6 +70,24 @@ jobs:
             out/script-demo.mp4
             out/script-dialogue.json
             out/script-stage.json
+            out/stage-timeline.json
+            out/stage-quality.json
+            out/stage-preview-*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Render chart prototype
+        run: |
+          rm -f out/stage-preview-*.png
+          node scripts/prepare_stage.mjs episodes/chart-proof.json assets/manifest.json
+          npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+          node scripts/verify_stage.mjs
+          cp out/stage.mp4 out/chart-demo.mp4
+      - name: Upload chart prototype
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-v0.15-chart-demo
+          path: |
+            out/chart-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
             out/stage-preview-*.png
