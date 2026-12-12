@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'src/stage*'
+      - 'src/quality.mjs'
+      - 'test/quality.test.mjs'
       - 'src/layouts.mjs'
       - 'episodes/layout-proof.json'
       - 'test/layouts.test.mjs'
@@ -90,6 +92,8 @@ jobs:
             out/stage.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7
@@ -111,6 +115,8 @@ jobs:
             out/stage.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7
@@ -129,6 +135,8 @@ jobs:
             out/caption-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7
@@ -149,6 +157,8 @@ jobs:
             out/audio-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7
@@ -167,6 +177,8 @@ jobs:
             out/effects-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7
@@ -187,6 +199,8 @@ jobs:
             out/acting-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7
@@ -205,6 +219,8 @@ jobs:
             out/layout-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7

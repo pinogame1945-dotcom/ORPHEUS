@@ -71,7 +71,7 @@ export function compileCaptions(config,speech,anchor,duration,registry,ids,prefi
   const x=s.anchorX==='right'?s.x-box.width:s.anchorX==='center'?s.x-box.width/2:s.x;
   check(y+box.height<=HEIGHT&&x>=0&&x+box.width<=WIDTH,'Caption overflow '+e.actor);
   const id=prefix+e.i;check(!ids.has(id),'Duplicate caption layer '+id);ids.add(id);
-  const l={...s,...box,id,type:'text',actorId:e.actor,text,x,y,from:e.from,to:duration,order:100000+e.i};
+  const l={...s,...box,id,type:'text',actorId:e.actor,speechRef:e.speech,text,x,y,from:e.from,to:duration,order:100000+e.i};
   stack.push(l);out.push(l);
  }
  const visible=out.filter(l=>l.to>l.from);

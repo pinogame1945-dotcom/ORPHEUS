@@ -1,12 +1,21 @@
 import {readFile,writeFile,access,mkdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
+import {inspectStage} from '../src/quality.mjs';
 import {FPS} from '../src/model.mjs';
 import {compileStage,stageAssets} from '../src/stage.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const plan=await read(process.argv[2]??'episodes/stage-proof.json');
 const manifest=process.argv[3]?await read(process.argv[3]):undefined;
 const stage=compileStage(plan,await read('out/timeline.json'),manifest);
-for(const p of stageAssets(stage))await access('public/'+p);
+const qa=inspectStage(stage);
+await mkdir('out',{recursive:true});
+for(const p of stageAssets(stage)){
+ try{await access('public/'+p);}catch{qa.issues.push({severity:'error',code:'ASSET_MISSING',subject:p,detail:'Asset file missing'});qa.errors++;}
+}
+if(qa.errors)qa.status='fail';
+await writeFile('out/stage-preflight.json',JSON.stringify(qa,null,2));
+await writeFile('out/stage-credits.json',JSON.stringify(qa.credits,null,2));
+if(qa.errors)throw Error('Stage preflight failed: '+qa.issues.filter(i=>i.severity==='error').map(i=>i.code+':'+i.subject).join(', '));
 await mkdir('public/generated',{recursive:true});
 for(const t of stage.audioTracks){
  const input='public/'+t.src,output='public/'+t.renderSrc,seconds=(t.to-t.from)/FPS;

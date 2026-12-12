@@ -102,7 +102,8 @@ export function compileStage(plan,legacy,manifest){
  const effects=compileEffects(plan.effects,layers,anchor,durationInFrames,ids);
  const audioTracks=compileAudio(plan.audio,registry,anchor,durationInFrames);
  const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
- return {durationInFrames,speech,layers,audioTracks,effects,layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
+ for(const l of layers.filter(l=>l.type==='image'&&!l.asset))for(const a of registry.assets.values())if(a.path===l.src)used.add(a.id);
+ return {durationInFrames,speech,layers,audioTracks,effects,layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path})=>({id,source,license,credit,path}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);

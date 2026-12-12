@@ -7,6 +7,7 @@ on:
       - 'episodes/script-proof.json'
       - 'episodes/chart-proof.json'
       - 'test/charts.test.mjs'
+      - 'test/quality.test.mjs'
       - 'assets/manifest.json'
       - 'test/script-compiler.test.mjs'
       - '.github/workflows/script-proof.yml'
@@ -72,6 +73,8 @@ jobs:
             out/script-stage.json
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
           retention-days: 7
@@ -90,8 +93,21 @@ jobs:
             out/chart-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
             out/stage-preview-*.png
           if-no-files-found: error
+          retention-days: 7
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-quality-diagnostics
+          path: |
+            out/stage-preflight.json
+            out/stage-quality.json
+            out/stage-credits.json
+          if-no-files-found: ignore
           retention-days: 7
       - name: VOICEVOX diagnostics
         if: failure()
