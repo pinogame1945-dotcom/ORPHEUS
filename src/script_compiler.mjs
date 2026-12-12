@@ -1,3 +1,4 @@
+import {expandPerformances} from './performance.mjs';
 import {compileRegistry} from './asset_registry.mjs';
 import {validateEpisode} from './model.mjs';
 import {PRESETS} from './layouts.mjs';
@@ -29,6 +30,7 @@ export function compileScript(script,manifest){
  keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio'],'script');
  check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=40,'Invalid script version/scenes');
  const registry=compileRegistry(manifest);
+ script=expandPerformances(script,registry);
  const episode={title:script.title,scenes:[]},plan={version:1,speech:[],layers:[],layoutScenes:[],audio:[],effects:[]};
  const names=new Set(),beds=[];
  for(const s of script.scenes){

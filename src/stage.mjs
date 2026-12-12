@@ -86,7 +86,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
  for(const l of layers){
   if(l.attachTo===undefined)continue;
   const target=byId.get(l.attachTo),input=plan.layers[l.order];
-  check(l.type==='image'&&registry.assets.get(l.asset)?.kind==='prop'&&target&&target!==l&&target.attachTo===undefined&&(target.type==='portrait'||target.actorId),'Invalid prop attachment '+l.id);
+  check(l.type==='image'&&(registry.assets.get(l.asset)?.kind==='prop'||l.anchor!==undefined&&registry.assets.get(l.asset)?.kind==='image')&&target&&target!==l&&target.attachTo===undefined&&(target.type==='portrait'||target.actorId),'Invalid prop attachment '+l.id);
   check(l.width<=3&&l.height<=3&&Math.abs(l.x)<=3&&Math.abs(l.y)<=3,'Invalid relative prop geometry '+l.id);
   if(input.from===undefined)l.from=target.from;
   if(input.to===undefined)l.to=target.to;

@@ -66,9 +66,11 @@ function Stage({layers,speech,audioTracks=[],effects=[],cameras=[]}){
     return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:f.opacity,transform:`translate(${f.x}px,${f.y}px) scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill></AbsoluteFill>;
    })}
   </AbsoluteFill>
-  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
-  {speech.map((s,i)=><Sequence key={i} from={s.from} durationInFrames={s.to-s.from} layout="none"><Audio src={staticFile(s.audio)} volume={s.gain??1}/></Sequence>)}
+  <StageAudio speech={speech} audioTracks={audioTracks}/>
  </AbsoluteFill>;
 }
-function Root(){return <Composition id="ORPHEUSStage" component={Stage} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,layers:[],speech:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/>;}
+function StageAudio({speech=[],audioTracks=[]}){return <>  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
+  {speech.map((s,i)=><Sequence key={i} from={s.from} durationInFrames={s.to-s.from} layout="none"><Audio src={staticFile(s.audio)} volume={s.gain??1}/></Sequence>)}
+ </>;}
+function Root(){return <><Composition id="ORPHEUSStage" component={Stage} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,layers:[],speech:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/><Composition id="ORPHEUSAudio" component={StageAudio} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,speech:[],audioTracks:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/></>;}
 registerRoot(Root);

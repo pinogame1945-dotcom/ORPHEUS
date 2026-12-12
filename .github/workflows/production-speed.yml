@@ -58,12 +58,23 @@ jobs:
       - name: Render fast preview
         run: |
           python3 scripts/generate_audio_fixtures.py
-          node --input-type=module -e "import fs from 'node:fs'; const p='episodes/script-proof.json'; const s=JSON.parse(fs.readFileSync(p)); s.scenes[0].dialogue[0].camera={shot:'BUST',target:'right'}; s.scenes[0].props[0].anchor='HEAD'; s.scenes[0].props[0].x=.1; s.scenes[0].props[0].y=-.08; fs.writeFileSync('out/camera-script.json',JSON.stringify(s));"
+          node --input-type=module -e "import fs from 'node:fs'; const p='episodes/script-proof.json'; const s=JSON.parse(fs.readFileSync(p)); s.scenes[0].dialogue[0].performance='IDEA'; s.scenes[0].dialogue[0].camera={shot:'BUST',target:'right'}; s.scenes[0].props[0].anchor='HEAD'; s.scenes[0].props[0].x=.1; s.scenes[0].props[0].y=-.08; fs.writeFileSync('out/camera-script.json',JSON.stringify(s));"
           node scripts/compile_script.mjs out/camera-script.json
           node scripts/prepare_stage.mjs out/script-stage.json assets/manifest.json
           npm run previewStage
           ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of json out/stage-preview.mp4
           cat out/preview-metrics.json
+      - name: Benchmark differential preview
+        run: |
+          npm run diffPreview
+          cp out/diff-metrics.json out/diff-cold-metrics.json
+          npm run diffPreview
+          cp out/diff-metrics.json out/diff-warm-metrics.json
+          node -e "const m=require('./out/diff-warm-metrics.json');if(m.rendered||!m.audioHit)process.exit(1)"
+          node --input-type=module -e "import fs from 'node:fs';const p='out/stage-timeline.json',t=JSON.parse(fs.readFileSync(p));const last=t.layoutScenes.at(-1);const l=t.layers.find(l=>l.type==='text'&&l.from>=last.from);l.color='#d11111';fs.writeFileSync(p,JSON.stringify(t))"
+          npm run diffPreview
+          cp out/diff-metrics.json out/diff-edit-metrics.json
+          node -e "const m=require('./out/diff-edit-metrics.json');if(m.rendered!==1||!m.audioHit)process.exit(1)"
       - name: Upload performance evidence
         uses: actions/upload-artifact@v4
         with:
@@ -73,5 +84,6 @@ jobs:
             out/cold-cast-report.json
             out/cast-report.json
             out/stage-preview.mp4
+            out/stage-diff-preview.mp4
           if-no-files-found: error
           retention-days: 7
