@@ -1,0 +1,19 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compileCaptions} from '../src/captions.mjs';
+const registry={actors:new Map([['a',{}],['b',{}]])};
+const styles={a:{presentation:'popBox',x:80,y:750,maxWidth:1200,maxStack:2,borderColor:'#72b74d'},b:{presentation:'popBox',x:80,y:750,maxWidth:1200,borderColor:'#e45c94'}};
+const event=(at,actor,op,text)=>({at,actor,op,text});
+test('popBox fits text width, stacks individual boxes, and changes speaker border',()=>{
+ const events=[event(0,'a','REPLACE','完璧なのだ！'),event(10,'a','APPEND','全部止めるのだ！'),event(20,'a','CLEAR'),event(20,'b','REPLACE','話を聞きなさい！')];
+ const [a,b,c]=compileCaptions({styles,events},[],x=>x,30,registry,new Set());
+ assert.equal(a.fontPreset,'roundedBlack');assert.equal(a.borderWidth,7);assert.equal(a.color,'#111111');
+ assert.equal(a.x,b.x);assert.ok(b.width>a.width);assert.equal(b.y,a.y+a.height+a.gap);
+ assert.equal(a.to,20);assert.equal(b.to,20);assert.equal(c.borderColor,'#e45c94');
+ assert.equal(c.y,a.y);assert.equal(c.presentation,'popBox');
+});
+test('popBox rejects invalid border width and font preset',()=>{
+ for(const override of [{borderWidth:99},{fontPreset:'unknown'}]){
+  assert.throws(()=>compileCaptions({styles:{a:{...styles.a,...override}},events:[event(0,'a','REPLACE','テスト')]},[],x=>x,30,registry,new Set()));
+ }
+});
