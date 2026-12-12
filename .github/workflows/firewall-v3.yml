@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   render:
-    if: github.ref == 'refs/heads/demo/firewall-v3'
+    if: github.ref == 'refs/heads/demo/firewall-v3' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
