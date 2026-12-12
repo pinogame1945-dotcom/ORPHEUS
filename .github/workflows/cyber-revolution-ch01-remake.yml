@@ -44,6 +44,7 @@ jobs:
           python3 scripts/import_asset_packs.py
           python3 episodes/cyber-revolution-2026/prepare-remake.py
           node scripts/compile_script.mjs out/chapter01-remake-prepared.json assets-local/library-manifest.json
+          node episodes/cyber-revolution-2026/preflight-remake.mjs
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
       - name: Start VOICEVOX
         run: |

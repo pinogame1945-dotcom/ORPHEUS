@@ -486,22 +486,50 @@
           "gain": 0.88
         }
       ],
-      "backgroundColor": "#111c2a"
+      "backgroundColor": "#111c2a",
+      "media": {
+        "center": {
+          "text": "何かがおかしい",
+          "box": {
+            "x": 120,
+            "y": 430,
+            "width": 1680,
+            "height": 180
+          },
+          "fontSize": 112,
+          "color": "#ffffff",
+          "background": "transparent"
+        }
+      }
     },
     {
       "id": "annual-counts",
-      "layout": "EVIDENCE_WIDE",
+      "layout": "DIALOGUE_WAIST",
       "background": "bg-blue-analysis-studio-20261213",
       "actors": {
         "left": {
           "actor": "metan",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 0,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         },
         "right": {
           "actor": "zundamon",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 1560,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         }
       },
       "captionStyles": {
@@ -670,18 +698,32 @@
     },
     {
       "id": "monthly-counts",
-      "layout": "EVIDENCE_WIDE",
+      "layout": "DIALOGUE_WAIST",
       "background": "bg-blue-analysis-studio-20261213",
       "actors": {
         "left": {
           "actor": "metan",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 0,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         },
         "right": {
           "actor": "zundamon",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 1560,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         }
       },
       "captionStyles": {
@@ -881,18 +923,32 @@
     },
     {
       "id": "dates",
-      "layout": "EVIDENCE_WIDE",
+      "layout": "DIALOGUE_WAIST",
       "background": "bg-blue-analysis-studio-20261213",
       "actors": {
         "left": {
           "actor": "metan",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 0,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         },
         "right": {
           "actor": "zundamon",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 1560,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         }
       },
       "captionStyles": {
@@ -1061,18 +1117,32 @@
     },
     {
       "id": "usual-explanation",
-      "layout": "EVIDENCE_WIDE",
+      "layout": "DIALOGUE_WAIST",
       "background": "bg-office-day-01",
       "actors": {
         "left": {
           "actor": "metan",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 0,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         },
         "right": {
           "actor": "zundamon",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 1560,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         }
       },
       "captionStyles": {
@@ -1253,18 +1323,32 @@
     },
     {
       "id": "not-ransomware",
-      "layout": "EVIDENCE_WIDE",
+      "layout": "DIALOGUE_WAIST",
       "background": "bg-security-room-01",
       "actors": {
         "left": {
           "actor": "metan",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 0,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         },
         "right": {
           "actor": "zundamon",
           "emotion": "normal",
-          "pose": "neutral"
+          "pose": "neutral",
+          "box": {
+            "x": 1560,
+            "y": 700,
+            "width": 360,
+            "height": 380
+          },
+          "framing": "SMALL_GUIDE"
         }
       },
       "captionStyles": {
@@ -1628,7 +1712,21 @@
           "gapFrames": 9,
           "gain": 0.88
         }
-      ]
+      ],
+      "media": {
+        "center": {
+          "text": "変わり始めた攻撃の形",
+          "box": {
+            "x": 120,
+            "y": 430,
+            "width": 1680,
+            "height": 180
+          },
+          "fontSize": 112,
+          "color": "#ffffff",
+          "background": "transparent"
+        }
+      }
     }
   ],
   "extraLayers": [
@@ -1799,32 +1897,6 @@
       "z": 4
     },
     {
-      "id": "chapter-one-title",
-      "type": "text",
-      "from": {
-        "speech": 10,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 11,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "何かがおかしい",
-      "x": 120,
-      "y": 430,
-      "width": 1680,
-      "height": 180,
-      "fontSize": 112,
-      "color": "#ffffff",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 4
-    },
-    {
       "id": "joke-globe",
       "type": "image",
       "from": {
@@ -1861,28 +1933,6 @@
       "height": 130,
       "fontSize": 80,
       "color": "#f4f6fa",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 4
-    },
-    {
-      "id": "chapter-two-title",
-      "type": "text",
-      "from": {
-        "speech": 61,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": "end",
-      "text": "変わり始めた攻撃の形",
-      "x": 120,
-      "y": 430,
-      "width": 1680,
-      "height": 180,
-      "fontSize": 112,
-      "color": "#ffffff",
       "background": "transparent",
       "align": "center",
       "radius": 16,
@@ -3608,7 +3658,7 @@
     {
       "id": "chapter-one-fade",
       "type": "fade",
-      "target": "chapter-one-title",
+      "target": "layout-chapter-media-center",
       "from": {
         "speech": 10,
         "edge": "start",
@@ -3625,7 +3675,7 @@
     {
       "id": "chapter-two-fade",
       "type": "fade",
-      "target": "chapter-two-title",
+      "target": "layout-next-chapter-media-center",
       "from": {
         "speech": 61,
         "edge": "start",
