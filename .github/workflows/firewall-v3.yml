@@ -1,42 +1,46 @@
 name: ORPHEUS firewall V3 public render
 on:
-  push:
-    branches: ['demo/firewall-v3']
   workflow_dispatch:
+    inputs:
+      publish_approved:
+        description: 'I approve public distribution of the completed video and credits for these assets'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 jobs:
   render:
-    if: github.ref == 'refs/heads/demo/firewall-v3' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    if: github.ref == 'refs/heads/main' && (github.event.repository.private || inputs.publish_approved == true)
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Cache public dependencies only
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.npm
-            ~/.cache/pip
-          key: orpheus-deps-${{ runner.os }}-${{ runner.arch }}-node22-psdtools1.10.8-${{ hashFiles('package.json') }}
-      - name: Regression and dependencies
-        run: |
-          npm test
-          sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
-          npm install --no-audit --no-fund
-          python3 -m venv /tmp/orpheus-cast-venv
-          /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
       - name: Retrieve authorized asset packs
         env:
           ORPHEUS_ASSETS_TOKEN: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
         run: |
           python3 scripts/sync_asset_packs.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Cache public dependencies only
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/pip
+          key: orpheus-deps-${{ runner.os }}-${{ runner.arch }}-node22-psdtools1.10.8-${{ hashFiles('package-lock.json') }}
+      - name: Regression and dependencies
+        run: |
+          npm test
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m venv /tmp/orpheus-cast-venv
+          /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
       - name: Prepare scene and portraits
         run: |
           python3 scripts/import_asset_packs.py
@@ -45,7 +49,7 @@ jobs:
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
       - name: Start VOICEVOX
         run: |
-          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine@sha256:5bab72a79a45f2ad899a531200042800e149670d3b2ad7a5a1d66e5671ddfd3b
           for i in $(seq 1 120); do
             if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
             sleep 3
@@ -67,7 +71,7 @@ jobs:
           printf '{"renderSeconds":%d,"verifySeconds":%d}\n' "$render" "$verify" > out/render-metrics.json
           cp out/stage.mp4 out/firewall-v3.mp4
       - name: Upload combined video and reports only
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ORPHEUS-firewall-v3
           path: |
@@ -80,7 +84,7 @@ jobs:
           retention-days: 7
       - name: Failure diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: firewall-v3-diagnostics
           path: |
