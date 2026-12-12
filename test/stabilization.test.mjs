@@ -34,3 +34,12 @@ test('M-2 bounded argument expansion rejects exponential cloning before allocati
  const deep='x'.repeat(8000001);
  assert.throws(()=>expandSceneTemplates({sceneTemplates:{T:{params:['x'],body:{label:{$arg:'x'}}}},scenes:[{template:'T',args:{x:deep}}]}),/expansion limit/);
 });
+
+test('M-3 looping media spans a long scene without allocating repeated frames',()=>{
+ const legacy={scenes:[{speaker:'a',text:'x',audio:'generated/line-0.wav',audioFrames:3900,mouth:[]}]};
+ const manifest={version:1,actors:[],assets:[{id:'clip',kind:'video',path:'fixture/clip.mp4',duration:10,hasAudio:false,source:'test',license:'test',credit:'test'}]};
+ const plan={version:1,speech:[{line:0}],layers:[{id:'clip',type:'media',asset:'clip',media:{loop:true}}]};
+ const t=compileStage(plan,legacy,manifest);
+ assert.equal(t.layers[0].to,3900);assert.equal(t.layers[0].media.cycleFrames,300);
+ plan.layers[0].media.loop=false;assert.throws(()=>compileStage(plan,legacy,manifest),/120s nonloop/);
+});

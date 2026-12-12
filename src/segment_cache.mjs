@@ -24,4 +24,4 @@ export function visualInputs(t,r){
  const normalize=x=>{const {order,...rest}=x;return order===undefined?rest:{...rest,order:rank.get(x)};};
  return {range:r,graphMode:graphMode(t.layers),layers:layers.map(normalize),effects:effects.map(normalize),speech,visualEffects:(t.visualEffects??[]).filter(e=>intersects(e,r)),cameras:(t.cameras??[]).filter(c=>intersects(c,r)),motionTracks:(t.motionTracks??[]).filter(m=>intersects(m,r)&&(m.target==='@camera'||ids.has(m.target)))};
 }
-export function audioInputs(t){return {durationInFrames:t.durationInFrames,speech:t.speech.map(({mouth,text,...s})=>s),audioTracks:t.audioTracks??[],mediaAudio:(t.layers??[]).filter(l=>l.type==='media'&&l.mediaAudio).map(l=>({id:l.id,from:l.from,to:l.to,src:l.mediaAudio,gain:l.media.volume}))};}
+export function audioInputs(t){return {durationInFrames:t.durationInFrames,speech:t.speech.map(({mouth,text,...s})=>s),audioTracks:t.audioTracks??[],mediaAudio:(t.layers??[]).filter(l=>l.type==='media'&&l.mediaAudio).map(l=>({id:l.id,from:l.from,to:l.to,src:l.mediaAudio,gain:l.media.volume,loop:l.media.loop,cycleFrames:l.media.cycleFrames}))};}

@@ -13,7 +13,7 @@ export function compileMedia(layer,registry){
  check(num(start,0,a.duration)&&num(end,0,a.duration+.001)&&end>start&&num(speed,.5,2),'Invalid media trim or speed '+layer.id);
  check([loop,reverse,alpha].every(v=>typeof v==='boolean')&&num(volume,0,1),'Invalid media flags '+layer.id);
  const cycleFrames=Math.max(1,Math.round((end-start)/speed*30));
- check(cycleFrames<=1800&&layer.to-layer.from<=3600,'Media exceeds 60s cycle / 120s layer; split source');
+ check(cycleFrames<=1800&&(loop||layer.to-layer.from<=3600),'Media exceeds 60s cycle / 120s nonloop layer; split source');
  check(!reverse||end-start<=10,'Reverse limited to 10 seconds of source');
  check(!volume||a.kind==='video'&&a.hasAudio===true,'Media audio requested but source has no audio');
  const key=m.key;

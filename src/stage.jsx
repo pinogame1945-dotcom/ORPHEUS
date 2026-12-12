@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill,Composition,Sequence,Audio,Img,OffthreadVideo,staticFile,registerRoot,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,Composition,Sequence,Loop,Audio,Img,OffthreadVideo,staticFile,registerRoot,useCurrentFrame} from 'remotion';
 import {cameraAt} from './camera.mjs';
 import {motionAt} from './keyframes.mjs';
 import {mediaFrame} from './media.mjs';
@@ -42,7 +42,8 @@ function Layer({layer:l,speech,frame}){
   const mask=l.media.mask,style={...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined,...(mask?{clipPath:'inset('+['top','right','bottom','left'].map(k=>(mask[k]??0)+'%').join(' ')+')'}:{})};
   if(l.frameSources)return <Img src={staticFile(l.frameSources[mediaFrame(l,frame)])} style={style}/>;
   if(!l.renderSrc)throw Error('Media not prepared: '+l.id);
-  return <Sequence from={l.from} durationInFrames={l.to-l.from} layout="none"><OffthreadVideo muted src={staticFile(l.renderSrc)} style={style}/></Sequence>;
+  const video=<OffthreadVideo muted src={staticFile(l.renderSrc)} style={style}/>;
+  return <Sequence from={l.from} durationInFrames={l.to-l.from} layout="none">{l.media.loop?<Loop durationInFrames={l.media.cycleFrames} layout="none">{video}</Loop>:video}</Sequence>;
  }
  if(l.type==='portrait'){
   const key=stagePortraitKey(l,speech,frame);
@@ -114,7 +115,7 @@ function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=
   <StageAudio speech={speech} audioTracks={audioTracks} layers={layers}/>
  </AbsoluteFill>;
 }
-function StageAudio({speech=[],audioTracks=[],layers=[]}){const media=layers.filter(l=>l.type==='media'&&l.mediaAudio);return <>{media.map(l=><Sequence key={'media-'+l.id} from={l.from} durationInFrames={l.to-l.from} layout="none"><Audio src={staticFile(l.mediaAudio)} volume={l.media.volume}/></Sequence>)}  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
+function StageAudio({speech=[],audioTracks=[],layers=[]}){const media=layers.filter(l=>l.type==='media'&&l.mediaAudio);return <>{media.map(l=><Sequence key={'media-'+l.id} from={l.from} durationInFrames={l.to-l.from} layout="none">{l.media.loop?<Loop durationInFrames={l.media.cycleFrames} layout="none"><Audio src={staticFile(l.mediaAudio)} volume={l.media.volume}/></Loop>:<Audio src={staticFile(l.mediaAudio)} volume={l.media.volume}/>}</Sequence>)}  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
   {speech.map((s,i)=><Sequence key={i} from={s.from} durationInFrames={s.to-s.from} layout="none"><Audio src={staticFile(s.audio)} volume={s.gain??1}/></Sequence>)}
  </>;}
 function Root(){return <><Composition id="ORPHEUSStage" component={Stage} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,layers:[],speech:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/><Composition id="ORPHEUSAudio" component={StageAudio} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,speech:[],audioTracks:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/></>;}

@@ -4,10 +4,12 @@ import {FPS} from '../src/model.mjs';
 import {inspectStage,inspectMedia,parseVolume,parseSilence} from '../src/quality.mjs';
 const t=JSON.parse(await readFile('out/stage-timeline.json','utf8')),file='out/stage.mp4';
 const qa=inspectStage(t);
+const timeout=Math.max(120000,Math.ceil(t.durationInFrames/FPS*2+60)*1000);
+const pick=(items,max)=>items.length<=max?items: Array.from({length:max},(_,i)=>items[Math.round(i*(items.length-1)/(max-1))]);
 const add=(severity,code,subject,detail)=>qa.issues.push({severity,code,subject,detail});
-const run=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8',maxBuffer:8*1024*1024,timeout:120000});
+const run=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8',maxBuffer:8*1024*1024,timeout});
 const analyze=(path,extra=[])=>{
- const p=spawnSync('ffmpeg',['-nostdin','-hide_banner','-i',path,'-map','0:a:0','-vn','-af',extra.length?extra.join(','):'volumedetect','-f','null','-'],{encoding:'utf8',maxBuffer:8*1024*1024,timeout:120000});
+ const p=spawnSync('ffmpeg',['-nostdin','-hide_banner','-i',path,'-map','0:a:0','-vn','-af',extra.length?extra.join(','):'volumedetect','-f','null','-'],{encoding:'utf8',maxBuffer:8*1024*1024,timeout});
  if(p.status!==0)throw Error('Audio analysis failed: '+path);
  return p.stderr;
 };
@@ -15,7 +17,7 @@ let meta,peak=0,fullScale=0,mix=null,silences=[],speechLevels=[],musicLevels=[],
 try{
  meta=JSON.parse(run('ffprobe',['-v','error','-show_streams','-show_format','-of','json',file]));
  qa.issues.push(...inspectMedia(meta,t.durationInFrames));
- execFileSync('ffmpeg',['-nostdin','-v','error','-xerror','-i',file,'-f','null','-'],{timeout:120000});
+ execFileSync('ffmpeg',['-nostdin','-v','error','-xerror','-i',file,'-f','null','-'],{timeout});
  // Full-rate peak and mean measured on all channels, not a downmixed 8 kHz stream.
  const mixLog=analyze(file,['silencedetect=noise=-45dB:d=1.5','volumedetect']);
  mix=parseVolume(mixLog);
@@ -24,7 +26,7 @@ try{
  if(mix.maxDb!==null&&mix.maxDb>=-.1)add('warning','MIX_NEAR_FULL_SCALE','output','Peak '+mix.maxDb+' dBFS; sample-peak estimate only');
  for(const s of silences)add('warning','MIX_SILENCE','output',s.from.toFixed(2)+'–'+s.to.toFixed(2)+' s');
  // Preserve prior sampled-PCM metrics for compatibility, bounded to one hour.
- const levels=execFileSync('ffmpeg',['-v','error','-i',file,'-vn','-ac','1','-ar','8000','-f','s16le','pipe:1'],{maxBuffer:64*1024*1024,timeout:120000});
+ const levels=execFileSync('ffmpeg',['-v','error','-i',file,'-vn','-ac','1','-ar','8000','-f','s16le','pipe:1'],{maxBuffer:64*1024*1024,timeout});
  for(let i=0;i+1<levels.length;i+=2){const level=Math.abs(levels.readInt16LE(i));peak=Math.max(peak,level);if(level>=32767)fullScale++;}
  if(t.audioTracks?.length&&fullScale)add('error','PCM_FULL_SCALE','output','Downmixed PCM hits full scale');
  const cache=new Map();
@@ -46,13 +48,13 @@ try{
    if(voice!==null&&estimate>voice-8)add('warning','MUSIC_VOICE_BALANCE',a.id,'Estimated voice/music margin under 8 dB at speech '+i);
   }
  }
- for(const [i,s] of t.speech.entries()){
+ for(const [i,s] of pick([...t.speech.entries()],24)){
   const frame=s.from+Math.floor((s.to-s.from)/2);
   const path='out/stage-preview-'+i+'.png';
   execFileSync('ffmpeg',['-v','error','-y','-ss',String(frame/FPS),'-i',file,'-frames:v','1','-vf','scale=960:540',path],{timeout:30000});
   previews.push({frame,path});
  }
- for(const [i,s] of (t.layoutScenes??[]).entries()){
+ for(const [i,s] of pick([...(t.layoutScenes??[]).entries()],24)){
   const frame=s.from+Math.floor((s.to-s.from)/2);
   const path='out/stage-preview-scene-'+i+'.png';
   execFileSync('ffmpeg',['-v','error','-y','-ss',String(frame/FPS),'-i',file,'-frames:v','1','-vf','scale=960:540',path],{timeout:30000});
