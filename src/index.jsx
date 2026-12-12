@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill,Composition,Sequence,Audio,staticFile,registerRoot,useCurrentFrame,interpolate} from 'remotion';
-import {FPS,WIDTH,HEIGHT,VOICES} from './model.mjs';
+import {FPS,WIDTH,HEIGHT,VOICES,visibleCast} from './model.mjs';
 import {Character,palette} from './portrait.jsx';
 const chapters=['intro','network','rules','limits','summary'];
 const copy={
@@ -34,7 +34,7 @@ function Diagram({visual,frame}){
 function Scene({scene,title,credits,number,total,totalFrames}){
  const frame=useCurrentFrame(),global=scene.start+frame;
  const enter=interpolate(frame,[0,10],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
- const color=palette[scene.speaker], info=copy[scene.visual],chapter=chapters.indexOf(scene.visual);
+ const color=palette[scene.speaker]??'#e6c783', cast=visibleCast(scene), info=copy[scene.visual],chapter=chapters.indexOf(scene.visual);
  return <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 15%, #233d60 0%, #0d192c 69%, #080e1b 100%)',color:'#eaf2ff',fontFamily:'Noto Sans CJK JP, sans-serif',overflow:'hidden'}}>
   <AbsoluteFill style={{backgroundImage:'linear-gradient(#8ec6ff0b 1px, transparent 1px),linear-gradient(90deg,#8ec6ff0b 1px, transparent 1px)',backgroundSize:'64px 64px',transform:'translateY('+((global/4)%64)+'px)',pointerEvents:'none'}}/>
   <div style={{position:'absolute',top:0,left:0,height:7,width:1920*Math.min(1,(global+1)/totalFrames),background:'linear-gradient(90deg,#83db91,#8ec6ff,#f59cc7)'}}/>
@@ -46,16 +46,16 @@ function Scene({scene,title,credits,number,total,totalFrames}){
   <div style={{position:'absolute',top:159,left:65,right:65,display:'flex',gap:10}}>
    {['導入','仕組み','ルール','限界','まとめ'].map((s,i)=><div key={s} style={{flex:1,textAlign:'center',fontSize:24,padding:'8px 0',borderBottom:'4px solid '+(i===chapter?color:i<chapter?'#7496b6':'#30435b'),color:i===chapter?'#fff':'#8ca6c2',fontWeight:i===chapter?800:500}}>{s}</div>)}
   </div>
-  <div style={{position:'absolute',top:235,left:385,width:1150,height:495,border:'1px solid #56789c',borderRadius:26,background:'linear-gradient(145deg,#182d47,#0c1c30)',boxShadow:'0 16px 48px #0006',padding:'25px 40px',boxSizing:'border-box',opacity:.72+.28*enter,transform:'translateY('+((1-enter)*8)+'px)'}}>
+  <div style={{position:'absolute',top:235,left:cast.length?385:100,width:cast.length?1150:1720,height:495,border:'1px solid #56789c',borderRadius:26,background:'linear-gradient(145deg,#182d47,#0c1c30)',boxShadow:'0 16px 48px #0006',padding:'25px 40px',boxSizing:'border-box',opacity:.72+.28*enter,transform:'translateY('+((1-enter)*8)+'px)'}}>
    <div style={{fontSize:23,fontWeight:700,letterSpacing:3,color:color}}>{info[0]}</div>
    <div style={{fontSize:55,fontWeight:800,marginTop:6}}>{info[1]}</div>
    <div style={{fontSize:27,color:'#a8c4de',marginTop:7}}>{info[2]}</div>
    <div style={{height:300,marginTop:12}}><Diagram visual={scene.visual} frame={frame}/></div>
   </div>
-  <div style={{position:'absolute',left:32,top:284}}><Character speaker="a" scene={scene} frame={frame}/></div>
-  <div style={{position:'absolute',right:32,top:284}}><Character speaker="b" scene={scene} frame={frame}/></div>
+  {cast.includes("a")&&<div style={{position:'absolute',left:32,top:284}}><Character speaker="a" scene={scene} frame={frame}/></div>}
+  {cast.includes("b")&&<div style={{position:'absolute',right:32,top:284}}><Character speaker="b" scene={scene} frame={frame}/></div>}
   <div style={{position:'absolute',left:65,right:65,top:752,height:245,background:'#0a1426f5',border:'2px solid '+color,borderRadius:24,padding:'18px 42px',boxSizing:'border-box',boxShadow:'0 10px 30px #0005'}}>
-   <div style={{display:'flex',alignItems:'center',gap:12,fontSize:27,fontWeight:800,color}}><span style={{width:12,height:12,borderRadius:12,background:color}}/>{VOICES[scene.speaker].name}<span style={{fontSize:20,color:'#819bb6',fontWeight:500}}>{scene.speaker==='a'?'聞き手':'解説役'}</span></div>
+   <div style={{display:'flex',alignItems:'center',gap:12,fontSize:27,fontWeight:800,color}}><span style={{width:12,height:12,borderRadius:12,background:color}}/>{scene.speakerName??VOICES[scene.speaker].name}<span style={{fontSize:20,color:'#819bb6',fontWeight:500}}>{VOICES[scene.speaker].role}</span></div>
    <div style={{height:161,display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',fontSize:57,lineHeight:1.26,fontWeight:800,color:'#f8fbff'}}>
     {scene.lines.map((line,i)=><div key={i} style={{whiteSpace:'nowrap'}}>{line}</div>)}
    </div>
@@ -68,5 +68,5 @@ function Scene({scene,title,credits,number,total,totalFrames}){
 function Video({title,scenes,credits,durationInFrames}){
  return <AbsoluteFill>{scenes.map((scene,i)=><Sequence key={i} from={scene.start} durationInFrames={scene.frames}><Scene scene={scene} title={title} credits={credits} number={i} total={scenes.length} totalFrames={durationInFrames}/></Sequence>)}</AbsoluteFill>;
 }
-function Root(){return <Composition id="ORPHEUS" component={Video} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{title:'ORPHEUS',scenes:[],durationInFrames:1,credits:Object.values(VOICES).map(v=>v.credit)}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/>;}
+function Root(){return <Composition id="ORPHEUS" component={Video} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{title:'ORPHEUS',scenes:[],durationInFrames:1,credits:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/>;}
 registerRoot(Root);

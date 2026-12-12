@@ -2,7 +2,7 @@ import {readFile,writeFile,stat} from 'node:fs/promises';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {portraitState} from '../src/acting.mjs';
-import {FPS,WIDTH,HEIGHT} from '../src/model.mjs';
+import {FPS,WIDTH,HEIGHT,VOICES,visibleCast} from '../src/model.mjs';
 const t=JSON.parse(await readFile('out/timeline.json','utf8')),path='out/demo.mp4';
 const meta=JSON.parse(execFileSync('ffprobe',['-v','error','-show_format','-show_streams','-of','json',path],{encoding:'utf8'}));
 const video=meta.streams.find(s=>s.codec_type==='video'),audio=meta.streams.find(s=>s.codec_type==='audio');
@@ -17,7 +17,7 @@ let start=0;
 for(const s of t.scenes){
  assert(s.start===start&&s.frames>s.audioFrames&&s.lines.length<=2&&s.lines.every(l=>Array.from(l).length<=23),'Invalid timeline/subtitle bounds');
  assert(Array.isArray(s.mouth)&&s.mouth.length===s.audioFrames&&s.mouth.every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&s.mouth.some(v=>v>0.1),'Invalid mouth envelope');
- for(const speaker of ['a','b']){
+ for(const speaker of visibleCast(s)){
   for(let f=0;f<s.frames;f++){
    const state=portraitState(s,speaker,f),entry=cast[speaker]?.variants?.[state.key];
    assert(entry,'Missing portrait variant: '+state.key);
@@ -47,5 +47,5 @@ for(const speaker of ['a','b']){
  const variants=Object.values(cast[speaker].variants);
  assert(variants.length>0&&variants.every(v=>JSON.stringify(v.size)===JSON.stringify(variants[0].size)),'Cast image geometry mismatch');
 }
-const result={castVariantsUsed:used.size,status:'pass',durationSeconds:Number(meta.format.duration),width:video.width,height:video.height,fps:FPS,bytes:(await stat(path)).size,sceneCount:t.scenes.length};
+const result={speechEngines:[...new Set(t.scenes.map(s=>VOICES[s.speaker].engine))],speakers:[...new Set(t.scenes.map(s=>s.speaker))],castVariantsUsed:used.size,status:'pass',durationSeconds:Number(meta.format.duration),width:video.width,height:video.height,fps:FPS,bytes:(await stat(path)).size,sceneCount:t.scenes.length};
 await writeFile('out/quality.json',JSON.stringify(result,null,2));console.log(result);

@@ -9,17 +9,27 @@ async function request(path,options={}){
  if(!r.ok) throw Error(path+' HTTP '+r.status);
  return r;
 }
-const speakers=await (await request('/speakers')).json();
-for(const v of Object.values(VOICES)) if(!speakers.some(s=>s.name===v.name&&s.styles.some(st=>st.id===v.id))) throw Error('Unexpected VOICEVOX speaker '+v.name);
+const required=[...new Set(episode.scenes.map(s=>s.speaker))].map(s=>VOICES[s]).filter(v=>v.engine==='voicevox');
+if(required.length){
+ const speakers=await (await request('/speakers')).json();
+ for(const v of required) if(!speakers.some(s=>s.name===v.name&&s.styles.some(st=>st.id===v.id))) throw Error('Unexpected VOICEVOX speaker '+v.name);
+}
 await mkdir('public/generated',{recursive:true}); await mkdir('out',{recursive:true});
 const durations=[],envelopes=[];
 for(const [i,s] of episode.scenes.entries()){
- const speaker=String(VOICES[s.speaker].id),params=new URLSearchParams({text:s.text,speaker});
- const q=await (await request('/audio_query?'+params,{method:'POST'})).json();
- Object.assign(q,{speedScale:1.08,prePhonemeLength:0.08,postPhonemeLength:0.12});
- const wav=await (await request('/synthesis?speaker='+speaker,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)})).arrayBuffer();
- const path='public/generated/line-'+i+'.wav';
- await writeFile(path,Buffer.from(wav));
+ const voice=VOICES[s.speaker],path='public/generated/line-'+i+'.wav';
+ if(voice.engine==='voicevox'){
+  const speaker=String(voice.id),params=new URLSearchParams({text:s.text,speaker});
+  const q=await (await request('/audio_query?'+params,{method:'POST'})).json();
+  Object.assign(q,{speedScale:1.08,prePhonemeLength:0.08,postPhonemeLength:0.12});
+  const wav=await (await request('/synthesis?speaker='+speaker,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)})).arrayBuffer();
+  await writeFile(path,Buffer.from(wav));
+ }else if(voice.engine==='aquestalk'){
+  const raw='out/aq-line-'+i+'.wav';
+  execFileSync('python3',['scripts/aquestalk.py','--voice',voice.voice,'--speed',String(voice.speed),'--reading',s.reading,'--output',raw],{stdio:'inherit',timeout:30000});
+  execFileSync('ffmpeg',['-v','error','-y','-i',raw,'-ac','1','-ar','24000','-c:a','pcm_s16le',path],{stdio:'inherit'});
+ }else throw Error('Unknown speech engine');
+ console.log('Speech engine',i,voice.engine,voice.voice??voice.id);
  const duration=Number(execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',path],{encoding:'utf8'}));
  const pcm=execFileSync('ffmpeg',['-v','error','-i',path,'-ac','1','-ar','12000','-f','s16le','pipe:1'],{maxBuffer:4*1024*1024});
  const samples=new Int16Array(Math.floor(pcm.length/2));

@@ -1,0 +1,182 @@
+{
+  "title": "ファイアウォールって何？",
+  "scenes": [
+    {
+      "speaker": "narrator",
+      "text": "ある日、とある会社で事件が起きた。",
+      "reading": "あるひ、とあるかいしゃでじけんがおきた。",
+      "visual": "intro",
+      "speakerName": "ナレーション",
+      "cast": []
+    },
+    {
+      "speaker": "mob_male",
+      "text": "あれ、ファイルが開けないぞ。",
+      "reading": "あれ、ふぁいるがあけないぞ。",
+      "visual": "network",
+      "speakerName": "社員",
+      "cast": []
+    },
+    {
+      "speaker": "mob_female",
+      "text": "外部からの通信は許可されています。",
+      "reading": "がいぶからのつーしんわきょかされています。",
+      "visual": "rules",
+      "speakerName": "担当者",
+      "cast": []
+    },
+    {
+      "speaker": "a",
+      "text": "ファイアウォールって、名前からして何かを守っていそうだね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "think",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "ネットワークを流れる通信を、決められたルールに従って制御する仕組みだよ。",
+      "visual": "network",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "つまり、外から来る通信を全部止めれば安全なの？",
+      "visual": "network",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "raise",
+          "motion": "bounce"
+        },
+        "b": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "それでは必要な通信まで止まってしまう。許可する通信と拒否する通信を分けるんだ。",
+      "visual": "rules",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "bounce"
+        },
+        "b": {
+          "emotion": "angry",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "じゃあ、許可された通信なら絶対に安全なのかな？",
+      "visual": "rules",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "think",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "残念ながら違う。許可された通信でも、アプリの脆弱性を悪用されることがある。",
+      "visual": "limits",
+      "stage": {
+        "a": {
+          "emotion": "panic",
+          "pose": "neutral",
+          "motion": "shake"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "ファイアウォールを入れるだけでは、全部の攻撃を防げないんだね。",
+      "visual": "limits",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "think",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "その通り。何を守るかを把握して、必要な通信だけを許可することが第一歩だよ。",
+      "visual": "summary",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "happy",
+          "pose": "raise",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "通信の門番だけど、万能の盾ではない。覚えたよ！",
+      "visual": "summary",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "raise",
+          "motion": "bounce"
+        },
+        "b": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    }
+  ]
+}

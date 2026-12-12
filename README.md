@@ -1,4 +1,4 @@
-# ORPHEUS v0.4.0 — From Knowledge to Narrative
+# ORPHEUS v0.5.0 — From Knowledge to Narrative
 
 台本 JSON を、二人の掛け合い・字幕・アニメーション図解・レイヤー式立ち絵付きの MP4 に変換する技術実証。外部 AI や BGM はまだ不要。
 
@@ -40,3 +40,8 @@ psd-tools 1.10.8 の composite_pil は保存済みプレビューの透過情報
 例: `"stage": {"a": {"emotion": "surprised", "pose": "raise", "motion": "bounce"}}`
 
 各キャラの実PSDで必要な組み合わせのみ合成する。目2種×口3種、キャラクター単位の共通クロップを使用。口は音声RMS、まばたきは決定的な周期、感情・腕はシーン指定で切り替える。音素単位のリップシンクや台本自動感情判定は未実装。検査では差分画像が実際に異なること、座標基準、全フレームの画像参照・ハッシュ、非話者の口閉じを確認。元の台本と音声設定は維持。
+
+## v0.5 音声エンジン評価
+通常の demo は従来どおり VOICEVOX のみ。別 workflow **ORPHEUS AquesTalk evaluation** は評価実験用で、workflowファイル変更時または手動起動のみ実行。公式 AquesTalk1 Linux 2.0.1 評価版を一時領域に取得し、SDK本体・キーはGitや成果物に含めない。評価版の発音制限（ナ行・マ行がヌになる）は解除しない。継続運用は適切な利用条件を確認する。
+
+話者 a/b のほか narrator(f1), mob_male(m1), mob_female(f2) を追加。AquesTalkのシーンにはかな音声記号列 reading を明示する（漢字自動変換は未実装）。任意の speakerName で字幕上の役名を指定。cast:[] で主要人物を非表示、cast:["a","b"] で表示。省略時は a/b の発言で両名を表示、ナレーション・モブでは非表示。episodes/voice-eval.json は冒頭3シーンにゆっくり音声を加えた実証用、元の demo.json は維持。公式マニュアル: https://www.a-quest.com/archive/manual/aqtk1_lnx_man.pdf 。ローカルでは AQUESTALK_LIB64 に正規入手したSDKの lib64 を指定して npm run prepareVideo -- episodes/voice-eval.json を実行する（先に同じエピソードで立ち絵を生成）。
