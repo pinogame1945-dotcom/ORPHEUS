@@ -4,6 +4,7 @@ import {mouthAt, blinkAt} from './motion.mjs';
 import {assetPath,compileRegistry} from './asset_registry.mjs';
 import {compileCaptions} from './captions.mjs';
 import {compileAudio} from './audio.mjs';
+import {compileEffects} from './effects.mjs';
 export {assetPath} from './asset_registry.mjs';
 
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -89,9 +90,10 @@ export function compileStage(plan,legacy,manifest){
  }
  layers.push(...compileCaptions(plan.captions,speech,anchor,durationInFrames,registry,ids));
  layers.sort((a,b)=>a.z-b.z||a.order-b.order);
+ const effects=compileEffects(plan.effects,layers,anchor,durationInFrames,ids);
  const audioTracks=compileAudio(plan.audio,registry,anchor,durationInFrames);
  const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
- return {durationInFrames,speech,layers,audioTracks,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
+ return {durationInFrames,speech,layers,audioTracks,effects,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);

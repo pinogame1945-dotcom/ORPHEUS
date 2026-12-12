@@ -3,6 +3,7 @@ import {AbsoluteFill,Composition,Sequence,Audio,Img,staticFile,registerRoot,useC
 import {FPS,WIDTH,HEIGHT} from './model.mjs';
 import {visibleLayers,stagePortraitKey} from './stage.mjs';
 import {trackVolume} from './audio.mjs';
+import {layerFx,shakeFx,activeOverlays,commentRows,radialPoints} from './effects.mjs';
 
 function Layer({layer:l,speech,frame}){
  const box={position:'absolute',left:l.x,top:l.y,width:l.width,height:l.height,opacity:l.opacity??1,boxSizing:'border-box'};
@@ -17,10 +18,31 @@ function Layer({layer:l,speech,frame}){
  </div>;
  return <div style={{...box,display:'flex',alignItems:'center',justifyContent:l.align==='left'?'flex-start':'center',textAlign:l.align??'center',fontFamily:'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize??48,fontWeight:l.fontWeight??700,color:l.color??'#111',backgroundColor:l.background??'transparent',border:l.borderColor?'4px solid '+l.borderColor:undefined,borderRadius:l.radius??0,padding:l.padding??12,lineHeight:1.35,whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{l.text}</div>;
 }
-function Stage({layers,speech,audioTracks=[]}){
- const frame=useCurrentFrame();
+function Overlay({effect:e,frame}){
+ if(e.type==='dim')return <AbsoluteFill style={{backgroundColor:e.color,opacity:e.opacity}}/>;
+ if(e.type==='spotlight'){
+  const r=e.rect;
+  return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0}}><path d={`M0 0 H${WIDTH} V${HEIGHT} H0 Z M${r.x} ${r.y} h${r.width} v${r.height} h-${r.width} Z`} fill={e.color} opacity={e.opacity} fillRule="evenodd"/></svg>;
+ }
+ if(e.type==='radial')return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0,opacity:e.opacity}}>{Array.from({length:e.count},(_,i)=><polygon key={i} points={radialPoints(e,i)} fill={e.color}/>)}</svg>;
+ if(e.type==='time_skip')return <AbsoluteFill style={{backgroundColor:e.background,color:e.color,display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'Noto Sans CJK JP, sans-serif',fontWeight:800,fontSize:e.fontSize,textAlign:'center',whiteSpace:'pre-wrap',padding:80,boxSizing:'border-box'}}>{e.text}</AbsoluteFill>;
+ if(e.type==='comments')return <div style={{position:'absolute',left:e.x,top:e.y,width:e.width,height:e.height,overflow:'hidden',background:'#101010d9',padding:'0 20px',boxSizing:'border-box',borderRadius:14,fontFamily:'Noto Sans CJK JP, sans-serif',fontSize:e.fontSize,color:'#fff',fontWeight:700}}>
+  {commentRows(e,frame).map((text,i)=><div key={i} style={{height:e.rowHeight,display:'flex',alignItems:'center',borderBottom:'1px solid #ffffff33',boxSizing:'border-box',whiteSpace:'nowrap'}}>{text}</div>)}
+ </div>;
+ return null;
+}
+function Stage({layers,speech,audioTracks=[],effects=[]}){
+ const frame=useCurrentFrame(),shake=shakeFx(effects,frame);
+ const ordered=[...visibleLayers({layers},frame).map(l=>({l,z:l.z,order:l.order})),...activeOverlays(effects,frame).map(e=>({e,z:e.z,order:e.order}))].sort((a,b)=>a.z-b.z||a.order-b.order);
  return <AbsoluteFill style={{backgroundColor:'#000',overflow:'hidden'}}>
-  {visibleLayers({layers},frame).map(l=><Layer key={l.id} layer={l} speech={speech} frame={frame}/>)}
+  <AbsoluteFill style={{transform:`translate(${shake.x}px,${shake.y}px) scale(${shake.scale})`}}>
+   {ordered.map(({l,e})=>{
+    if(e)return <Overlay key={e.id} effect={e} frame={frame}/>;
+    const parent=l.attachTo?layers.find(p=>p.id===l.attachTo):l;
+    const f=layerFx(effects,parent.id,frame);
+    return <AbsoluteFill key={l.id} style={{opacity:f.opacity,transform:`scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill>;
+   })}
+  </AbsoluteFill>
   {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
   {speech.map((s,i)=><Sequence key={i} from={s.from} durationInFrames={s.to-s.from} layout="none"><Audio src={staticFile(s.audio)} volume={s.gain??1}/></Sequence>)}
  </AbsoluteFill>;

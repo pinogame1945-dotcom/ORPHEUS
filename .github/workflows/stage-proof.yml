@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - 'src/stage*'
+      - 'src/effects.mjs'
+      - 'episodes/effects-proof.json'
+      - 'test/effects.test.mjs'
       - 'src/audio.mjs'
       - 'episodes/audio-proof.json'
       - 'scripts/generate_audio_fixtures.py'
@@ -35,7 +38,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     needs: test
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -135,6 +138,24 @@ jobs:
           name: ORPHEUS-v0.9-audio-demo
           path: |
             out/audio-demo.mp4
+            out/stage-timeline.json
+            out/stage-quality.json
+            out/stage-preview-*.png
+          if-no-files-found: error
+          retention-days: 7
+      - name: Compile and render effects demo
+        run: |
+          rm -f out/stage-preview-*.png
+          node scripts/prepare_stage.mjs episodes/effects-proof.json assets/manifest.json
+          npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+          node scripts/verify_stage.mjs
+          cp out/stage.mp4 out/effects-demo.mp4
+      - name: Upload effects demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-v0.10-effects-demo
+          path: |
+            out/effects-demo.mp4
             out/stage-timeline.json
             out/stage-quality.json
             out/stage-preview-*.png
