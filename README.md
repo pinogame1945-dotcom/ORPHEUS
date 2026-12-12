@@ -1,6 +1,6 @@
-# ORPHEUS v0.18.0 — From Knowledge to Narrative
+# ORPHEUS v0.18.1 — From Knowledge to Narrative
 
-AIと人間が脚本・演出を設計し、登録済みの素材を組み合わせて解説動画を生成する制作エンジン。2026-12-13 (JST) に v0.17 基盤と Next Generation Phase 1〜8 の中核研究成果を統合。Claudeレビュー前の開発版。旧来の固定デモも互換性維持のため残しています。
+AIと人間が脚本・演出を設計し、登録済みの素材を組み合わせて解説動画を生成する制作エンジン。2026-12-13 (JST) に v0.17 基盤と Next Generation Phase 1〜8 の中核研究成果を統合。独立レビュー後の安定化開発版。旧来の固定デモも互換性維持のため残しています。
 
 ## 現在の機能
 
@@ -22,7 +22,7 @@ Node.js 22、FFmpeg/ffprobe、Noto Sans CJK JP、Docker、Remotion 対応 Chromi
 公開試験脚本には非公開保管庫の認証は不要。
 
 ```sh
-npm install --no-audit --no-fund
+npm ci --ignore-scripts --no-audit --no-fund
 npm test
 python3 -m venv .venv
 .venv/bin/pip install psd-tools==1.10.8
@@ -52,13 +52,13 @@ npm run review -- out/stage.mp4
 - ORPHEUS video proof: 旧固定デモの互換性検査
 - stage / script compiler / asset library / external assets proof: 汎用エンジン実証
 - production speed proof: 音声・立ち絵・差分プレビューの速度と再利用を検証（手動実行可）
-- firewall V3 public render: main から手動実行、または demo/firewall-v3 への push。非公開素材保管庫を読み取り、完成動画とレポートのみを成果物にする。
+- firewall V3 public render: main から手動実行、または demo/firewall-v3 への push。追加承認操作は不要。公開リポジトリの完成動画artifactは第三者が取得できる点に留意する。非公開素材保管庫を読み取り、完成動画とレポートのみを成果物にする。
 
 - Next Generation proof: 各Phaseの独立実証は手動実行可能。production acceleration proof は main push / PR でも実行し、短い合成素材の差分出力を検証。
 
 ## ドキュメント
 
-- [ロードマップ](docs/ROADMAP.md) / [v0.18統合記録・レビュー論点](docs/INTEGRATION-v0.18.md)
+- [安定化対応表](docs/STABILIZATION-v0.18.1.md) / [ロードマップ](docs/ROADMAP.md) / [v0.18統合記録・レビュー論点](docs/INTEGRATION-v0.18.md)
 - [MOTION](docs/motion-keyframes.md) / [MEDIA](docs/media-clips.md) / [GRAPH & PATH](docs/graph-path.md) / [EFFECTS & FLOW](docs/effects-flow.md) / [PRODUCTION & ACCELERATION](docs/production-acceleration.md)
 - [脚本仕様](docs/script-v0.14.md) / [レイアウト](docs/layouts-v0.13.md) / [素材](docs/asset-library-v0.12.md)
 - [速度・プレビュー](docs/production-speed.md) / [カメラ・アンカー](docs/production-camera.md) / [演出・差分プレビュー](docs/production-iteration.md)

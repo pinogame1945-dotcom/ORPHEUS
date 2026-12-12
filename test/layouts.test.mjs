@@ -10,7 +10,7 @@ const legacy=buildTimeline(ep,ep.scenes.map(()=>1));
 for(const s of legacy.scenes)s.mouth=Array(s.audioFrames).fill(.8);
 test('all seven layout presets compile and switch with no old scene captions',()=>{
  const s=compileStage(plan,legacy,manifest);
- assert.deepEqual(s.layoutScenes.map(x=>x.layout),Object.keys(PRESETS));
+ assert.deepEqual(s.layoutScenes.map(x=>x.layout),['SOLO','DIALOGUE','EVIDENCE','NARRATION','REACTION','COMMENTARY','COMPARE']);
  for(const sc of s.layoutScenes){
   const l=visibleLayers(s,sc.from);
   assert.ok(l.length>=3);assert.ok(l.every(x=>x.id.startsWith('layout-'+sc.id+'-')));

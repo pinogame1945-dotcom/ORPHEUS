@@ -29,6 +29,7 @@ test('SRT and VTT use exact speech boundaries, not decorative captions',()=>{
  const t={durationInFrames:300,speech:[{from:0,to:30,text:'開始'},{from:60,to:90,text:'A < B'}]};
  assert.match(exportSubtitles(t),/00:00:00,000 --> 00:00:01,000\n開始/);
  assert.match(exportSubtitles(t,'vtt'),/^WEBVTT\n\n00:00:00\.000 --> 00:00:01\.000/);
- assert.match(exportSubtitles(t),/A &lt; B/);
+ assert.match(exportSubtitles(t),/A < B/);
+ assert.match(exportSubtitles(t,'vtt'),/A &lt; B/);
  assert.throws(()=>exportSubtitles({...t,speech:[{from:3,to:2,text:'x'}]}));
 });

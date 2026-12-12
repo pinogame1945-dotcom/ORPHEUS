@@ -19,5 +19,7 @@ const plan={version:1,speech:[{line:0}],layers:[{id:'bg',type:'solid',color:'#16
  {id:'title',type:'text',text:'ORPHEUS / MEDIA — video · GIF · trim · loop · reverse · key',x:60,y:20,width:1800,height:100,fontSize:48,color:'#ffffff',z:5}],
  motionTracks:[{target:'chroma',keyframes:[{at:0,rotation:-12},{at:.5,rotation:12},{at:1,rotation:-12}]}]};
 const legacy={scenes:[{speaker:'a',text:'Media demo',audio:'generated/media-tone.wav',audioFrames:120,mouth:Array(120).fill(0)}]};
-const stage=compileStage(plan,legacy,manifest);await prepareMedia(stage);
+const stage=compileStage(plan,legacy,manifest);const cold=await prepareMedia(stage),warm=await prepareMedia(stage);
+if(warm.hits!==4||warm.generated!==0)throw Error('Media preparation cache failed');
+await writeFile('out/media-prep-proof.json',JSON.stringify({cold,warm},null,2));
 await writeFile('out/media-timeline.json',JSON.stringify(stage,null,2));

@@ -11,8 +11,10 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: npm test
@@ -22,10 +24,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          node-version: '22'
+          persist-credentials: false
       - name: Obtain evaluation SDK from private asset repository
         env:
           ORPHEUS_ASSETS_TOKEN: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
@@ -36,25 +37,22 @@ jobs:
           fi
           umask 077
           mkdir -p "$RUNNER_TEMP/aquestalk-eval"
-          export AQUESTALK_LIB64="$RUNNER_TEMP/aquestalk-eval/lib64"
           export AQUESTALK_EVAL_ZIP="$RUNNER_TEMP/aquestalk-eval/sdk.zip"
-          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 \
-            -H "Authorization: Bearer $ORPHEUS_ASSETS_TOKEN" \
+          printf 'header = "Authorization: Bearer %s"\n' "$ORPHEUS_ASSETS_TOKEN" | curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 \
+            --config - \
             -H "Accept: application/vnd.github.raw+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "https://api.github.com/repos/pinogame1945-dotcom/ORPHEUS-ASSETS/contents/aqtk1_lnx_201.zip?ref=main" \
             -o "$AQUESTALK_EVAL_ZIP"
-          python3 scripts/setup_aquestalk_eval.py
-          rm -f "$AQUESTALK_EVAL_ZIP"
-          echo "AQUESTALK_LIB64=$AQUESTALK_LIB64" >> "$GITHUB_ENV"
-      - name: Smoke test actual episode readings
-        run: python3 scripts/check_aquestalk_eval.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
       - name: Install system packages and Japanese fonts
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
           fc-match 'Noto Sans CJK JP'
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Prepare author portraits
         run: |
           python3 -m venv /tmp/orpheus-cast-venv
@@ -63,7 +61,7 @@ jobs:
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py episodes/voice-eval.json
       - name: Start VOICEVOX
         run: |
-          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine@sha256:5bab72a79a45f2ad899a531200042800e149670d3b2ad7a5a1d66e5671ddfd3b
           for i in $(seq 1 120); do
             if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
             sleep 5
@@ -71,7 +69,14 @@ jobs:
           docker logs voicevox
           exit 1
       - name: Generate speech and timeline
-        run: npm run prepareVideo -- episodes/voice-eval.json
+        run: |
+          export AQUESTALK_LIB64="$RUNNER_TEMP/aquestalk-eval/lib64"
+          export AQUESTALK_EVAL_ZIP="$RUNNER_TEMP/aquestalk-eval/sdk.zip"
+          trap 'rm -rf "$RUNNER_TEMP/aquestalk-eval"' EXIT
+          python3 scripts/setup_aquestalk_eval.py
+          rm -f "$AQUESTALK_EVAL_ZIP"
+          python3 scripts/check_aquestalk_eval.py
+          npm run prepareVideo -- episodes/voice-eval.json
       - name: Render video
         run: |
           start=$(date +%s)
@@ -82,7 +87,7 @@ jobs:
       - name: Remove evaluation SDK before upload
         run: rm -rf "$RUNNER_TEMP/aquestalk-eval"
       - name: Upload verified video
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ORPHEUS-voice-evaluation
           path: |

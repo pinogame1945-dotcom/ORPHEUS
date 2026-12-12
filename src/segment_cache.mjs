@@ -10,6 +10,7 @@ export function segmentRanges(t,maxFrames){
  for(const s of ranges){const step=maxFrames??(valid?s.to-s.from:300);for(let from=s.from;from<s.to;from+=step)result.push({from,to:Math.min(from+step,s.to)});}
  return result;
 }
+import {graphMode} from './graph.mjs';
 export function visualInputs(t,r){
  // Absolute frames retained because blinking and animation phase use global time.
  // Hold effects beginning before this scene may still apply. Keep their dependencies.
@@ -17,6 +18,10 @@ export function visualInputs(t,r){
  const ids=new Set(layers.map(l=>l.id));
  const effects=(t.effects??[]).filter(e=>intersects(e,r)||e.hold&&e.from<r.to&&ids.has(e.target));
  const speech=t.speech.filter(s=>intersects(s,r)).map(({audio,gain,text,...s})=>s);
- return {range:r,layers,effects,speech,visualEffects:(t.visualEffects??[]).filter(e=>intersects(e,r)),cameras:(t.cameras??[]).filter(c=>intersects(c,r)),motionTracks:(t.motionTracks??[]).filter(m=>intersects(m,r)&&(m.target==='@camera'||ids.has(m.target)))};
+ // Only relative draw order within this segment matters. Preserve array order
+ // for effect evaluation and assign one rank across layers + overlays.
+ const rank=new Map([...layers,...effects].sort((a,b)=>(a.z??0)-(b.z??0)||(a.order??0)-(b.order??0)).map((x,i)=>[x,i]));
+ const normalize=x=>{const {order,...rest}=x;return order===undefined?rest:{...rest,order:rank.get(x)};};
+ return {range:r,graphMode:graphMode(t.layers),layers:layers.map(normalize),effects:effects.map(normalize),speech,visualEffects:(t.visualEffects??[]).filter(e=>intersects(e,r)),cameras:(t.cameras??[]).filter(c=>intersects(c,r)),motionTracks:(t.motionTracks??[]).filter(m=>intersects(m,r)&&(m.target==='@camera'||ids.has(m.target)))};
 }
-export function audioInputs(t){return {durationInFrames:t.durationInFrames,speech:t.speech.map(({mouth,text,...s})=>s),audioTracks:t.audioTracks??[],mediaAudio:(t.layers??[]).filter(l=>l.type==='media'&&l.mediaAudio).map(l=>({id:l.id,from:l.from,to:l.to,src:l.mediaAudio,gain:l.media.volume}))};}
+export function audioInputs(t){return {durationInFrames:t.durationInFrames,speech:t.speech.map(({mouth,text,...s})=>s),audioTracks:t.audioTracks??[],mediaAudio:(t.layers??[]).filter(l=>l.type==='media'&&l.mediaAudio).map(l=>({id:l.id,from:l.from,to:l.to,src:l.mediaAudio,gain:l.media.volume,loop:l.media.loop,cycleFrames:l.media.cycleFrames}))};}

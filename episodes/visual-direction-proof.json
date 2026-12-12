@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "title": "VISUAL DIRECTION 試作",
+  "typography": {
+    "fontPreset": "keifont"
+  },
+  "scenes": [
+    {
+      "id": "chapter",
+      "layout": "CHAPTER_CARD",
+      "narrator": "metan",
+      "chapter": {
+        "number": "第一章",
+        "title": "何かがおかしい",
+        "kicker": "ORPHEUS / VISUAL DIRECTION",
+        "subtitle": "映像レイアウトの比較試作"
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "第一章、何かがおかしい。",
+          "caption": "CLEAR_ALL",
+          "gapFrames": 12,
+          "prosody": {
+            "speedScale": 1.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-sunny-bedroom-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral",
+          "enterFrames": 9
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral",
+          "enterFrames": 9
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "今日も平和な一日なのだ。",
+          "clear": [
+            "metan"
+          ],
+          "emotion": "happy",
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.18
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "まず、画面の見せ方を変えるだけで印象が変わるのか見てみましょう。",
+          "clear": [
+            "zundamon"
+          ],
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "layout": "EVIDENCE_WIDE",
+      "background": "bg-blue-analysis-studio-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "media": {
+        "center": {
+          "chart": {
+            "type": "bar",
+            "title": "サンプルデータ（架空）",
+            "unit": "件",
+            "source": "映像検証用の架空データ",
+            "style": "editorial",
+            "revealFrames": 36,
+            "color": "#477aab",
+            "values": [
+              {
+                "label": "A",
+                "value": 24
+              },
+              {
+                "label": "B",
+                "value": 84,
+                "color": "#e65b68"
+              }
+            ]
+          }
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "図解を大きくして、数字の違いを見せるのよ。",
+          "clear": [
+            "zundamon"
+          ],
+          "gapFrames": 18,
+          "prosody": {
+            "speedScale": 1.12
+          }
+        }
+      ]
+    }
+  ]
+}

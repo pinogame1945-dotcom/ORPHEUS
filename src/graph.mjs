@@ -11,9 +11,10 @@ export function multiply(a,b){
  return [a[0]*b[0]+a[2]*b[1],a[1]*b[0]+a[3]*b[1],a[0]*b[2]+a[2]*b[3],a[1]*b[2]+a[3]*b[3],a[0]*b[4]+a[2]*b[5]+a[4],a[1]*b[4]+a[3]*b[5]+a[5]];
 }
 export function transformPoint(m,p){return {x:m[0]*p.x+m[2]*p.y+m[4],y:m[1]*p.x+m[3]*p.y+m[5]};}
-function affine(x,y,scale,rotation,p){
- const a=rotation*Math.PI/180,c=Math.cos(a)*scale,s=Math.sin(a)*scale;
- return [c,s,-s,c,x+p.x-c*p.x+s*p.y,y+p.y-s*p.x-c*p.y];
+function affine(x,y,scale,rotation,p,scaleY=scale){
+ const a=rotation*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const xx=c*scale,xy=s*scale,yx=-s*scaleY,yy=c*scaleY;
+ return [xx,xy,yx,yy,x+p.x-xx*p.x-yx*p.y,y+p.y-xy*p.x-yy*p.y];
 }
 const center=l=>({x:l.x+l.width/2,y:l.y+l.height/2});
 const contains=(a,b)=>a.from<=b.from&&a.to>=b.to;
@@ -135,7 +136,7 @@ export function graphAt(layers,effects,motions,frame){
   if(l.attachTo){const v=state(byId.get(l.attachTo));states.set(l.id,v);return v;}
   const f=layerFx(effects,l.id,frame),m=motionAt(motions,l.id,frame);
   let matrix=affine(f.x,f.y,f.scale,0,center(l)),opacity=f.opacity;
-  if(m){matrix=multiply(matrix,affine(m.x,m.y,m.scale,m.rotation,{x:l.x+l.width*m.pivot.x,y:l.y+l.height*m.pivot.y}));opacity*=m.opacity;}
+  if(m){matrix=multiply(matrix,affine(m.x,m.y,m.scale*(m.scaleX??1),m.rotation,{x:l.x+l.width*m.pivot.x,y:l.y+l.height*m.pivot.y},m.scale*(m.scaleY??1)));opacity*=m.opacity;}
   if(l.parentId){const p=byId.get(l.parentId),v=state(p);matrix=multiply(v.matrix,matrix);opacity*=v.opacity*(p.opacity??1);}
   if(l.pathFollow){
    const p=l.pathFollow,g=getPath(byId.get(p.path)),u=progress(p.from,p.to,frame),point=samplePath(g,p.start+(p.end-p.start)*u),c=transformPoint(matrix,center(l));
@@ -146,3 +147,5 @@ export function graphAt(layers,effects,motions,frame){
  }
  return {state:id=>state(byId.get(id)),path:id=>getPath(byId.get(id))};
 }
+
+export function graphMode(layers){return layers.some(l=>l.parentId||l.pathFollow||l.type==='group'||l.type==='path');}

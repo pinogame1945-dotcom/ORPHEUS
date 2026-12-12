@@ -1,0 +1,2123 @@
+{
+  "version": 1,
+  "title": "ファイアウォールって何？ V4 — POP字幕版",
+  "scenes": [
+    {
+      "id": "coldopen",
+      "layout": "SOLO",
+      "background": "bg-office-desk-01",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "emotion": "panic",
+          "pose": "raise",
+          "box": {
+            "x": 1110,
+            "y": 35,
+            "width": 810,
+            "height": 1045
+          }
+        }
+      },
+      "captionStyles": {
+        "right": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "なんで誰もネットにつながらないのだ！？",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "なんで誰もネットにつながらないのだ！？",
+          "se": {
+            "asset": "se-dodon",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "performance": {
+            "id": "PANIC",
+            "camera": false
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "メールもウェブも全滅なのだ！",
+          "gain": 0.88,
+          "gapFrames": 24,
+          "emotion": "panic",
+          "captionText": "メールもウェブも全滅なのだ！",
+          "se": {
+            "asset": "se-chiin",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "performance": {
+            "id": "PANIC",
+            "asset": false
+          },
+          "camera": {
+            "shot": "BUST",
+            "target": "right",
+            "focus": {
+              "x": 0.48,
+              "y": 0.29
+            },
+            "scale": 1.55
+          }
+        }
+      ]
+    },
+    {
+      "id": "earlier",
+      "layout": "SOLO",
+      "background": "bg-office-day-01",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "emotion": "happy",
+          "pose": "raise",
+          "box": {
+            "x": 1040,
+            "y": 55,
+            "width": 850,
+            "height": 1025
+          }
+        }
+      },
+      "captionStyles": {
+        "right": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "今日から僕がセキュリティ担当なのだ！",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "今日から僕がセキュリティ担当なのだ！"
+        },
+        {
+          "actor": "zundamon",
+          "text": "危険な通信は止めればいいのだ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "pose": "think",
+          "captionText": "危険な通信は止めればいいのだ。"
+        },
+        {
+          "actor": "zundamon",
+          "text": "ひらめいた！ 全部止めれば完璧なのだ！",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "全部止めれば完璧なのだ！",
+          "se": {
+            "asset": "se-piko",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "performance": {
+            "id": "IDEA",
+            "offset": [
+              0.02,
+              -0.02
+            ],
+            "size": [
+              0.19,
+              0.16
+            ]
+          },
+          "camera": {
+            "shot": "BUST",
+            "target": "right",
+            "focus": {
+              "x": 0.48,
+              "y": 0.29
+            },
+            "scale": 1.48
+          }
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-honwaka",
+        "gain": 0.1,
+        "fadeIn": 10,
+        "fadeOut": 10,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "switch",
+      "layout": "SOLO",
+      "background": "bg-security-room-01",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "emotion": "happy",
+          "pose": "point",
+          "box": {
+            "x": 1230,
+            "y": 170,
+            "width": 660,
+            "height": 910
+          }
+        }
+      },
+      "captionStyles": {
+        "right": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 2,
+          "y": 760,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "ファイアウォールの設定を、すべて拒否！",
+          "gain": 0.88,
+          "gapFrames": 10,
+          "captionText": "設定を「すべて拒否」！",
+          "se": {
+            "asset": "se-pa",
+            "frames": 6,
+            "gain": 0.24
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "これで完璧なのだ！",
+          "gain": 0.88,
+          "gapFrames": 28,
+          "emotion": "happy",
+          "pose": "raise",
+          "se": {
+            "asset": "se-correct",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "caption": "APPEND"
+        }
+      ]
+    },
+    {
+      "id": "scolding",
+      "layout": "DIALOGUE",
+      "background": "bg-office-day-01",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "angry",
+          "pose": "point",
+          "box": {
+            "x": 50,
+            "y": 55,
+            "width": 870,
+            "height": 1020
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "surprised",
+          "pose": "raise",
+          "box": {
+            "x": 1000,
+            "y": 55,
+            "width": 870,
+            "height": 1020
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "必要な通信まで止めてどうするのよ！",
+          "gain": 0.88,
+          "gapFrames": 10,
+          "captionText": "必要な通信まで止めてどうするのよ！",
+          "se": {
+            "asset": "se-tsukkomi",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "performance": {
+            "id": "TSUKKOMI",
+            "offset": [
+              0.12,
+              0.02
+            ],
+            "size": [
+              0.15,
+              0.13
+            ]
+          },
+          "camera": {
+            "shot": "CLOSE_UP",
+            "target": "left",
+            "focus": {
+              "x": 0.48,
+              "y": 0.3
+            },
+            "scale": 1.8
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "えっ、全部止めちゃだめなのだ？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "emotion": "confused",
+          "pose": "think",
+          "clear": [
+            "metan"
+          ],
+          "captionText": "全部止めちゃだめなのだ？",
+          "performance": {
+            "id": "AWKWARD"
+          },
+          "camera": {
+            "shot": "BUST",
+            "target": "right",
+            "focus": {
+              "x": 0.5,
+              "y": 0.33
+            }
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "ファイアウォールは通信の門番なのよ。",
+          "gain": 0.88,
+          "gapFrames": 10,
+          "emotion": "normal",
+          "pose": "point",
+          "clear": [
+            "zundamon"
+          ],
+          "captionText": "ファイアウォールは通信の門番なのよ。"
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-nandeshou",
+        "gain": 0.1,
+        "fadeIn": 10,
+        "fadeOut": 10,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "layout": "NARRATION",
+      "background": "bg-office-day-01",
+      "actors": {},
+      "captionStyles": {
+        "narrator": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "例えば、ビルの入り口に警備員がいるとするでしょ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "captionText": "例えば、ビルの入り口に警備員がいるとする。"
+        },
+        {
+          "actor": "metan",
+          "text": "通行のルールを確認して、通す人と止める人を決める。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "captionText": "ルールに従って、通す人と止める人を決める。",
+          "se": {
+            "asset": "se-piko",
+            "frames": 6,
+            "gain": 0.24
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "ファイアウォールも同じように、通信を制御するの。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "ファイアウォールも、通信をルールで制御する。"
+        }
+      ],
+      "narrator": "metan",
+      "media": {
+        "center": {
+          "text": "通信の門番",
+          "box": {
+            "x": 430,
+            "y": 45,
+            "width": 1060,
+            "height": 100
+          },
+          "fontSize": 58,
+          "background": "#e8f4ff"
+        }
+      },
+      "bgm": {
+        "asset": "bgm-nandeshou",
+        "gain": 0.1,
+        "fadeIn": 10,
+        "fadeOut": 10,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "flow",
+      "layout": "NARRATION",
+      "background": "bg-security-room-01",
+      "actors": {},
+      "captionStyles": {
+        "narrator": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "例えば、業務で必要なウェブ通信は許可する。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "業務で必要なウェブ通信は許可する。",
+          "se": {
+            "asset": "se-correct",
+            "frames": 6,
+            "gain": 0.24
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "ルールに合わない通信は、ここで拒否するのよ。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "ルールに合わない通信は、ここで拒否。",
+          "se": {
+            "asset": "se-wrong",
+            "frames": 6,
+            "gain": 0.24
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "全部止めるのではなく、必要な通信だけを通すの。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "必要な通信だけを通す。"
+        }
+      ],
+      "narrator": "metan",
+      "media": {
+        "center": {
+          "text": "許可と拒否",
+          "box": {
+            "x": 430,
+            "y": 45,
+            "width": 1060,
+            "height": 100
+          },
+          "fontSize": 58,
+          "background": "#e8f4ff"
+        }
+      },
+      "bgm": {
+        "asset": "bgm-nandeshou",
+        "gain": 0.1,
+        "fadeIn": 10,
+        "fadeOut": 10,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "limit",
+      "layout": "DIALOGUE",
+      "background": "bg-server-room-01",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "point",
+          "box": {
+            "x": 50,
+            "y": 55,
+            "width": 870,
+            "height": 1020
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "happy",
+          "pose": "raise",
+          "box": {
+            "x": 1000,
+            "y": 55,
+            "width": 870,
+            "height": 1020
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "許可した通信なら絶対に安全なのだ！",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "captionText": "許可した通信なら絶対に安全なのだ！",
+          "clear": [
+            "metan"
+          ]
+        },
+        {
+          "actor": "metan",
+          "text": "残念。そこが落とし穴なのよ。",
+          "gain": 0.88,
+          "gapFrames": 10,
+          "emotion": "confused",
+          "pose": "think",
+          "clear": [
+            "zundamon"
+          ],
+          "reactions": {
+            "zundamon": {
+              "emotion": "surprised",
+              "pose": "neutral"
+            }
+          },
+          "se": {
+            "asset": "se-dodon",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "performance": {
+            "id": "SHOCK",
+            "camera": false,
+            "effects": false
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "許可された通信にも、攻撃が含まれることがある。",
+          "gain": 0.88,
+          "gapFrames": 10,
+          "emotion": "normal",
+          "pose": "point",
+          "captionText": "許可された通信にも攻撃が含まれる。",
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "門番だけじゃ全部は守れないのだ……。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "emotion": "confused",
+          "pose": "think",
+          "clear": [
+            "metan"
+          ],
+          "captionText": "門番だけじゃ全部は守れないのだ……。",
+          "performance": {
+            "id": "DESPAIR",
+            "offset": [
+              -0.16,
+              0.02
+            ],
+            "size": [
+              0.34,
+              0.2
+            ]
+          }
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-kamikakushi",
+        "gain": 0.11,
+        "fadeIn": 10,
+        "fadeOut": 10,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "ending",
+      "layout": "DIALOGUE",
+      "background": "bg-office-day-01",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "point",
+          "box": {
+            "x": 50,
+            "y": 55,
+            "width": 870,
+            "height": 1020
+          }
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "confused",
+          "pose": "think",
+          "box": {
+            "x": 1000,
+            "y": 55,
+            "width": 870,
+            "height": 1020
+          }
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 52,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 16,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 80,
+          "anchorX": "left",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "守る対象を把握して、必要な通信だけ許可する。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "captionText": "守る対象を把握して必要な通信だけ許可。",
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
+          "actor": "metan",
+          "text": "ほかのセキュリティ対策も組み合わせるのよ。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "captionText": "ほかの対策も組み合わせるのよ。",
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "なるほど！ じゃあ全部許可するのだ！",
+          "gain": 0.88,
+          "gapFrames": 16,
+          "emotion": "happy",
+          "pose": "raise",
+          "clear": [
+            "metan"
+          ],
+          "captionText": "じゃあ全部許可するのだ！",
+          "se": {
+            "asset": "se-piko",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "camera": {
+            "shot": "BUST",
+            "target": "right"
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "話を聞けーっ！",
+          "gain": 0.88,
+          "gapFrames": 54,
+          "emotion": "angry",
+          "pose": "point",
+          "clear": [
+            "zundamon"
+          ],
+          "reactions": {
+            "zundamon": {
+              "emotion": "panic",
+              "pose": "raise"
+            }
+          },
+          "se": {
+            "asset": "se-tsukkomi",
+            "frames": 6,
+            "gain": 0.24
+          },
+          "performance": {
+            "id": "TSUKKOMI",
+            "offset": [
+              0.11,
+              0.03
+            ],
+            "size": [
+              0.15,
+              0.13
+            ]
+          },
+          "camera": {
+            "shot": "CLOSE_UP",
+            "target": "left",
+            "focus": {
+              "x": 0.48,
+              "y": 0.3
+            },
+            "scale": 1.75
+          }
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-honwaka",
+        "gain": 0.1,
+        "fadeIn": 10,
+        "fadeOut": 10,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    }
+  ],
+  "extraLayers": [
+    {
+      "id": "cold-warning",
+      "type": "image",
+      "x": 45,
+      "y": 90,
+      "width": 290,
+      "height": 290,
+      "from": {
+        "speech": 0,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "fx-warning-01",
+      "z": 4
+    },
+    {
+      "id": "cold-error",
+      "type": "text",
+      "x": 175,
+      "y": 390,
+      "width": 900,
+      "height": 220,
+      "from": {
+        "speech": 0,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "ネットワークエラー\nインターネットに接続できません",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#ffffff",
+      "background": "#912d35",
+      "radius": 18
+    },
+    {
+      "id": "earlier-card",
+      "type": "text",
+      "x": 55,
+      "y": 45,
+      "width": 330,
+      "height": 105,
+      "from": {
+        "speech": 2,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 3,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "数分前",
+      "z": 5,
+      "fontSize": 56,
+      "color": "#ffffff",
+      "background": "#19283d",
+      "radius": 14,
+      "screenSpace": true
+    },
+    {
+      "id": "ui-shell",
+      "type": "solid",
+      "x": 80,
+      "y": 90,
+      "width": 1080,
+      "height": 720,
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "color": "#e7eef6",
+      "z": 1
+    },
+    {
+      "id": "ui-title",
+      "type": "text",
+      "x": 80,
+      "y": 90,
+      "width": 1080,
+      "height": 110,
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "ファイアウォール設定（架空）",
+      "z": 5,
+      "fontSize": 50,
+      "color": "#ffffff",
+      "background": "#193451"
+    },
+    {
+      "id": "ui-a",
+      "type": "text",
+      "x": 145,
+      "y": 235,
+      "width": 950,
+      "height": 110,
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "○ すべて許可",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#17232d",
+      "background": "#ffffff",
+      "align": "left",
+      "radius": 10
+    },
+    {
+      "id": "ui-b",
+      "type": "text",
+      "x": 145,
+      "y": 365,
+      "width": 950,
+      "height": 110,
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "○ 必要な通信のみ許可",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#17232d",
+      "background": "#ffffff",
+      "align": "left",
+      "radius": 10
+    },
+    {
+      "id": "ui-c",
+      "type": "text",
+      "x": 145,
+      "y": 495,
+      "width": 950,
+      "height": 110,
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "● すべて拒否",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#a32323",
+      "background": "#ffe1df",
+      "align": "left",
+      "radius": 10
+    },
+    {
+      "id": "ui-apply",
+      "type": "text",
+      "x": 620,
+      "y": 650,
+      "width": 430,
+      "height": 95,
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "設定を適用",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#fff",
+      "background": "#2468a4",
+      "radius": 12
+    },
+    {
+      "id": "ui-done",
+      "type": "text",
+      "x": 180,
+      "y": 650,
+      "width": 870,
+      "height": 95,
+      "from": {
+        "speech": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "✓  設定を変更しました",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#fff",
+      "background": "#2e7956",
+      "radius": 12
+    },
+    {
+      "id": "gate-board",
+      "type": "solid",
+      "x": 105,
+      "y": 175,
+      "width": 1710,
+      "height": 650,
+      "from": {
+        "speech": 10,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "color": "#f3f8fc",
+      "z": 1
+    },
+    {
+      "id": "gate-building",
+      "type": "image",
+      "x": 175,
+      "y": 230,
+      "width": 1000,
+      "height": 520,
+      "from": {
+        "speech": 10,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-gate-01",
+      "z": 4
+    },
+    {
+      "id": "gate-guard",
+      "type": "image",
+      "x": 1100,
+      "y": 220,
+      "width": 510,
+      "height": 540,
+      "from": {
+        "speech": 10,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-guard-01",
+      "z": 5
+    },
+    {
+      "id": "gate-rule",
+      "type": "text",
+      "x": 230,
+      "y": 700,
+      "width": 1400,
+      "height": 94,
+      "from": {
+        "speech": 11,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "通行ルールを確認",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#fff",
+      "background": "#173b60",
+      "radius": 12
+    },
+    {
+      "id": "flow-board",
+      "type": "solid",
+      "x": 100,
+      "y": 175,
+      "width": 1720,
+      "height": 650,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "color": "#edf4fa",
+      "z": 1
+    },
+    {
+      "id": "flow-internet",
+      "type": "image",
+      "x": 145,
+      "y": 255,
+      "width": 365,
+      "height": 350,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-internet-01",
+      "z": 4
+    },
+    {
+      "id": "flow-firewall",
+      "type": "image",
+      "x": 755,
+      "y": 255,
+      "width": 385,
+      "height": 350,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-firewall-01",
+      "z": 4
+    },
+    {
+      "id": "flow-server",
+      "type": "image",
+      "x": 1405,
+      "y": 255,
+      "width": 350,
+      "height": 350,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-server-01",
+      "z": 4
+    },
+    {
+      "id": "flow-label-net",
+      "type": "text",
+      "x": 105,
+      "y": 620,
+      "width": 450,
+      "height": 90,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "インターネット",
+      "z": 5,
+      "fontSize": 39,
+      "color": "#17232d"
+    },
+    {
+      "id": "flow-label-fw",
+      "type": "text",
+      "x": 675,
+      "y": 620,
+      "width": 530,
+      "height": 90,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "ファイアウォール",
+      "z": 5,
+      "fontSize": 39,
+      "color": "#17232d"
+    },
+    {
+      "id": "flow-label-server",
+      "type": "text",
+      "x": 1340,
+      "y": 620,
+      "width": 480,
+      "height": 90,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "社内システム",
+      "z": 5,
+      "fontSize": 39,
+      "color": "#17232d"
+    },
+    {
+      "id": "flow-ok",
+      "type": "text",
+      "x": 1165,
+      "y": 700,
+      "width": 270,
+      "height": 100,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "許可：通過",
+      "z": 5,
+      "fontSize": 58,
+      "color": "#fff",
+      "background": "#21754d",
+      "radius": 14
+    },
+    {
+      "id": "flow-no",
+      "type": "text",
+      "x": 735,
+      "y": 700,
+      "width": 450,
+      "height": 100,
+      "from": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "拒否：遮断",
+      "z": 5,
+      "fontSize": 58,
+      "color": "#fff",
+      "background": "#a93238",
+      "radius": 14
+    },
+    {
+      "id": "flow-summary",
+      "type": "text",
+      "x": 360,
+      "y": 700,
+      "width": 1200,
+      "height": 100,
+      "from": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "ルールに従って通信を制御",
+      "z": 5,
+      "fontSize": 48,
+      "color": "#fff",
+      "background": "#173b60",
+      "radius": 14
+    },
+    {
+      "id": "risk-warning",
+      "type": "image",
+      "x": 825,
+      "y": 120,
+      "width": 270,
+      "height": 270,
+      "from": {
+        "speech": 17,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "fx-warning-01",
+      "z": 4
+    },
+    {
+      "id": "risk-packet",
+      "type": "image",
+      "x": 795,
+      "y": 400,
+      "width": 330,
+      "height": 240,
+      "from": {
+        "speech": 18,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-packet-green-01",
+      "z": 4
+    },
+    {
+      "id": "risk-callout",
+      "type": "text",
+      "x": 665,
+      "y": 665,
+      "width": 590,
+      "height": 115,
+      "from": {
+        "speech": 18,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "許可 ≠ 安全",
+      "z": 5,
+      "fontSize": 58,
+      "color": "#fff",
+      "background": "#a82a35",
+      "radius": 14
+    },
+    {
+      "id": "ending-point-a",
+      "type": "text",
+      "x": 670,
+      "y": 50,
+      "width": 580,
+      "height": 105,
+      "from": {
+        "speech": 20,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 22,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "① 必要な通信を把握",
+      "z": 5,
+      "fontSize": 37,
+      "color": "#fff",
+      "background": "#1e506e",
+      "radius": 14
+    },
+    {
+      "id": "ending-point-b",
+      "type": "text",
+      "x": 595,
+      "y": 175,
+      "width": 730,
+      "height": 105,
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 22,
+        "edge": "start",
+        "offset": 0
+      },
+      "text": "② 他の対策と組み合わせる",
+      "z": 5,
+      "fontSize": 34,
+      "color": "#fff",
+      "background": "#1e506e",
+      "radius": 14
+    },
+    {
+      "id": "credits",
+      "type": "text",
+      "x": 250,
+      "y": 10,
+      "width": 1420,
+      "height": 52,
+      "from": {
+        "speech": 23,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": "end",
+      "text": "VOICEVOX：ずんだもん・四国めたん　／　立ち絵：坂本アヒル",
+      "z": 12,
+      "fontSize": 24,
+      "color": "#fff",
+      "background": "#182b3c",
+      "radius": 8,
+      "padding": 2,
+      "screenSpace": true
+    },
+    {
+      "id": "green-packet",
+      "type": "image",
+      "asset": "prop-packet-green-01",
+      "x": 445,
+      "y": 435,
+      "width": 112,
+      "height": 82,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 0
+      },
+      "z": 6,
+      "pathFollow": {
+        "path": "flow-green-route",
+        "from": {
+          "speech": 13,
+          "edge": "start",
+          "offset": 8
+        },
+        "to": {
+          "speech": 13,
+          "edge": "start",
+          "offset": 65
+        },
+        "rotate": false
+      }
+    },
+    {
+      "id": "red-packet",
+      "type": "image",
+      "asset": "prop-packet-red-01",
+      "x": 445,
+      "y": 435,
+      "width": 112,
+      "height": 82,
+      "from": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 49
+      },
+      "z": 6,
+      "pathFollow": {
+        "path": "flow-red-route",
+        "from": {
+          "speech": 14,
+          "edge": "start",
+          "offset": 5
+        },
+        "to": {
+          "speech": 14,
+          "edge": "start",
+          "offset": 32
+        }
+      }
+    },
+    {
+      "id": "flow-wire-in",
+      "type": "path",
+      "z": 3,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "path": {
+        "points": [
+          {
+            "target": "flow-internet",
+            "x": 0.91,
+            "y": 0.57
+          },
+          {
+            "target": "flow-firewall",
+            "x": 0.09,
+            "y": 0.57
+          }
+        ],
+        "stroke": "#86a5bb",
+        "strokeWidth": 9,
+        "arrow": true
+      }
+    },
+    {
+      "id": "flow-wire-out",
+      "type": "path",
+      "z": 3,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "path": {
+        "points": [
+          {
+            "target": "flow-firewall",
+            "x": 0.91,
+            "y": 0.57
+          },
+          {
+            "target": "flow-server",
+            "x": 0.09,
+            "y": 0.57
+          }
+        ],
+        "stroke": "#86a5bb",
+        "strokeWidth": 9,
+        "arrow": true
+      }
+    },
+    {
+      "id": "flow-green-route",
+      "type": "path",
+      "z": 3,
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 0
+      },
+      "path": {
+        "points": [
+          {
+            "target": "flow-internet",
+            "x": 0.88,
+            "y": 0.57
+          },
+          {
+            "target": "flow-firewall",
+            "x": 0.5,
+            "y": 0.57
+          },
+          {
+            "target": "flow-server",
+            "x": 0.45,
+            "y": 0.57
+          }
+        ],
+        "stroke": "#28a874",
+        "strokeWidth": 9,
+        "arrow": true,
+        "draw": {
+          "from": {
+            "speech": 13,
+            "edge": "start",
+            "offset": 0
+          },
+          "to": {
+            "speech": 13,
+            "edge": "start",
+            "offset": 25
+          }
+        }
+      }
+    },
+    {
+      "id": "flow-red-route",
+      "type": "path",
+      "z": 3,
+      "from": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "path": {
+        "points": [
+          {
+            "target": "flow-internet",
+            "x": 0.88,
+            "y": 0.57
+          },
+          {
+            "target": "flow-firewall",
+            "x": 0.03,
+            "y": 0.57
+          }
+        ],
+        "stroke": "#d54955",
+        "strokeWidth": 9,
+        "arrow": true,
+        "draw": {
+          "from": {
+            "speech": 14,
+            "edge": "start",
+            "offset": 0
+          },
+          "to": {
+            "speech": 14,
+            "edge": "start",
+            "offset": 20
+          }
+        }
+      }
+    }
+  ],
+  "extraEffects": [
+    {
+      "id": "gate-dim",
+      "type": "dim",
+      "from": {
+        "speech": 10,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "color": "#182a40",
+      "opacity": 0.4,
+      "z": 0
+    },
+    {
+      "id": "flow-dim",
+      "type": "dim",
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 16,
+        "edge": "start",
+        "offset": 0
+      },
+      "color": "#102130",
+      "opacity": 0.35,
+      "z": 0
+    }
+  ],
+  "extraMotions": [
+    {
+      "target": "gate-guard",
+      "from": {
+        "speech": 10,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 10,
+        "edge": "start",
+        "offset": 22
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "x": 160,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "x": 0,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "ui-apply",
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 1
+        },
+        {
+          "at": 0.72,
+          "scale": 1
+        },
+        {
+          "at": 0.84,
+          "scale": 0.93
+        },
+        {
+          "at": 1,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "target": "red-packet",
+      "from": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 32
+      },
+      "to": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 49
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 1,
+          "opacity": 1
+        },
+        {
+          "at": 0.4,
+          "scale": 1.2,
+          "opacity": 0.9
+        },
+        {
+          "at": 1,
+          "scale": 0.05,
+          "opacity": 0
+        }
+      ]
+    }
+  ],
+  "extraVisualEffects": [
+    {
+      "id": "flow-green-glow",
+      "type": "glow",
+      "target": "green-packet",
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 0
+      },
+      "color": "#46eaa4",
+      "radius": 18
+    },
+    {
+      "id": "flow-firewall-green",
+      "type": "glow",
+      "target": "flow-firewall",
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 30
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 54
+      },
+      "color": "#4cdd94",
+      "radius": 22
+    },
+    {
+      "id": "flow-firewall-red",
+      "type": "glow",
+      "target": "flow-firewall",
+      "from": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 30
+      },
+      "to": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 55
+      },
+      "color": "#f05260",
+      "radius": 22
+    },
+    {
+      "id": "cold-warning-glow",
+      "type": "glow",
+      "target": "cold-warning",
+      "from": {
+        "speech": 0,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "color": "#f57373",
+      "radius": 15
+    },
+    {
+      "id": "earlier-wipe",
+      "type": "fadeColor",
+      "from": {
+        "speech": 2,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 2,
+        "edge": "start",
+        "offset": 10
+      },
+      "color": "#172539",
+      "mode": "in",
+      "opacity": 1
+    }
+  ],
+  "flowTemplates": {
+    "rejectImpact": {
+      "params": [
+        "x",
+        "y"
+      ],
+      "body": {
+        "op": "parallel",
+        "steps": [
+          {
+            "op": "visual",
+            "frames": 18,
+            "data": {
+              "type": "shockwave",
+              "x": {
+                "$arg": "x"
+              },
+              "y": {
+                "$arg": "y"
+              },
+              "radius": 105,
+              "color": "#ff6977",
+              "opacity": 0.85
+            }
+          },
+          {
+            "op": "visual",
+            "frames": 18,
+            "data": {
+              "type": "particles",
+              "x": {
+                "$arg": "x"
+              },
+              "y": {
+                "$arg": "y"
+              },
+              "radius": 105,
+              "color": "#ff6977",
+              "opacity": 0.8,
+              "count": 18,
+              "seed": 17
+            }
+          }
+        ]
+      }
+    }
+  },
+  "flows": [
+    {
+      "from": {
+        "speech": 14,
+        "edge": "start",
+        "offset": 32
+      },
+      "body": {
+        "op": "call",
+        "name": "rejectImpact",
+        "args": {
+          "x": 767,
+          "y": 455
+        }
+      }
+    }
+  ],
+  "typography": {
+    "fontPreset": "keifont"
+  }
+}

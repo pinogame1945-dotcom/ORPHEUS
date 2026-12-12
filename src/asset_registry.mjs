@@ -19,7 +19,11 @@ export function compileRegistry(manifest={version:1,assets:[],actors:[]}){
  for(const a of manifest.actors){
   check(a&&id(a.id)&&!actors.has(a.id),'Invalid/duplicate actor id');
   check(Object.hasOwn(VOICES,a.speaker),'Invalid actor voice '+a.id);
-  if(a.kind==='portrait')check(CAST.includes(a.portrait)&&a.speaker===a.portrait,'Invalid PSD actor '+a.id);
+  if(a.kind==='portrait'){
+   check(CAST.includes(a.portrait)&&a.speaker===a.portrait,'Invalid PSD actor '+a.id);
+   check(a.blinkOffset===undefined||Number.isSafeInteger(a.blinkOffset)&&a.blinkOffset>=0&&a.blinkOffset<=10000,'Invalid actor blink offset '+a.id);
+   check(a.portraitCredit===undefined||typeof a.portraitCredit==='string'&&a.portraitCredit.trim().length>0&&a.portraitCredit.length<=300,'Invalid portrait credit '+a.id);
+  }
   else check(a.kind==='static'&&assets.get(a.asset)?.kind==='character','Invalid static actor '+a.id);
   actors.set(a.id,{...a});
  }

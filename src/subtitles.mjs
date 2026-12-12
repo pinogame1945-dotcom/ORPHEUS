@@ -9,7 +9,8 @@ export function exportSubtitles(t,format='srt',fps=30){
  const entries=t.speech.map((s,i)=>{
   if(!Number.isSafeInteger(s.from)||!Number.isSafeInteger(s.to)||s.from<last||s.to<=s.from||s.to>t.durationInFrames||typeof s.text!=='string')throw Error('Invalid subtitle interval '+i);
   last=s.to;
-  const text=s.text.replace(/[\r\n\t]+/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const plain=s.text.replace(/[\r\n\t]+/g,' ');
+  const text=format==='vtt'?plain.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):plain;
   const sep=format==='srt'?',':'.';
   return (format==='srt'?(i+1)+'\n':'')+stamp(s.from,fps,sep)+' --> '+stamp(s.to,fps,sep)+'\n'+text;
  });
