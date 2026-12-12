@@ -7,7 +7,8 @@
     "test": "node --test",
     "prepareVideo": "node scripts/prepare.mjs",
     "render": "remotion render src/index.jsx ORPHEUS out/demo.mp4 --props=out/timeline.json --concurrency=2",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "previewStage": "node scripts/preview_stage.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",

@@ -22,7 +22,7 @@ export function compileEffects(config,layers,anchor,duration,ids){
    return {...out,target:e.target,start:e.start,end:e.end,ease:e.ease??'smooth',hold:e.hold??false};
   }
   if(e.type==='move'||e.type==='actor_shake'){
-   const target=byId.get(e.target);check(target&&!target.attachTo&&(target.type==='portrait'||target.actorId)&&from>=target.from&&to<=target.to,'Invalid actor motion target '+e.id);
+   const target=byId.get(e.target);check(target&&!target.attachTo&&(e.type==='move'||target.type==='portrait'||target.actorId)&&from>=target.from&&to<=target.to,'Invalid actor motion target '+e.id);
    if(e.type==='move'){
     const a=e.start,b=e.end;
     check(a&&b&&[a.x,a.y,b.x,b.y].every(v=>range(v,-1920,1920)),'Invalid move endpoints');

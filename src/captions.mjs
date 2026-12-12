@@ -34,6 +34,7 @@ export function compileCaptions(config,speech,anchor,duration,registry,ids,prefi
   check(registry.actors.has(actor)&&input&&typeof input==='object','Unknown caption actor '+actor);
   const s={fontSize:44,padding:14,gap:10,maxLines:2,maxStack:3,color:'#111111',background:'#ffffff',borderColor:'#39864c',radius:22,z:10,align:'center',anchorX:'left',...input};
   s.lineHeight=s.lineHeight??Math.ceil(s.fontSize*1.35);
+  check(s.presentation===undefined||['box','outline'].includes(s.presentation),'Invalid caption presentation');
   check([s.x,s.y,s.maxWidth,s.fontSize,s.padding,s.gap,s.lineHeight,s.radius].every(finite)&&s.x>=0&&s.y>=0&&s.fontSize>0&&s.padding>=0&&s.gap>=0&&s.lineHeight>=s.fontSize&&s.radius>=0&&s.maxWidth>0,'Invalid caption style '+actor);
   check(integer(s.maxLines)&&s.maxLines>=1&&s.maxLines<=4&&integer(s.maxStack)&&s.maxStack>=1&&s.maxStack<=6&&integer(s.z)&&['left','right','center'].includes(s.anchorX),'Invalid caption limits '+actor);
   const left=s.anchorX==='right'?s.x-s.maxWidth:s.anchorX==='center'?s.x-s.maxWidth/2:s.x;
