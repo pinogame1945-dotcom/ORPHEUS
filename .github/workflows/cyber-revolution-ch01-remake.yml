@@ -1,4 +1,4 @@
-name: ORPHEUS Cyber Revolution Chapter 01 remake opening
+name: ORPHEUS Cyber Revolution Chapter 01 full remake
 on:
   push:
     branches: ['demo/cyber-revolution-ch01-remake']
@@ -9,7 +9,7 @@ jobs:
   render:
     if: github.ref == 'refs/heads/demo/cyber-revolution-ch01-remake'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -42,8 +42,8 @@ jobs:
       - name: Prepare scene and portraits
         run: |
           python3 scripts/import_asset_packs.py
-          python3 episodes/cyber-revolution-2026/prepare.py
-          node scripts/compile_script.mjs episodes/cyber-revolution-2026/chapter01-remake-opening.json assets-local/library-manifest.json
+          python3 episodes/cyber-revolution-2026/prepare-remake.py
+          node scripts/compile_script.mjs out/chapter01-remake-prepared.json assets-local/library-manifest.json
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
       - name: Start VOICEVOX
         run: |
@@ -61,20 +61,20 @@ jobs:
       - name: Render 720p review and verify media
         run: |
           npm run previewStage
-          mv out/stage-preview.mp4 out/cyber-revolution-ch01-remake-opening.mp4
-          ffprobe -v error -show_streams -show_format -of json out/cyber-revolution-ch01-remake-opening.mp4 > out/remake-opening-probe.json
-          node -e "const p=require('./out/remake-opening-probe.json');const t=require('./out/stage-timeline.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1280||v.height!==720||v.r_frame_rate!=='30/1'||Number(v.nb_frames)!==t.durationInFrames||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
-          ffmpeg -v error -xerror -i out/cyber-revolution-ch01-remake-opening.mp4 -f null -
+          mv out/stage-preview.mp4 out/cyber-revolution-ch01-remake-full.mp4
+          ffprobe -v error -show_streams -show_format -of json out/cyber-revolution-ch01-remake-full.mp4 > out/remake-full-probe.json
+          node -e "const p=require('./out/remake-full-probe.json');const t=require('./out/stage-timeline.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1280||v.height!==720||v.r_frame_rate!=='30/1'||Number(v.nb_frames)!==t.durationInFrames||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
+          ffmpeg -v error -xerror -i out/cyber-revolution-ch01-remake-full.mp4 -f null -
           npm run subtitles
-          npm run review -- out/cyber-revolution-ch01-remake-opening.mp4
-          ffmpeg -v error -i out/cyber-revolution-ch01-remake-opening.mp4 -vf 'fps=1/3,scale=360:202,tile=3x5' -frames:v 1 out/mobile-review.jpg
+          npm run review -- out/cyber-revolution-ch01-remake-full.mp4
+          ffmpeg -v error -i out/cyber-revolution-ch01-remake-full.mp4 -vf 'fps=1/12,scale=360:202,tile=4x6' -frames:v 1 out/mobile-review.jpg
       - name: Upload combined video and reports only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ORPHEUS-cyber-revolution-ch01-remake-opening
+          name: ORPHEUS-cyber-revolution-ch01-remake-full
           path: |
-            out/cyber-revolution-ch01-remake-opening.mp4
-            out/remake-opening-probe.json
+            out/cyber-revolution-ch01-remake-full.mp4
+            out/remake-full-probe.json
             out/stage-credits.json
             out/stage-preflight.json
             out/preview-metrics.json
@@ -90,7 +90,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: remake-opening-diagnostics
+          name: remake-full-diagnostics
           path: |
             out/stage-preflight.json
             out/caption-font-report.json
