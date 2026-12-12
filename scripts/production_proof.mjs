@@ -1,0 +1,10 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {compileStage} from '../src/stage.mjs';
+await mkdir('public/generated',{recursive:true});await mkdir('out',{recursive:true});
+execFileSync('ffmpeg',['-y','-v','error','-f','lavfi','-i','sine=frequency=220:sample_rate=24000:duration=2','-af','volume=.08','public/generated/production-tone.wav']);
+const legacy={scenes:[{speaker:'a',text:'Phase seven',audio:'generated/production-tone.wav',audioFrames:60,mouth:Array(60).fill(0)},{speaker:'a',text:'Phase eight',audio:'generated/production-tone.wav',audioFrames:60,mouth:Array(60).fill(0)}]};
+const plan={version:1,speech:[{line:0},{line:1}],layers:[{id:'bg',type:'solid',color:'#14253c',z:0},{id:'first',type:'text',text:'PRODUCTION',x:100,y:200,width:1720,height:500,fontSize:100,color:'#ffffff',from:0,to:60,z:2},{id:'second',type:'text',text:'ACCELERATION',x:100,y:200,width:1720,height:500,fontSize:100,color:'#ffffff',from:60,to:120,z:2}]};
+const t=compileStage(plan,legacy);
+t.layoutScenes=[{from:0,to:60},{from:60,to:120}];
+await writeFile('out/stage-timeline.json',JSON.stringify(t,null,2));
