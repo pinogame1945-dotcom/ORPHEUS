@@ -5,6 +5,11 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
+if __package__:
+    from .cast_acting import export_variants
+else:
+    from cast_acting import export_variants
 import tempfile
 import zipfile
 import numpy as np
@@ -61,7 +66,7 @@ def transparent_composite(psd):
     return image
 
 
-def prepare(speaker, source, workspace, output):
+def prepare(speaker, source, workspace, output, episode):
     archive = workspace / (speaker + ".zip")
     supplied = Path(os.environ.get("ORPHEUS_CAST_DIR", "assets-local")) / archive.name
     if supplied.is_file():
@@ -84,25 +89,22 @@ def prepare(speaker, source, workspace, output):
     print(f"Verified ZIP: {source['name']} SHA-256 {digest}", flush=True)
     print(f"PSD {source['name']} size={psd.size} channels={psd.channels}", flush=True)
     print(json.dumps(describe(psd), ensure_ascii=False), flush=True)
-    image = transparent_composite(psd)
-    image = image.crop(image.getchannel("A").getbbox())
-    if min(image.size) < 100:
-        raise RuntimeError("Portrait unexpectedly small")
-    image.thumbnail((1000, 1400), Image.Resampling.LANCZOS)
-    image.save(output / (speaker + ".png"))
+    layers = describe(psd)
+    variants = export_variants(psd, speaker, episode, output, transparent_composite)
     return {"name": source["name"], "page": source["page"], "sha256": digest,
-            "size": list(image.size), "layers": describe(psd)}
+            "layers": layers, **variants}
 
 def main():
     output = Path("public/generated/cast")
     output.mkdir(parents=True, exist_ok=True)
     Path("out").mkdir(exist_ok=True)
+    episode = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 else 'episodes/demo.json').read_text(encoding='utf-8'))
     report = {}
     with tempfile.TemporaryDirectory() as work:
         for speaker, source in SOURCES.items():
-            report[speaker] = prepare(speaker, source, Path(work), output)
+            report[speaker] = prepare(speaker, source, Path(work), output, episode)
     Path("out/cast-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("Verified both author ZIPs and exported transparent PSD portraits.")
+    print("Verified both author ZIPs and exported animated cast variants.")
 
 if __name__ == "__main__":
     main()

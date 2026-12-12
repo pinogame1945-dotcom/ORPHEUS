@@ -1,3 +1,4 @@
+import {validateStage} from './acting.mjs';
 export const FPS=30, WIDTH=1920, HEIGHT=1080;
 export const VOICES={a:{id:3,name:'ずんだもん',credit:'VOICEVOX:ずんだもん'},b:{id:2,name:'四国めたん',credit:'VOICEVOX:四国めたん'}};
 export const VISUALS=['intro','network','rules','limits','summary'];
@@ -11,6 +12,7 @@ export function validateEpisode(e){
  const speakers=new Set();
  for(const [i,s] of e.scenes.entries()){
   if(!s||!Object.hasOwn(VOICES,s.speaker)||!VISUALS.includes(s.visual)||typeof s.text!=='string'||!s.text.trim()||/[\r\n\t]/.test(s.text)||wrap(s.text).length>2) throw Error('Invalid scene '+i+' (max 46 characters)');
+  validateStage(s.stage);
   speakers.add(s.speaker);
  }
  if(speakers.size!==2) throw Error('Both speakers required');
