@@ -1,0 +1,878 @@
+{
+  "version": 1,
+  "title": "サイバー犯罪の産業革命 冒頭リメイク",
+  "typography": {
+    "fontPreset": "keifont"
+  },
+  "scenes": [
+    {
+      "id": "peace",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-sunny-bedroom-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "bgm": {
+        "asset": "bgm-honwaka",
+        "gain": 0.085,
+        "fadeIn": 6,
+        "fadeOut": 6,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "今日も平和な一日なのだ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-sunny-bedroom-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "bgm": {
+        "asset": "bgm-honwaka",
+        "gain": 0.085,
+        "fadeIn": 6,
+        "fadeOut": 6,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "ん？ 個人情報漏洩のお知らせ？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "se": {
+            "asset": "se-piko",
+            "frames": 10,
+            "gain": 0.22
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "また別の会社が不正アクセスを受けているのだ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "se": {
+            "asset": "se-piko",
+            "frames": 10,
+            "gain": 0.22
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "こっちも情報漏洩の可能性あり……。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "se": {
+            "asset": "se-piko",
+            "frames": 10,
+            "gain": 0.22
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "僕の個人情報、もう世界デビューしてるんじゃないのだ？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "id": "punchline",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-sunny-bedroom-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "本人より先に海外進出できてよかったじゃない。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "emotion": "happy"
+        },
+        {
+          "actor": "zundamon",
+          "text": "そんなグローバル化は望んでないのだ！",
+          "gain": 0.88,
+          "gapFrames": 15,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "angry",
+          "pose": "raise",
+          "se": {
+            "asset": "se-tsukkomi",
+            "frames": 10,
+            "gain": 0.22
+          },
+          "camera": {
+            "shot": "BUST",
+            "target": "right",
+            "focus": {
+              "x": 0.5,
+              "y": 0.25
+            },
+            "scale": 1.35
+          }
+        }
+      ]
+    },
+    {
+      "id": "reset",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-sunny-bedroom-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        },
+        "right": {
+          "fontSize": 58,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 820,
+          "padding": 12,
+          "lineHeight": 68,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "left",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 12,
+          "paddingBottom": 12
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "でも、最近こういうニュース、多すぎないのだ？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.12
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        },
+        {
+          "actor": "metan",
+          "text": "気のせいか、それとも何かが変わったのか。",
+          "gain": 0.88,
+          "gapFrames": 9,
+          "prosody": {
+            "speedScale": 1.12
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "emotion": "normal"
+        },
+        {
+          "actor": "metan",
+          "text": "なぜ今なのか。公表された事案の数字から考えてみましょう。",
+          "gain": 0.88,
+          "clear": [
+            "zundamon"
+          ],
+          "gapFrames": 8,
+          "prosody": {
+            "speedScale": 1.12
+          }
+        }
+      ]
+    },
+    {
+      "id": "chapter",
+      "layout": "CHAPTER_CARD",
+      "narrator": "metan",
+      "chapter": {
+        "number": "第一章",
+        "title": "何かがおかしい",
+        "kicker": "2026年、サイバー犯罪の産業革命",
+        "subtitle": "なぜ今、異変が起きているのか"
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "2026年、サイバー犯罪の産業革命。",
+          "caption": "CLEAR_ALL",
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "gapFrames": 9,
+          "gain": 0.88
+        }
+      ]
+    }
+  ],
+  "extraLayers": [
+    {
+      "id": "notification-panel",
+      "type": "solid",
+      "from": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 390,
+      "y": 60,
+      "width": 1140,
+      "height": 720,
+      "color": "#14283d",
+      "z": 4
+    },
+    {
+      "id": "fiction-label",
+      "type": "text",
+      "from": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 435,
+      "y": 79,
+      "width": 1050,
+      "height": 60,
+      "text": "架空の通知・イメージ",
+      "fontSize": 34,
+      "color": "#cfdae6",
+      "background": "transparent",
+      "z": 6
+    },
+    {
+      "id": "phone-insert",
+      "type": "image",
+      "from": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-smartphone-blank-20261213",
+      "x": 430,
+      "y": 170,
+      "width": 350,
+      "height": 565,
+      "fit": "contain",
+      "z": 5
+    },
+    {
+      "id": "notice-remake-1",
+      "type": "text",
+      "from": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 785,
+      "y": 178,
+      "width": 700,
+      "height": 132,
+      "text": "個人情報漏洩のお知らせ",
+      "fontSize": 43,
+      "color": "#16283b",
+      "background": "#e9f2fc",
+      "radius": 20,
+      "padding": 12,
+      "z": 7
+    },
+    {
+      "id": "notice-remake-2",
+      "type": "text",
+      "from": {
+        "speech": 2,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 785,
+      "y": 350,
+      "width": 700,
+      "height": 132,
+      "text": "不正アクセスのお知らせ",
+      "fontSize": 43,
+      "color": "#16283b",
+      "background": "#fff2db",
+      "radius": 20,
+      "padding": 12,
+      "z": 7
+    },
+    {
+      "id": "notice-remake-3",
+      "type": "text",
+      "from": {
+        "speech": 3,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 785,
+      "y": 522,
+      "width": 700,
+      "height": 132,
+      "text": "情報漏洩の可能性について",
+      "fontSize": 43,
+      "color": "#16283b",
+      "background": "#ffe2e4",
+      "radius": 20,
+      "padding": 12,
+      "z": 7
+    },
+    {
+      "id": "world-joke",
+      "type": "text",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 805,
+      "y": 695,
+      "width": 650,
+      "height": 70,
+      "text": "本人より先に世界へ？",
+      "fontSize": 42,
+      "background": "#d4f3ef",
+      "color": "#14283d",
+      "radius": 16,
+      "z": 8
+    },
+    {
+      "id": "joke-card",
+      "type": "image",
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "asset": "prop-personal-info-card-20261213",
+      "x": 755,
+      "y": 160,
+      "width": 410,
+      "height": 300,
+      "fit": "contain",
+      "z": 5
+    },
+    {
+      "id": "joke-label",
+      "type": "text",
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 24
+      },
+      "to": {
+        "speech": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 630,
+      "y": 485,
+      "width": 660,
+      "height": 108,
+      "text": "本人より先に海外進出",
+      "fontSize": 52,
+      "background": "#fff3d6",
+      "color": "#17232d",
+      "radius": 20,
+      "z": 6
+    }
+  ],
+  "extraMotions": [
+    {
+      "target": "notice-remake-1",
+      "from": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 12
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "x": 85,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "spring",
+          "spring": {
+            "mass": 1,
+            "stiffness": 180,
+            "damping": 12,
+            "seconds": 0.5
+          }
+        },
+        {
+          "at": 1,
+          "x": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "notice-remake-2",
+      "from": {
+        "speech": 2,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 2,
+        "edge": "start",
+        "offset": 12
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "x": 85,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "spring",
+          "spring": {
+            "mass": 1,
+            "stiffness": 180,
+            "damping": 12,
+            "seconds": 0.5
+          }
+        },
+        {
+          "at": 1,
+          "x": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "notice-remake-3",
+      "from": {
+        "speech": 3,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 3,
+        "edge": "start",
+        "offset": 12
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "x": 85,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "spring",
+          "spring": {
+            "mass": 1,
+            "stiffness": 180,
+            "damping": 12,
+            "seconds": 0.5
+          }
+        },
+        {
+          "at": 1,
+          "x": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "joke-card",
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 24
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "x": -480,
+          "y": 130,
+          "rotation": -12,
+          "opacity": 0,
+          "scale": 0.5,
+          "ease": "easeOut"
+        },
+        {
+          "at": 0.45,
+          "x": -160,
+          "y": -110,
+          "rotation": 12,
+          "opacity": 1,
+          "scale": 1.1,
+          "ease": "smooth"
+        },
+        {
+          "at": 1,
+          "x": 0,
+          "y": 0,
+          "rotation": 0,
+          "opacity": 1,
+          "scale": 1
+        }
+      ]
+    },
+    {
+      "target": "joke-label",
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 24
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 36
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.15,
+          "opacity": 0,
+          "ease": "spring"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    }
+  ]
+}
