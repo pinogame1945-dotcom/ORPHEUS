@@ -7,7 +7,7 @@ const clamp=v=>Math.max(0,Math.min(1,v));
 const lerp=(a,b,p)=>a+(b-a)*p;
 export function compileEffects(config,layers,anchor,duration,ids){
  if(config===undefined)return [];
- check(Array.isArray(config)&&config.length<=200,'Invalid effects');
+ check(Array.isArray(config)&&config.length<=2000,'Invalid effects');
  const byId=new Map(layers.map(l=>[l.id,l]));
  return config.map((e,i)=>{
   check(e&&typeof e.id==='string'&&e.id&&!ids.has(e.id),'Duplicate/missing effect ID');ids.add(e.id);

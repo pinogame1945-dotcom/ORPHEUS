@@ -7,6 +7,11 @@ import {expandLayouts} from './layouts.mjs';
 import {compileChart} from './charts.mjs';
 import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
+import {compileMotionTracks} from './keyframes.mjs';
+import {compileMedia,MEDIA_KINDS} from './media.mjs';
+import {compileGraphGeometry,compileGraphLinks,compileShape} from './graph.mjs';
+import {compileFlows} from './flow.mjs';
+import {compileVisualEffects} from './visual_effects.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
 import {anchorBox,validateAnchors,compileCameras} from './camera.mjs';
 export {assetPath} from './asset_registry.mjs';
@@ -44,7 +49,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
   check(l&&typeof l.id==='string'&&l.id&&!ids.has(l.id),'Duplicate/missing layer id');ids.add(l.id);
   const from=anchor(l.from??0),to=anchor(l.to??'end'),z=l.z??0;
   check(int(from)&&int(to)&&from>=0&&to>from&&to<=durationInFrames&&int(z),'Invalid interval '+l.id);
-  check(['solid','image','text','portrait','actor','chart'].includes(l.type),'Unknown layer type '+l.id);
+  check(['solid','image','text','portrait','actor','chart','media','group','shape','path'].includes(l.type),'Unknown layer type '+l.id);
   const x=l.x??0,y=l.y??0,width=l.width??(l.attachTo?1:WIDTH),height=l.height??(l.attachTo?1:HEIGHT);
   check([x,y,width,height].every(Number.isFinite)&&width>0&&height>0,'Invalid geometry '+l.id);
   check(l.opacity===undefined||(Number.isFinite(l.opacity)&&l.opacity>=0&&l.opacity<=1),'Invalid opacity');
@@ -62,9 +67,11 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
     out.src=registry.assets.get(l.asset).path;
    }
    assetPath(out.src);
-   if(out.asset)check(!['music','sfx'].includes(registry.assets.get(out.asset)?.kind),'Audio asset cannot be image');
+   if(out.asset)check(!['music','sfx',...MEDIA_KINDS].includes(registry.assets.get(out.asset)?.kind),'Audio asset cannot be image');
    check(out.flip===undefined||typeof out.flip==='boolean','Invalid image flip');
   }
+  if(l.type==='media')return compileMedia(out,registry);
+  if(l.type==='shape')out.shape=compileShape(l.shape);
   if(l.type==='chart')out.chart=compileChart(l.chart);
   if(l.type==='solid')check(typeof l.color==='string'&&l.color.length>0,'Missing color');
   if(l.type==='text'){
@@ -82,6 +89,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
   }
   return out;
  });
+ compileGraphGeometry(layers);
  const byId=new Map(layers.map(l=>[l.id,l]));
  for(const l of layers){
   if(l.attachTo===undefined)continue;
@@ -103,12 +111,16 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
  layers.push(...compileCaptions(plan.captions,speech,anchor,durationInFrames,registry,ids));
  for(const group of layout.captions)layers.push(...compileCaptions(group.config,speech,anchor,group.to,registry,ids,group.prefix));
  layers.sort((a,b)=>a.z-b.z||a.order-b.order);
- const effects=compileEffects(plan.effects,layers,anchor,durationInFrames,ids);
- const audioTracks=compileAudio(plan.audio,registry,anchor,durationInFrames);
+ const flow=compileFlows(plan.flows,plan.flowTemplates,anchor,durationInFrames);
+ const effects=compileEffects([...(plan.effects??[]),...flow.effects],layers,anchor,durationInFrames,ids);
+ const visualEffects=compileVisualEffects([...(plan.visualEffects??[]),...flow.visualEffects],layers,anchor,durationInFrames,ids);
+ const audioTracks=compileAudio([...(plan.audio??[]),...flow.audio],registry,anchor,durationInFrames);
  const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
  for(const l of layers.filter(l=>l.type==='image'&&!l.asset))for(const a of registry.assets.values())if(a.path===l.src)used.add(a.id);
  const cameras=compileCameras(plan.cameras,layers,anchor,durationInFrames);
- return {durationInFrames,speech,layers,audioTracks,effects,...(cameras.length?{cameras}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
+ const motionTracks=compileMotionTracks([...(plan.motionTracks??[]),...flow.motionTracks],layers,anchor,durationInFrames);
+ compileGraphLinks(layers,anchor,effects,motionTracks);
+ return {durationInFrames,speech,layers,audioTracks,effects,...(visualEffects.length?{visualEffects}:{}),...(cameras.length?{cameras}:{}),...(motionTracks.length?{motionTracks}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);
@@ -125,6 +137,7 @@ export function stageAssets(stage){
  const assets=new Set([...stage.speech.map(s=>s.audio),...(stage.audioTracks??[]).map(t=>t.src)]);
  for(const l of stage.layers){
   if(l.type==='image')assets.add(l.src);
+  if(l.type==='media'){assets.add(l.src);if(l.renderSrc)assets.add(l.renderSrc);for(const p of l.frameSources??[])assets.add(p);}
   if(l.type==='portrait')for(const role of actingRoles(l))for(const eyes of ['eyes','blink'])for(const mouth of ['closed','mid','open'])
    assets.add('generated/cast/'+[l.actor,role.emotion,role.pose,eyes,mouth].join('-')+'.png');
  }

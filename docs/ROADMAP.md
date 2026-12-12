@@ -8,9 +8,11 @@
 ## 現状
 2026-12-13 (JST): v0.6〜v0.16.1、制作高速化・カメラ・身体基準点・演出ライブラリ、ファイアウォールV3の研究成果を統合する v0.17.0 を準備。統合元のエンジンCI（58件のNodeテスト、実レンダー、速度実証）およびV3実レンダーは成功済み。美的品質は引き続き人間が評価する。旧実験ブランチと非公開素材保管庫は削除・変更しない。
 
+2026-12-13: Next Generation Phase 1〜8 の中核実装を v0.18.0 開発版へ統合。各ブランチの合成素材によるCIは成功。統合後の回帰CI・実素材作品の評価・Claudeレビューは別途必要。
+
 ### 次の優先課題
 - Anchor Editor: キャラごとの身体基準点・演出位置を画面で調整、カメラ・反転時の確認、JSON保存。座標計算をエンジンと共有する。任意の制作ツールとして追加し、新たな美的品質ゲートにはしない。
-- 別題材での制作実証。差分プレビューは任意利用、本番レンダリングの再利用は未実証。
+- 別題材での制作実証。差分プレビューは任意利用。本番差分レンダリングは短い合成素材で実証済み、実素材・長尺では未検証。
 - 実行をまたぐ非公開素材・音声・立ち絵のキャッシュは保留。公開CIキャッシュは公開依存関係に限定する。
 
 ## 素材登録の運用（ユーザー合意）
@@ -51,3 +53,17 @@
 
 ## 開発原則
 素材・脚本・画面構成・レンダリングを分離する。今回の教材専用の処理はハードコードしない。機能追加はテストとデモを伴い、CIの成功と作品の美的品質は区別する。
+
+## Next generation — v0.18.0 統合対象
+
+Phase 1 MOTION: generic frame-addressable keyframes, rotation, scale, opacity, pivot, simultaneous targets, continuous camera and repeat/ping-pong. See docs/motion-keyframes.md; verify CI before declaring completion. Subsequent phases: MEDIA (video/GIF), GRAPH (hierarchy), PATH & SHAPE, EFFECTS, FLOW, PRODUCTION (long-form), ACCELERATION (measure throughout). Keep existing v0.17/v0.18 production demonstrations and v1.0 acceptance goals; do not replace them with feature accumulation.
+
+Phase 2 MEDIA: registered MP4/WebM/GIF layers, trim/speed/reverse/loop, explicit clip audio, alpha/chroma and rectangular mask; see docs/media-clips.md. Core implemented on feat/media-clips, subject to proof CI. GRAPH follows after review.
+
+Phase 3/4 GRAPH & PATH/SHAPE core: nested transforms, group opacity, live anchor connections, polyline/cubic paths, arc-length movement, tangent rotation, progressive drawing and basic shapes. See docs/graph-path.md. Morphing, chart animation and automatic graph layout remain follow-ups. CI proof required before completion claims.
+
+Phase 5/6 EFFECTS & FLOW core: deterministic stylized particles, filters, speech-driven brightness, isolated parallax, color-cover transitions, timed sequence/parallel/stagger/repeat/wait/cue, parameterized external flow and scene templates. See docs/effects-flow.md. True two-scene transitions and temporal motion blur are follow-ups. CI proof required before completion claims.
+
+Phase 7/8 PRODUCTION & ACCELERATION core: bounded long scripts, full-resolution segmented export, cache reuse and timings, speech subtitles and finished-video frame review. See docs/production-acceleration.md. Synthetic long timeline and short actual-render proof are distinct; full long-form production and remaining roadmap items require follow-up. No release claim until CI and real-media evaluation.
+
+各フェーズの中核CIは統合前に合格。未実装項目および統合後の確認事項は [INTEGRATION-v0.18.md](INTEGRATION-v0.18.md) を参照。

@@ -1,6 +1,6 @@
-# ORPHEUS v0.17.0 — From Knowledge to Narrative
+# ORPHEUS v0.18.0 — From Knowledge to Narrative
 
-AIと人間が脚本・演出を設計し、登録済みの素材を組み合わせて解説動画を生成する制作エンジン。2026-12-13 (JST) に v0.6〜v0.17 の研究成果を統合。旧来の固定デモも互換性維持のため残しています。
+AIと人間が脚本・演出を設計し、登録済みの素材を組み合わせて解説動画を生成する制作エンジン。2026-12-13 (JST) に v0.17 基盤と Next Generation Phase 1〜8 の中核研究成果を統合。Claudeレビュー前の開発版。旧来の固定デモも互換性維持のため残しています。
 
 ## 現在の機能
 
@@ -10,6 +10,11 @@ AIと人間が脚本・演出を設計し、登録済みの素材を組み合わ
 - カメラカット、身体基準点、追従する小道具、縁取り字幕、8種類の任意演出プリセット
 - 音声・立ち絵のローカルキャッシュ、音声並列生成、高速プレビュー、シーン差分プレビュー
 - 構造・素材・音声・出力検査。美的品質は目視判断し、演出の選択は制作者に委ねる。
+
+- MOTION / MEDIA: キーフレーム、動画・GIF素材、逆再生、透過・クロマキー
+- GRAPH / PATH: 階層、動的接続、経路アニメーション、基本図形
+- EFFECTS / FLOW: 粒子・フィルター・単色場面転換、引数付き演出・シーンテンプレート
+- PRODUCTION / ACCELERATION: 長尺台本（最大600台詞・200シーン）、本番差分出力、SRT/VTT、フレームレビュー
 
 ## 基本の制作フロー
 
@@ -34,6 +39,10 @@ npm run diffPreview
 # 本番の1080p/30fpsレンダー
 npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
 node scripts/verify_stage.mjs
+# 任意: 1080p差分出力（実験機能）
+npm run renderFinal
+npm run subtitles
+npm run review -- out/stage.mp4
 ```
 
 非公開素材を利用する際は、素材パックの取得・取り込みを先に行い、コンパイラとステージ準備に同じ `assets-local/library-manifest.json` を指定する。詳細は素材ライブラリ文書を参照。既存の `ORPHEUS_ASSETS_TOKEN` は取得工程だけに渡す。原素材、認証情報、生成済み立ち絵・音声キャッシュを公開リポジトリや公開CIキャッシュに保存しない。
@@ -45,12 +54,15 @@ node scripts/verify_stage.mjs
 - production speed proof: 音声・立ち絵・差分プレビューの速度と再利用を検証（手動実行可）
 - firewall V3 public render: main から手動実行、または demo/firewall-v3 への push。非公開素材保管庫を読み取り、完成動画とレポートのみを成果物にする。
 
+- Next Generation proof: 各Phaseの独立実証は手動実行可能。production acceleration proof は main push / PR でも実行し、短い合成素材の差分出力を検証。
+
 ## ドキュメント
 
-- [ロードマップ](docs/ROADMAP.md)
+- [ロードマップ](docs/ROADMAP.md) / [v0.18統合記録・レビュー論点](docs/INTEGRATION-v0.18.md)
+- [MOTION](docs/motion-keyframes.md) / [MEDIA](docs/media-clips.md) / [GRAPH & PATH](docs/graph-path.md) / [EFFECTS & FLOW](docs/effects-flow.md) / [PRODUCTION & ACCELERATION](docs/production-acceleration.md)
 - [脚本仕様](docs/script-v0.14.md) / [レイアウト](docs/layouts-v0.13.md) / [素材](docs/asset-library-v0.12.md)
 - [速度・プレビュー](docs/production-speed.md) / [カメラ・アンカー](docs/production-camera.md) / [演出・差分プレビュー](docs/production-iteration.md)
 - [ファイアウォール V3](docs/firewall-v3.md) / [品質検査](docs/quality-v0.16.md)
 - [v0.5系の互換機能・音声評価・立ち絵取得とライセンス](docs/legacy-v0.5.md)
 
-VOICEVOX:ずんだもん・四国めたん、立ち絵:坂本アヒル。個々の素材の利用条件と必要なクレジットは公開前に確認すること。現状は研究成果の統合版であり、Anchor Editor は未実装。シーン差分はプレビュー向け、最終出力は従来方式。キャラクター固有の座標校正と別題材での汎用性評価が次の課題。
+VOICEVOX:ずんだもん・四国めたん、立ち絵:坂本アヒル。個々の素材の利用条件と必要なクレジットは公開前に確認すること。現状は研究成果の統合版であり、Anchor Editor は未実装。最終差分出力は任意の実験機能。実素材の長尺レンダリングと画質・音声同期・速度の比較は未検証。キャラクター固有の座標校正と別題材での汎用性評価が次の課題。

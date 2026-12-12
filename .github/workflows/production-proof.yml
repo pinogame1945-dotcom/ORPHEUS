@@ -1,0 +1,53 @@
+name: ORPHEUS production acceleration proof
+on:
+  push:
+    branches: ['feat/production-acceleration', 'main']
+  pull_request:
+    branches: ['main']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Install renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          npm install --no-audit --no-fund
+      - name: Full resolution cold, warm, and edited render
+        run: |
+          node scripts/production_proof.mjs
+          npm run renderFinal
+          cp out/final-render-metrics.json out/final-cold.json
+          npm run renderFinal
+          cp out/final-render-metrics.json out/final-warm.json
+          node -e "const m=require('./out/final-warm.json');if(m.rendered!==0||!m.audioHit)process.exit(1)"
+          node --input-type=module -e "import fs from 'node:fs';const p='out/stage-timeline.json',t=JSON.parse(fs.readFileSync(p));t.layers.find(l=>l.id==='second').color='#ff8888';fs.writeFileSync(p,JSON.stringify(t))"
+          npm run renderFinal
+          cp out/final-render-metrics.json out/final-edit.json
+          node -e "const m=require('./out/final-edit.json');if(m.rendered!==1||!m.audioHit)process.exit(1)"
+          npm run subtitles
+          npm run review -- out/stage.mp4 0 30 59 60 90 119
+          ffprobe -v error -show_streams -show_format -of json out/stage.mp4 > out/production-probe.json
+          node -e "const p=require('./out/production-probe.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1920||v.height!==1080||Number(v.nb_frames)!==120||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
+          ffmpeg -v error -xerror -i out/stage.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-proof
+          path: |
+            out/stage.mp4
+            out/stage.srt
+            out/stage.vtt
+            out/review/
+            out/final-*.json
+            out/production-probe.json
+          if-no-files-found: error
+          retention-days: 7

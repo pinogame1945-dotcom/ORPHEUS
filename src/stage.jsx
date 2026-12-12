@@ -1,6 +1,10 @@
 import React from 'react';
-import {AbsoluteFill,Composition,Sequence,Audio,Img,staticFile,registerRoot,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,Composition,Sequence,Audio,Img,OffthreadVideo,staticFile,registerRoot,useCurrentFrame} from 'remotion';
 import {cameraAt} from './camera.mjs';
+import {motionAt} from './keyframes.mjs';
+import {mediaFrame} from './media.mjs';
+import {graphAt,partialPath,samplePath} from './graph.mjs';
+import {filterAt,cameraFor,activeVisualOverlays,transitionCoverage,visualProgress,particleState} from './visual_effects.mjs';
 import {FPS,WIDTH,HEIGHT} from './model.mjs';
 import {visibleLayers,stagePortraitKey} from './stage.mjs';
 import {trackVolume} from './audio.mjs';
@@ -26,9 +30,20 @@ function Chart({chart:c,box}){
 }
 function Layer({layer:l,speech,frame}){
  const box={position:'absolute',left:l.x,top:l.y,width:l.width,height:l.height,opacity:l.opacity??1,boxSizing:'border-box'};
+ if(l.type==='group')return null;
+ if(l.type==='shape'){
+  const s=l.shape,w=l.width,h=l.height,paint={fill:s.fill,stroke:s.stroke,strokeWidth:s.strokeWidth};
+  return <svg style={{...box,overflow:'visible'}} viewBox={'0 0 '+w+' '+h}>{s.kind==='rect'?<rect width={w} height={h} rx={Math.min(w,h)*s.radius} {...paint}/>:s.kind==='ellipse'?<ellipse cx={w/2} cy={h/2} rx={w/2} ry={h/2} {...paint}/>:<polygon points={s.points.map(p=>p.x*w+','+p.y*h).join(' ')} {...paint}/>}</svg>;
+ }
  if(l.type==='chart')return <Chart chart={l.chart} box={box}/>;
  if(l.type==='solid')return <div style={{...box,backgroundColor:l.color}}/>;
  if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined}}/>;
+ if(l.type==='media'){
+  const mask=l.media.mask,style={...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined,...(mask?{clipPath:'inset('+['top','right','bottom','left'].map(k=>(mask[k]??0)+'%').join(' ')+')'}:{})};
+  if(l.frameSources)return <Img src={staticFile(l.frameSources[mediaFrame(l,frame)])} style={style}/>;
+  if(!l.renderSrc)throw Error('Media not prepared: '+l.id);
+  return <Sequence from={l.from} durationInFrames={l.to-l.from} layout="none"><OffthreadVideo muted src={staticFile(l.renderSrc)} style={style}/></Sequence>;
+ }
  if(l.type==='portrait'){
   const key=stagePortraitKey(l,speech,frame);
   return <Img src={staticFile('generated/cast/'+key+'.png')} style={{...box,objectFit:'contain',objectPosition:'center bottom',transform:l.flip?'scaleX(-1)':undefined}}/>;
@@ -51,25 +66,55 @@ function Overlay({effect:e,frame}){
  </div>;
  return null;
 }
-function Stage({layers,speech,audioTracks=[],effects=[],cameras=[]}){
+function GraphPath({layer:l,geometry:g}){
+ const p=l.path,points=partialPath(g,g.visible);if(points.length<2)return null;
+ const tip=samplePath(g,g.visible),size=Math.max(12,p.strokeWidth*3),a=tip.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const left=[tip.x-size*c-size*.5*s,tip.y-size*s+size*.5*c],right=[tip.x-size*c+size*.5*s,tip.y-size*s-size*.5*c];
+ return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0,overflow:'visible',opacity:l.opacity??1}}><polyline points={points.map(q=>q.x+','+q.y).join(' ')} fill="none" stroke={p.stroke} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round"/>{p.arrow&&<polygon points={[[tip.x,tip.y],left,right].map(q=>q.join(',')).join(' ')} fill={p.stroke}/>}</svg>;
+}
+function VisualOverlay({effect:e,frame}){
+ const p=visualProgress(e,frame);
+ if(['fadeColor','flash','wipe','slide'].includes(e.type)){
+  const coverage=transitionCoverage(e,frame);
+  if(e.type==='fadeColor'||e.type==='flash')return <AbsoluteFill style={{backgroundColor:e.color,opacity:coverage}}/>;
+  const hidden=(1-coverage)*100;
+  const inset={left:'0 '+hidden+'% 0 0',right:'0 0 0 '+hidden+'%',up:'0 0 '+hidden+'% 0',down:hidden+'% 0 0 0'}[e.direction];
+  if(e.type==='wipe')return <AbsoluteFill style={{backgroundColor:e.color,clipPath:'inset('+inset+')'}}/>;
+  const move={left:'translateX(-'+hidden+'%)',right:'translateX('+hidden+'%)',up:'translateY(-'+hidden+'%)',down:'translateY('+hidden+'%)'}[e.direction];
+  return <AbsoluteFill style={{backgroundColor:e.color,transform:move}}/>;
+ }
+ if(e.type==='shockwave')return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0}}><circle cx={e.x} cy={e.y} r={Math.max(1,p*e.radius)} fill="none" stroke={e.color} strokeWidth={Math.max(2,20*(1-p))} opacity={e.opacity*(1-p)}/></svg>;
+ return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0}}>{particleState(e,frame).map((a,i)=><circle key={i} cx={a.x} cy={a.y} r={a.r} fill={e.color} opacity={a.opacity}/>)}</svg>;
+}
+function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=[],visualEffects=[]}){
  const frame=useCurrentFrame(),shake=shakeFx(effects,frame);
- const camera=cameraAt(cameras,frame);
+ const camera=motionAt(motionTracks,'@camera',frame)??cameraAt(cameras,frame);
+ const graph=layers.some(l=>l.parentId||l.pathFollow||l.type==='group'||l.type==='path')?graphAt(layers,effects,motionTracks,frame):null;
  const ordered=[...visibleLayers({layers},frame).map(l=>({l,z:l.z,order:l.order})),...activeOverlays(effects,frame).map(e=>({e,z:e.z,order:e.order}))].sort((a,b)=>a.z-b.z||a.order-b.order);
  return <AbsoluteFill style={{backgroundColor:'#000',overflow:'hidden'}}>
   <AbsoluteFill style={{transform:`translate(${shake.x}px,${shake.y}px) scale(${shake.scale})`}}>
    {ordered.map(({l,e})=>{
     if(e)return <Overlay key={e.id} effect={e} frame={frame}/>;
+    if(l.type==='group')return null;
+    if(graph){
+     const hud=l.screenSpace===true||Boolean(l.captionLines),view=hud?{x:0,y:0,scale:1}:cameraFor(visualEffects,l.id,frame,camera);
+     const v=graph.state(l.id);
+     return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:v.opacity,filter:filterAt(visualEffects,l.id,frame,speech),transformOrigin:'0 0',transform:'matrix('+v.matrix.join(',')+')'}}>{l.type==='path'?<GraphPath layer={l} geometry={graph.path(l.id)}/>:<Layer layer={l} speech={speech} frame={frame}/>}</AbsoluteFill></AbsoluteFill>;
+    }
     const parent=l.attachTo?layers.find(p=>p.id===l.attachTo):l;
     const f=layerFx(effects,parent.id,frame);
+    const m=motionAt(motionTracks,parent.id,frame);
+    const motionStyle=m?{opacity:m.opacity,transform:`translate(${m.x}px,${m.y}px) rotate(${m.rotation}deg) scale(${m.scale})`,transformOrigin:`${parent.x+parent.width*m.pivot.x}px ${parent.y+parent.height*m.pivot.y}px`}:null;
     const hud=l.screenSpace===true||Boolean(l.captionLines);
-    const view=hud?{x:0,y:0,scale:1}:camera;
-    return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:f.opacity,transform:`translate(${f.x}px,${f.y}px) scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill></AbsoluteFill>;
+    const view=hud?{x:0,y:0,scale:1}:cameraFor(visualEffects,l.id,frame,camera);
+    return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:f.opacity,filter:filterAt(visualEffects,l.id,frame,speech),transform:`translate(${f.x}px,${f.y}px) scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}>{motionStyle?<AbsoluteFill style={motionStyle}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill>:<Layer layer={l} speech={speech} frame={frame}/>}</AbsoluteFill></AbsoluteFill>;
    })}
   </AbsoluteFill>
-  <StageAudio speech={speech} audioTracks={audioTracks}/>
+  {activeVisualOverlays(visualEffects,frame).map(e=><VisualOverlay key={e.id} effect={e} frame={frame}/>)}
+  <StageAudio speech={speech} audioTracks={audioTracks} layers={layers}/>
  </AbsoluteFill>;
 }
-function StageAudio({speech=[],audioTracks=[]}){return <>  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
+function StageAudio({speech=[],audioTracks=[],layers=[]}){const media=layers.filter(l=>l.type==='media'&&l.mediaAudio);return <>{media.map(l=><Sequence key={'media-'+l.id} from={l.from} durationInFrames={l.to-l.from} layout="none"><Audio src={staticFile(l.mediaAudio)} volume={l.media.volume}/></Sequence>)}  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
   {speech.map((s,i)=><Sequence key={i} from={s.from} durationInFrames={s.to-s.from} layout="none"><Audio src={staticFile(s.audio)} volume={s.gain??1}/></Sequence>)}
  </>;}
 function Root(){return <><Composition id="ORPHEUSStage" component={Stage} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,layers:[],speech:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/><Composition id="ORPHEUSAudio" component={StageAudio} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,speech:[],audioTracks:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/></>;}

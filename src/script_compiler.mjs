@@ -1,6 +1,7 @@
 import {expandPerformances} from './performance.mjs';
+import {expandSceneTemplates} from './flow.mjs';
 import {compileRegistry} from './asset_registry.mjs';
-import {validateEpisode} from './model.mjs';
+import {validateEpisode,MAX_SCENES,MAX_UTTERANCES} from './model.mjs';
 import {PRESETS} from './layouts.mjs';
 import {EMOTIONS,POSES} from './acting.mjs';
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -27,16 +28,16 @@ function music(input,registry){
  return {asset:v.asset,gain:v.gain??.12,loop:true,fadeIn:v.fadeIn??0,fadeOut:v.fadeOut??0,duck:v.duck??{gain:.45,attack:3,release:7}};
 }
 export function compileScript(script,manifest){
- keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio'],'script');
- check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=40,'Invalid script version/scenes');
+ keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions','extraVisualEffects','flows','flowTemplates','sceneTemplates'],'script');
+ check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=MAX_SCENES,'Invalid script version/scenes');
  const registry=compileRegistry(manifest);
- script=expandPerformances(script,registry);
+ script=expandPerformances(expandSceneTemplates(script),registry);
  const episode={title:script.title,scenes:[]},plan={version:1,speech:[],layers:[],layoutScenes:[],audio:[],effects:[]};
  const names=new Set(),beds=[];
  for(const s of script.scenes){
-  keys(s,['id','layout','background','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue'],'scene');
+  keys(s,['id','layout','background','backgroundMedia','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue'],'scene');
   check(id(s.id)&&!names.has(s.id)&&Object.hasOwn(PRESETS,s.layout),'Invalid scene ID/layout');names.add(s.id);
-  check(Array.isArray(s.dialogue)&&s.dialogue.length>0,'Scene needs dialogue');
+  check(Array.isArray(s.dialogue)&&s.dialogue.length>0&&s.dialogue.length<=200&&episode.scenes.length+s.dialogue.length<=MAX_UTTERANCES,'Invalid scene dialogue or total utterance limit');
   const preset=PRESETS[s.layout],from=episode.scenes.length,actors=s.actors??{};
   check(obj(actors)&&Object.keys(actors).length===Object.keys(preset.actors).length&&Object.keys(actors).every(k=>Object.hasOwn(preset.actors,k)),'Invalid actor slots '+s.id);
   const rendered={},byActor=new Map(),roles=new Map(),eyes=new Map(),mouths=new Map(),portraits=new Set();
@@ -141,7 +142,7 @@ export function compileScript(script,manifest){
    (plan.cameras??=[]).push({...c,...(!wide?{target:'layout-'+s.id+'-'+target}:{}),from:at(from+j),to:at(from+j+1)});
   }
   const scene={id:s.id,layout:s.layout,from:at(from),to:at(next),actors:rendered,captions,captionEvents};
-  for(const k of ['background','backgroundColor','label','media','comments','commentInterval'])if(s[k]!==undefined)scene[k]=s[k];
+  for(const k of ['background','backgroundMedia','backgroundColor','label','media','comments','commentInterval'])if(s[k]!==undefined)scene[k]=s[k];
   if(s.props!==undefined){
    check(Array.isArray(s.props),'Invalid props');
    for(const [j,p] of s.props.entries()){
@@ -159,6 +160,8 @@ export function compileScript(script,manifest){
    else beds.push({from,next,sig,bgm});
   }
  }
+ if(script.extraMotions!==undefined){check(Array.isArray(script.extraMotions),'Invalid extraMotions');plan.motionTracks=structuredClone(script.extraMotions);}
+ for(const [input,key] of [['extraVisualEffects','visualEffects'],['flows','flows'],['flowTemplates','flowTemplates']])if(script[input]!==undefined)plan[key]=structuredClone(script[input]);
  validateEpisode(episode);
  const total=episode.scenes.length;
  plan.layoutScenes.at(-1).to='end';
