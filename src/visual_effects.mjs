@@ -18,7 +18,7 @@ export function compileVisualEffects(input,layers,anchor,duration,ids){
    const l=byId.get(e.target);
    check(l&&!['group','path'].includes(l.type)&&from>=l.from&&to<=l.to,'Invalid visual effect target');
    if(e.type==='parallax'){
-    const factor=e.factor??.5;check(num(factor,0,2)&&!l.screenSpace&&!l.captionLines&&!l.parentId&&!l.attachTo&&!l.pathFollow,'Parallax requires a world-space root layer');
+    const factor=e.factor??.5;check(num(factor,0,2)&&!l.screenSpace&&!l.captionLines&&!l.parentId&&!l.attachTo&&!l.pathFollow&&!layers.some(c=>c.parentId===l.id||c.attachTo===l.id||c.path?.points?.some(p=>p.target===l.id)),'Parallax requires an isolated world-space root layer');
     return {...base,target:e.target,factor};
    }
    const radius=e.radius??12,x=e.x??8,y=e.y??8,strength=e.strength??1;

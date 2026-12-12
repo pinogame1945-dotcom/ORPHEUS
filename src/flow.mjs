@@ -70,3 +70,20 @@ export function compileFlows(input,templates,anchor,duration){
  }
  return result;
 }
+
+export function expandSceneTemplates(script){
+ if(script.sceneTemplates===undefined&&!script.scenes.some(s=>s&&Object.hasOwn(s,'template')))return script;
+ const library=script.sceneTemplates??{};
+ check(obj(library)&&Object.keys(library).length<=100,'Invalid scene template library');
+ for(const [name,t] of Object.entries(library)){
+  check(id(name),'Invalid scene template name');keys(t,['params','body']);
+  check(Array.isArray(t.params)&&t.params.length<=32&&t.params.every(id)&&new Set(t.params).size===t.params.length&&obj(t.body)&&!Object.hasOwn(t.body,'template'),'Invalid scene template definition '+name);
+ }
+ return {...script,scenes:script.scenes.map(s=>{
+  if(!s||!Object.hasOwn(s,'template'))return s;
+  keys(s,['template','args']);const t=Object.hasOwn(library,s.template)?library[s.template]:null;
+  check(t,'Unknown scene template '+s.template);
+  const args=s.args??{};check(obj(args)&&Object.keys(args).length===t.params.length&&t.params.every(k=>Object.hasOwn(args,k)),'Scene template argument mismatch');
+  return substitute(t.body,args);
+ })};
+}

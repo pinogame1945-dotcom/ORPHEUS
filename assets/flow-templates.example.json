@@ -1,0 +1,106 @@
+{
+  "highlight": {
+    "params": [
+      "target",
+      "frames",
+      "color"
+    ],
+    "body": {
+      "op": "parallel",
+      "steps": [
+        {
+          "op": "visual",
+          "frames": {
+            "$arg": "frames"
+          },
+          "data": {
+            "type": "glow",
+            "target": {
+              "$arg": "target"
+            },
+            "color": {
+              "$arg": "color"
+            },
+            "radius": 22
+          }
+        },
+        {
+          "op": "motion",
+          "frames": {
+            "$arg": "frames"
+          },
+          "data": {
+            "target": {
+              "$arg": "target"
+            },
+            "keyframes": [
+              {
+                "at": 0,
+                "scale": 1
+              },
+              {
+                "at": 0.5,
+                "scale": 1.2
+              },
+              {
+                "at": 1,
+                "scale": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "impact": {
+    "params": [
+      "x",
+      "y"
+    ],
+    "body": {
+      "op": "parallel",
+      "steps": [
+        {
+          "op": "effect",
+          "frames": 18,
+          "data": {
+            "type": "shake",
+            "amplitude": 22,
+            "frequency": 2
+          }
+        },
+        {
+          "op": "visual",
+          "frames": 28,
+          "data": {
+            "type": "particles",
+            "x": {
+              "$arg": "x"
+            },
+            "y": {
+              "$arg": "y"
+            },
+            "radius": 240,
+            "color": "#ffcb6b",
+            "seed": 7
+          }
+        },
+        {
+          "op": "visual",
+          "frames": 28,
+          "data": {
+            "type": "shockwave",
+            "x": {
+              "$arg": "x"
+            },
+            "y": {
+              "$arg": "y"
+            },
+            "radius": 300,
+            "color": "#ffffff"
+          }
+        }
+      ]
+    }
+  }
+}

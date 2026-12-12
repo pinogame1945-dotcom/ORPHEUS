@@ -1,4 +1,5 @@
 import {expandPerformances} from './performance.mjs';
+import {expandSceneTemplates} from './flow.mjs';
 import {compileRegistry} from './asset_registry.mjs';
 import {validateEpisode} from './model.mjs';
 import {PRESETS} from './layouts.mjs';
@@ -27,10 +28,10 @@ function music(input,registry){
  return {asset:v.asset,gain:v.gain??.12,loop:true,fadeIn:v.fadeIn??0,fadeOut:v.fadeOut??0,duck:v.duck??{gain:.45,attack:3,release:7}};
 }
 export function compileScript(script,manifest){
- keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions','extraVisualEffects','flows','flowTemplates'],'script');
+ keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions','extraVisualEffects','flows','flowTemplates','sceneTemplates'],'script');
  check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=40,'Invalid script version/scenes');
  const registry=compileRegistry(manifest);
- script=expandPerformances(script,registry);
+ script=expandPerformances(expandSceneTemplates(script),registry);
  const episode={title:script.title,scenes:[]},plan={version:1,speech:[],layers:[],layoutScenes:[],audio:[],effects:[]};
  const names=new Set(),beds=[];
  for(const s of script.scenes){

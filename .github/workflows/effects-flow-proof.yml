@@ -1,0 +1,41 @@
+name: ORPHEUS effects flow proof
+on:
+  push:
+    branches: ['feat/effects-flow']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Install renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          npm install --no-audit --no-fund
+      - name: Render public effects flow demo
+        run: |
+          python3 -m unittest discover -s test -p 'test_asset_packs.py'
+          node scripts/effects_flow_proof.mjs
+          npx remotion render src/stage.jsx ORPHEUSStage out/effects-flow-proof.mp4 --props=out/effects-flow-timeline.json --concurrency=2
+          ffprobe -v error -show_streams -show_format -of json out/effects-flow-proof.mp4 > out/effects-flow-probe.json
+          node -e "const p=require('./out/effects-flow-probe.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1920||v.height!==1080||Number(v.nb_frames)!==180||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
+          ffmpeg -v error -xerror -i out/effects-flow-proof.mp4 -f null -
+          for t in 0 1 2 3 4 5; do ffmpeg -v error -ss "$t" -i out/effects-flow-proof.mp4 -frames:v 1 -vf scale=960:540 "out/effects-flow-$t.png"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: effects-flow-proof
+          path: |
+            out/effects-flow-proof.mp4
+            out/effects-flow-*.png
+            out/effects-flow-timeline.json
+            out/effects-flow-probe.json
+          if-no-files-found: error
+          retention-days: 7

@@ -54,3 +54,5 @@ Phase 1 MOTION: generic frame-addressable keyframes, rotation, scale, opacity, p
 Phase 2 MEDIA: registered MP4/WebM/GIF layers, trim/speed/reverse/loop, explicit clip audio, alpha/chroma and rectangular mask; see docs/media-clips.md. Core implemented on feat/media-clips, subject to proof CI. GRAPH follows after review.
 
 Phase 3/4 GRAPH & PATH/SHAPE core: nested transforms, group opacity, live anchor connections, polyline/cubic paths, arc-length movement, tangent rotation, progressive drawing and basic shapes. See docs/graph-path.md. Morphing, chart animation and automatic graph layout remain follow-ups. CI proof required before completion claims.
+
+Phase 5/6 EFFECTS & FLOW core: deterministic stylized particles, filters, speech-driven brightness, isolated parallax, color-cover transitions, timed sequence/parallel/stagger/repeat/wait/cue, parameterized external flow and scene templates. See docs/effects-flow.md. True two-scene transitions and temporal motion blur are follow-ups. CI proof required before completion claims.
