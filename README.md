@@ -1,4 +1,4 @@
-# ORPHEUS v0.5.1 — From Knowledge to Narrative
+# ORPHEUS v0.5.2 — From Knowledge to Narrative
 
 台本 JSON を、二人の掛け合い・字幕・アニメーション図解・レイヤー式立ち絵付きの MP4 に変換する技術実証。外部 AI や BGM はまだ不要。
 
@@ -48,3 +48,17 @@ psd-tools 1.10.8 の composite_pil は保存済みプレビューの透過情報
 
 ### SDK取得エラー (v0.5.1)
 公式ページの通常のリンク参照元を指定してダウンロードを試行する。HTTP 403などで取得できない場合は停止する。ローカルで公式ページ https://www.a-quest.com/download.html から入手した AquesTalk1 Linux 評価版ZIPを使用するには、`AQUESTALK_EVAL_ZIP=/path/to/aqtk1_lnx_201.zip AQUESTALK_LIB64=/path/to/private/lib64 python3 scripts/setup_aquestalk_eval.py` を実行する。ZIPやSDKは公開リポジトリに追加しない。CIではSDK取得と3声種のスモークテストを重い依存導入・立ち絵生成より前に実施する。
+
+### v0.5.2: 添付された評価版での実機検証
+AquesTalk1 Linux 2.0.1 の実ZIP SHA-256: `6d73623a1ddbe1d617945560fe77e6ad6b3e1b27f9ab0eb7731b882dc77b3c7f`。x86-64 Linuxで f1/m1/f2 の実際のデモ台詞についてWAV生成（8kHz/16bit/mono）および24kHz変換を確認。SDKの公開・再配布禁止に従いリポジトリには保存しない。GitHub-hosted runnerからの公式取得は403が継続しているため、評価workflowは手動起動のみに変更し、不要な失敗を防ぐ。現状の確実な実行経路はローカルの正規ZIPを使用する方法。通常のVOICEVOX workflowは変更しない。
+
+```sh
+export AQUESTALK_LIB64="$PWD/assets-local/aqtk1_lnx/lib64"
+AQUESTALK_EVAL_ZIP=/path/to/aqtk1_lnx_201.zip python3 scripts/setup_aquestalk_eval.py
+python3 scripts/check_aquestalk_eval.py
+# 完全な動画生成（VOICEVOX、Remotion等の前提環境を用意）
+.venv/bin/python scripts/prepare_cast.py episodes/voice-eval.json
+npm run prepareVideo -- episodes/voice-eval.json
+npm run render
+npm run verify
+```
