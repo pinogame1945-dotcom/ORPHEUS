@@ -1985,7 +1985,7 @@
         "offset": 0
       },
       "to": {
-        "speech": 19,
+        "speech": 16,
         "edge": "start",
         "offset": 0
       },
@@ -2139,32 +2139,6 @@
         ]
       },
       "z": 4
-    },
-    {
-      "id": "monthly-bg",
-      "type": "shape",
-      "from": {
-        "speech": 19,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 29,
-        "edge": "start",
-        "offset": 0
-      },
-      "x": 440,
-      "y": 65,
-      "width": 1040,
-      "height": 710,
-      "z": 3,
-      "shape": {
-        "kind": "rect",
-        "fill": "#e9f0f6",
-        "stroke": "#c7d4df",
-        "strokeWidth": 3,
-        "radius": 0.045
-      }
     },
     {
       "id": "monthly-early",
