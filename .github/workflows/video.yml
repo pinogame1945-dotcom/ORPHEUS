@@ -58,6 +58,7 @@ jobs:
             out/timeline.json
             out/quality.json
             out/*-metrics.json
+            out/preview-*.png
           if-no-files-found: error
           retention-days: 7
       - name: VOICEVOX diagnostics
