@@ -1,0 +1,60 @@
+name: ORPHEUS pop motion V2 editorial study
+on:
+  push:
+    branches: ['integration/v0.19.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/integration/v0.19.0' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install and regression test
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+      - name: Retrieve private assets
+        env:
+          ORPHEUS_ASSETS_TOKEN: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
+        run: |
+          python3 scripts/sync_asset_packs.py
+          python3 scripts/import_asset_packs.py
+      - name: Build motion study with V2 engine
+        run: |
+          node episodes/motion-study/pop-motion-v2.mjs
+          node scripts/prepare_stage.mjs out/motion-plan.json out/motion-manifest.json
+      - name: Render and verify
+        run: |
+          npx remotion render src/stage.jsx ORPHEUSStage out/pop-motion-v2.mp4 --props=out/stage-timeline.json --concurrency=2
+          ffprobe -v error -show_streams -show_format -of json out/pop-motion-v2.mp4 > out/motion-probe.json
+          node -e "const p=require('./out/motion-probe.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1920||v.height!==1080||v.r_frame_rate!=='30/1'||Number(v.nb_frames)!==600||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
+          ffmpeg -v error -xerror -i out/pop-motion-v2.mp4 -f null -
+          ffmpeg -v error -i out/pop-motion-v2.mp4 -vf 'fps=1/2,scale=480:270,tile=2x5' -frames:v 1 out/motion-contact-sheet.jpg
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ORPHEUS-pop-motion-v2
+          path: |
+            out/pop-motion-v2.mp4
+            out/motion-probe.json
+            out/motion-contact-sheet.jpg
+            out/stage-credits.json
+            out/stage-preflight.json
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: pop-motion-diagnostics
+          path: out/stage-preflight.json
+          if-no-files-found: ignore
+          retention-days: 7
