@@ -31,6 +31,11 @@ jobs:
           sudo apt-get install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
           fc-match 'Noto Sans CJK JP'
       - run: npm install --no-audit --no-fund
+      - name: Prepare author portraits
+        run: |
+          python3 -m venv /tmp/orpheus-cast-venv
+          /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py
       - name: Start VOICEVOX
         run: |
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
@@ -57,6 +62,7 @@ jobs:
             out/demo.mp4
             out/timeline.json
             out/quality.json
+            out/cast-report.json
             out/*-metrics.json
             out/preview-*.png
           if-no-files-found: error

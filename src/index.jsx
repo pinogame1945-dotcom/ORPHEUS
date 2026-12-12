@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill,Composition,Sequence,Audio,staticFile,registerRoot,useCurrentFrame,interpolate} from 'remotion';
 import {FPS,WIDTH,HEIGHT,VOICES} from './model.mjs';
-import {Character,palette} from './characters.jsx';
+import {Character,palette} from './portrait.jsx';
 const chapters=['intro','network','rules','limits','summary'];
 const copy={
  intro:['01 / 導入','通信の門番','ファイアウォールは通信をルールで制御する'],
@@ -61,7 +61,7 @@ function Scene({scene,title,credits,number,total,totalFrames}){
    </div>
   </div>
   <div style={{position:'absolute',bottom:26,left:65,fontSize:20,color:'#829bb7'}}>ORPHEUS / FROM KNOWLEDGE TO NARRATIVE</div>
-  <div style={{position:'absolute',bottom:26,right:65,fontSize:20,color:'#829bb7'}}>{credits.join(' / ')}</div>
+  <div style={{position:'absolute',bottom:26,right:65,fontSize:20,color:'#829bb7'}}>{credits.join(' / ')} / 立ち絵：坂本アヒル</div>
   <Audio src={staticFile(scene.audio)}/>
  </AbsoluteFill>;
 }
