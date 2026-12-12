@@ -40,7 +40,7 @@ jobs:
       - name: Prepare scene and portraits
         run: |
           python3 scripts/import_asset_packs.py
-          python3 scripts/prepare_firewall_v3.py
+          python3 scripts/prepare_firewall_v4.py
           node scripts/compile_script.mjs out/firewall-v4-prepared.json assets-local/library-manifest.json
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
       - name: Start VOICEVOX
