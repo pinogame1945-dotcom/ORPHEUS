@@ -11,3 +11,8 @@ caption: APPEND で同一話者の字幕を別枠として下に積む。CLEAR /
 標準は「けいふぉんと！」（すもももじ Do-Font、Apache License 2.0、公式 https://font.sumomo.ne.jp/font_1.html ）。配布元は商用利用を特に制限していない。M PLUS Rounded 1c Black (OFL) は roundedBlack として選択可。scripts/install_caption_font.py keifont または roundedBlack で必要な書体を取得する。フォントは public/generated/fonts に配置し、Remotion FontFace API でロード完了を待つ。OSフォント名検索には依存しない。stageAssets に含め、欠落を事前検査し、差分出力のキャッシュキーにファイル内容を含める。けいふぉんとは公式ZIPから限定読み込みし、SHA-256をログに出す（版固定は未実施）。丸ゴシックは固定版・blob hash 検証。フォント本体は公開成果物に含めない。
 
 V4の台本は維持し、字幕をPOPスタイルに切替。設定変更シーンはAPPENDの2段表示を実証する。実際の視覚品質は完成映像で評価する。
+
+
+## Direct raster verification
+
+V4実動画への利用が見た目で確認できなかったため、カスタム字幕は prepare_stage の後段で Pillow/FreeType により指定TTFを直接描画する方式を追加。フォント名検索やブラウザのfallbackに頼らない。文字レイヤーのみ透過PNGに変換し、背景・枠・位置・タイミング・色・積み上げは既存字幕機能を維持。生成画像も差分キャッシュの依存に含む。Pillowが必要（CIは既存のPSD用venvを利用）。取得済み公式KeifontのSHA-256を固定し、字形カバレッジ・ファミリー名・Notoとのピクセル差を検査。caption-font-comparison.png と caption-font-report.json を成果物に追加。実動画の美観は目視確認が必要。アウトライン字幕でのカスタムフォントは別途視覚検証する。

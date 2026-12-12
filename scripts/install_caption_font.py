@@ -37,6 +37,8 @@ def kei():
         # Do not extract paths or execute archive contents.
         with z.open(entries[0]) as member:
             data = member.read(LIMIT + 1)
+        if hashlib.sha256(data).hexdigest() != "d5795bdff960c2b2ec5727ffeb79d836f8f11dac3015f6e16089a912e9cced6f":
+            raise ValueError("Keifont digest changed; inspect official release")
         save("keifont.ttf",data)
 
 def rounded():

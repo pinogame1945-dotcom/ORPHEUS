@@ -24,3 +24,10 @@ test('roundedBlack remains selectable; custom fonts participate in asset depende
  assert.equal(layers[0].fontPreset,'roundedBlack');
  assert.deepEqual(stageAssets({layers,speech:[],audioTracks:[]}),['generated/fonts/rounded-black.ttf']);
 });
+
+test('rasterized caption pixels are stage asset dependencies',async()=>{
+ const {stageAssets}=await import('../src/stage.mjs');
+ const [l]=compileCaptions({styles:{a:styles.a},events:[event(0,'a','REPLACE','テスト')]},[],x=>x,30,registry,new Set());
+ l.captionRaster='generated/captions/test.png';
+ assert.ok(stageAssets({layers:[l],speech:[],audioTracks:[]}).includes(l.captionRaster));
+});

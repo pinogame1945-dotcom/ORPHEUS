@@ -56,7 +56,7 @@ jobs:
       - name: Speech and stage
         run: |
           npm run prepareVideo -- out/script-dialogue.json
-          node scripts/prepare_stage.mjs out/script-stage.json assets-local/library-manifest.json
+          ORPHEUS_CAPTION_PYTHON=/tmp/orpheus-cast-venv/bin/python node scripts/prepare_stage.mjs out/script-stage.json assets-local/library-manifest.json
       - name: Render final test video
         run: |
           start=$(date +%s)
@@ -72,7 +72,7 @@ jobs:
       - name: Upload combined video and reports only
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ORPHEUS-firewall-v4
+          name: ORPHEUS-firewall-v4-keifont-direct
           path: |
             out/firewall-v4.mp4
             out/stage-credits.json
@@ -81,6 +81,8 @@ jobs:
             out/render-metrics.json
             out/final-render-metrics.json
             out/preparation-cache-metrics.json
+            out/caption-font-comparison.png
+            out/caption-font-report.json
             out/stage.srt
             out/stage.vtt
             out/review/contact.png

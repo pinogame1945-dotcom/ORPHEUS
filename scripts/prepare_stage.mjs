@@ -1,3 +1,5 @@
+import {execFileSync} from 'node:child_process';
+import {requiredCaptionFonts} from '../src/caption_fonts.mjs';
 import {readFile,writeFile,access,mkdir} from 'node:fs/promises';
 import {prepareAudio} from './prepare_audio.mjs';
 import {inspectStage} from '../src/quality.mjs';
@@ -22,4 +24,5 @@ await mkdir('public/generated',{recursive:true});
 const audio=await prepareAudio(stage),media=await prepareMedia(stage);
 await writeFile('out/preparation-cache-metrics.json',JSON.stringify({audio,media},null,2));
 await writeFile('out/stage-timeline.json',JSON.stringify(stage,null,2));
+if(requiredCaptionFonts(stage.layers).length)execFileSync(process.env.ORPHEUS_CAPTION_PYTHON??'python3',['scripts/raster_caption_fonts.py','out/stage-timeline.json'],{stdio:'inherit'});
 console.log('Stage compiled:',stage.durationInFrames,'frames;',stage.layers.length,'layers;',stage.speech.length,'speech clips');

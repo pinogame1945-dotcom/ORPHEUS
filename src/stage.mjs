@@ -143,5 +143,6 @@ export function stageAssets(stage){
    assets.add('generated/cast/'+[l.actor,role.emotion,role.pose,eyes,mouth].join('-')+'.png');
  }
  for(const f of requiredCaptionFonts(stage.layers))assets.add(f.src);
+ for(const l of stage.layers)if(l.captionRaster)assets.add(assetPath(l.captionRaster));
  return [...assets];
 }

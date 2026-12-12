@@ -51,7 +51,7 @@ function Layer({layer:l,speech,frame}){
   return <Img src={staticFile('generated/cast/'+key+'.png')} style={{...box,objectFit:'contain',objectPosition:'center bottom',transform:l.flip?'scaleX(-1)':undefined}}/>;
  }
  if(l.captionLines)return <div style={{...box,display:'flex',flexDirection:'column',justifyContent:'center',alignItems:l.presentation==='popBox'?(l.align==='left'?'flex-start':l.align==='right'?'flex-end':'center'):'center',fontFamily:captionFont(l.fontPreset)?'"'+captionFont(l.fontPreset).family+'", Noto Sans CJK JP, sans-serif':'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize,fontWeight:captionFont(l.fontPreset)?.weight??800,backgroundColor:l.presentation==='outline'?'transparent':l.background,border:l.presentation==='outline'?'4px solid transparent':(l.borderWidth??4)+'px solid '+l.borderColor,borderRadius:l.radius,padding:l.padding,lineHeight:l.lineHeight+'px',whiteSpace:'pre',boxShadow:l.presentation==='outline'?'none':l.presentation==='popBox'?'0 0 0 2px #0004, 0 5px 9px #0006':'0 3px 8px #0002',...(l.presentation==='outline'?{WebkitTextStroke:'7px '+l.borderColor,paintOrder:'stroke fill',textShadow:'0 3px 5px #0008'}:{})}}>
-  {l.captionLines.map((line,i)=><div key={i} style={{height:l.lineHeight,flexShrink:0}}>{line.map((g,j)=><span key={j} style={{color:g.color}}>{g.text}</span>)}</div>)}
+  {l.captionRaster?<Img src={staticFile(l.captionRaster)} style={{position:'absolute',left:-(l.borderWidth??4),top:-(l.borderWidth??4),width:l.width,height:l.height,objectFit:'fill'}}/>:l.captionLines.map((line,i)=><div key={i} style={{height:l.lineHeight,flexShrink:0}}>{line.map((g,j)=><span key={j} style={{color:g.color}}>{g.text}</span>)}</div>)}
  </div>;
  return <div style={{...box,display:'flex',alignItems:'center',justifyContent:l.align==='left'?'flex-start':'center',textAlign:l.align??'center',fontFamily:'Noto Sans CJK JP, sans-serif',fontSize:l.fontSize??48,fontWeight:l.fontWeight??700,color:l.color??'#111',backgroundColor:l.background??'transparent',border:l.borderColor?'4px solid '+l.borderColor:undefined,borderRadius:l.radius??0,padding:l.padding??12,lineHeight:1.35,whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{l.text}</div>;
 }
@@ -97,7 +97,7 @@ function loadCaptionFont(f){
  return loadedCaptionFonts.get(f.family);
 }
 function useCaptionFonts(layers){
- const fonts=requiredCaptionFonts(layers);
+ const fonts=requiredCaptionFonts(layers.filter(l=>!l.captionRaster));
  const [handle]=useState(()=>fonts.length?delayRender('Load caption fonts'):null);
  const identity=fonts.map(f=>f.family).sort().join('|');
  useEffect(()=>{
