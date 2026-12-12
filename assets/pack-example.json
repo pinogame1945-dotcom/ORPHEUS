@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "packId": "backgrounds-vol1",
+  "revision": 1,
+  "assets": [
+    {
+      "id": "bg-supermarket-empty-001",
+      "kind": "background",
+      "file": "files/bg-supermarket-empty-001.png",
+      "name": "品切れのスーパー",
+      "source": "AI生成（オリジナル）",
+      "license": "利用条件を確認して記載",
+      "credit": "ORPHEUS",
+      "description": "米の売り切れた陳列棚",
+      "tags": [
+        "スーパー",
+        "品切れ",
+        "店内"
+      ]
+    }
+  ]
+}

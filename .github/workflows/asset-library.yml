@@ -1,0 +1,19 @@
+name: ORPHEUS asset library proof
+on:
+  pull_request:
+    paths:
+      - 'scripts/*asset_pack*.py'
+      - 'scripts/sync_asset_packs.py'
+      - 'scripts/import_audio_vol1.py'
+      - 'test/test_asset_packs.py'
+      - '.github/workflows/asset-library.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python3 -m unittest discover -s test -p 'test_asset_packs.py'
