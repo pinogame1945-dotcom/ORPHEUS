@@ -19,8 +19,6 @@ jobs:
     needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 35
-    env:
-      AQUESTALK_LIB64: ${{ runner.temp }}/aquestalk-eval/lib64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,7 +37,10 @@ jobs:
           /tmp/orpheus-cast-venv/bin/python -m unittest discover -s test -p 'test_*.py'
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py episodes/voice-eval.json
       - name: Obtain official evaluation SDK
-        run: python3 scripts/setup_aquestalk_eval.py
+        run: |
+          export AQUESTALK_LIB64="$RUNNER_TEMP/aquestalk-eval/lib64"
+          echo "AQUESTALK_LIB64=$AQUESTALK_LIB64" >> "$GITHUB_ENV"
+          python3 scripts/setup_aquestalk_eval.py
       - name: Start VOICEVOX
         run: |
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
@@ -73,7 +74,7 @@ jobs:
           retention-days: 7
       - name: Remove evaluation SDK
         if: always()
-        run: rm -rf "$AQUESTALK_LIB64"
+        run: rm -rf "$RUNNER_TEMP/aquestalk-eval"
       - name: VOICEVOX diagnostics
         if: failure()
         run: |
