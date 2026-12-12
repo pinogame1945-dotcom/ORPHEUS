@@ -26,4 +26,10 @@ class TypographyTest(unittest.TestCase):
             r.raster(fixed,lookup)
             self.assertEqual(fixed["width"],400)
             self.assertIn("textRaster",fixed)
+    def test_kinsoku_with_measured_width(self):
+        glyphs=[dict(text=c,color="#111111") for c in "あいうえお。かきくけこ"]
+        rows=r.wrap_measured(glyphs,len,5)
+        self.assertEqual("".join(g["text"] for row in rows for g in row),"あいうえお。かきくけこ")
+        self.assertTrue(all(not r.bad_break(a[-1]["text"],b[0]["text"]) for a,b in zip(rows,rows[1:])))
+        self.assertTrue(all(len(row)<=5 for row in rows))
 if __name__=="__main__":unittest.main()

@@ -36,7 +36,7 @@ export function compileScript(script,manifest){
  if(script.typography!==undefined)plan.typography=structuredClone(script.typography);
  const names=new Set(),beds=[];
  for(const s of script.scenes){
-  keys(s,['id','layout','background','backgroundMedia','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue'],'scene');
+  keys(s,['id','layout','background','backgroundMedia','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue','chapter'],'scene');
   check(id(s.id)&&!names.has(s.id)&&Object.hasOwn(PRESETS,s.layout),'Invalid scene ID/layout');names.add(s.id);
   check(Array.isArray(s.dialogue)&&s.dialogue.length>0&&s.dialogue.length<=200&&episode.scenes.length+s.dialogue.length<=MAX_UTTERANCES,'Invalid scene dialogue or total utterance limit');
   const preset=PRESETS[s.layout],from=episode.scenes.length,actors=s.actors??{};
@@ -44,7 +44,7 @@ export function compileScript(script,manifest){
   const rendered={},byActor=new Map(),roles=new Map(),eyes=new Map(),mouths=new Map(),portraits=new Set();
   for(const [slot,raw] of Object.entries(actors)){
    const a=typeof raw==='string'?{actor:raw}:raw;
-   keys(a,['actor','emotion','pose','box','flip','blink','lipSync','eyes','mouth','anchors'],'actor');
+   keys(a,['actor','emotion','pose','box','flip','blink','lipSync','eyes','mouth','anchors','framing','shadow','enterFrames','exitFrames'],'actor');
    const def=registry.actors.get(a.actor);
    check(def&&!byActor.has(a.actor),'Unknown/duplicate actor '+a.actor);
    byActor.set(a.actor,{slot,def});
@@ -143,7 +143,7 @@ export function compileScript(script,manifest){
    (plan.cameras??=[]).push({...c,...(!wide?{target:'layout-'+s.id+'-'+target}:{}),from:at(from+j),to:at(from+j+1)});
   }
   const scene={id:s.id,layout:s.layout,from:at(from),to:at(next),actors:rendered,captions,captionEvents};
-  for(const k of ['background','backgroundMedia','backgroundColor','label','media','comments','commentInterval'])if(s[k]!==undefined)scene[k]=s[k];
+  for(const k of ['background','backgroundMedia','backgroundColor','label','media','comments','commentInterval','chapter'])if(s[k]!==undefined)scene[k]=s[k];
   if(s.props!==undefined){
    check(Array.isArray(s.props),'Invalid props');
    for(const [j,p] of s.props.entries()){

@@ -2,6 +2,29 @@ import {WIDTH,HEIGHT} from './model.mjs';
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
 const integer=Number.isSafeInteger;
 const finite=Number.isFinite;
+// Keep punctuation, closing marks and small kana with the preceding glyph.
+// Prefer a nearby phrase boundary only if it does not create another line.
+// Character classes expressed separately to keep brackets literal.
+const END_MARKS=new Set(Array.from('「『【（([{｛〔〈《〖〘〚'));
+const START_MARKS=new Set(Array.from('、。，．・：；！？!?％%）)]｝}〕〉》」』】〗〙〛ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶー…‥々ヽヾゝゞ'));
+export function badBreak(left,right){return END_MARKS.has(left)||START_MARKS.has(right);}
+const preferred=(left,right)=>/[、。！？!?、，．；：\s]/u.test(left)?3:/[はがをにでとのもへや]/u.test(left)?1:/[A-Za-z0-9]/.test(left)&&/[A-Za-z0-9]/.test(right)?-2:0;
+export function wrapCaptionGlyphs(glyphs,maxChars){
+ const out=[];let i=0;
+ while(i<glyphs.length){
+  if(glyphs.length-i<=maxChars){out.push(glyphs.slice(i));break;}
+  const limit=i+maxChars,valid=[];
+  for(let j=i+1;j<=limit;j++)if(!badBreak(glyphs[j-1].text,glyphs[j].text))valid.push(j);
+  let j=valid.at(-1)??limit;
+  if(glyphs.length-j===1&&valid.length>1)j=valid.at(-2);
+  const min=Math.max(i+1,limit-Math.floor(maxChars*.2));
+  const choices=valid.filter(k=>k>=min&&glyphs.length-k<=maxChars&&glyphs.length-k>1);
+  for(const k of choices)if(preferred(glyphs[k-1].text,glyphs[k].text)>preferred(glyphs[j-1].text,glyphs[j].text))j=k;
+  out.push(glyphs.slice(i,j));i=j;
+ }
+ return out;
+}
+
 function layout(text,style,highlight,defer=false){
  const glyphs=Array.from(text);
  const edge=2*(style.borderWidth??4);
@@ -16,13 +39,12 @@ function layout(text,style,highlight,defer=false){
    for(let i=h.start;i<h.end;i++)colored.set(i,h.color);
   }
  }
- const lines=[[]];
+ const paragraphs=[[]];
  for(const [i,c] of glyphs.entries()){
-  let line=lines.at(-1);
-  if(c==='\n'){lines.push([]);continue;}
-  if(!defer&&line.length>=maxChars){line=[];lines.push(line);}
-  line.push({text:c,color:colored.get(i)??style.color});
+  if(c==='\n'){paragraphs.push([]);continue;}
+  paragraphs.at(-1).push({text:c,color:colored.get(i)??style.color});
  }
+ const lines=defer?paragraphs:paragraphs.flatMap(p=>p.length?wrapCaptionGlyphs(p,maxChars):[[]]);
  check((defer||lines.length<=style.maxLines)&&lines.every(l=>l.length>0),'Caption exceeds line limit or has empty line: '+text);
  const width=style.fitWidth==='fixed'?style.maxWidth:Math.min(style.maxWidth,Math.ceil(Math.max(...lines.map(l=>l.length))*style.fontSize*1.08+px+edge));
  const height=lines.length*style.lineHeight+py+edge;

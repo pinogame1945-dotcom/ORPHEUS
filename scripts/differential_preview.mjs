@@ -7,11 +7,14 @@ import {join,resolve} from 'node:path';
 import {FPS,WIDTH,HEIGHT} from '../src/model.mjs';
 import {stageAssets} from '../src/stage.mjs';
 import {cacheKey,segmentRanges,visualInputs,audioInputs} from '../src/segment_cache.mjs';
-const begin=Date.now(),cfg={mode:'preview',scale:.5,concurrency:2,maxFrames:undefined,crf:28};
+import {RENDER_PROFILES,validRenderScale} from '../src/render_profiles.mjs';
+const begin=Date.now(),cfg={mode:'preview',scale:undefined,concurrency:2,maxFrames:undefined,crf:28};
 const specified=new Set();
 for(const arg of process.argv.slice(2)){const m=arg.match(/^--(mode|scale|concurrency|maxFrames|crf)=(.+)$/);if(!m)throw Error('Invalid option');specified.add(m[1]);cfg[m[1]]=m[1]==='mode'?m[2]:Number(m[2]);}
+if(!Object.hasOwn(RENDER_PROFILES,cfg.mode))throw Error('Invalid render mode');
+cfg.scale??=RENDER_PROFILES[cfg.mode];
 if(cfg.mode==='final'){cfg.scale=1;if(!specified.has('crf'))cfg.crf=18;if(!specified.has('maxFrames'))cfg.maxFrames=900;}
-if(!['preview','final'].includes(cfg.mode)||![.25,.5,.75,1].includes(cfg.scale)||!Number.isInteger(cfg.concurrency)||cfg.concurrency<1||cfg.concurrency>8||!Number.isInteger(cfg.crf)||cfg.crf<0||cfg.crf>35||cfg.maxFrames!==undefined&&(!Number.isInteger(cfg.maxFrames)||cfg.maxFrames<1||cfg.maxFrames>3600))throw Error('Invalid render options');
+if(!validRenderScale(cfg.scale)||!Number.isInteger(cfg.concurrency)||cfg.concurrency<1||cfg.concurrency>8||!Number.isInteger(cfg.crf)||cfg.crf<0||cfg.crf>35||cfg.maxFrames!==undefined&&(!Number.isInteger(cfg.maxFrames)||cfg.maxFrames<1||cfg.maxFrames>3600))throw Error('Invalid render options');
 const output=cfg.mode==='final'?'out/stage.mp4':'out/stage-diff-preview.mp4',metrics=cfg.mode==='final'?'out/final-render-metrics.json':'out/diff-metrics.json';
 const root=resolve('assets-local/cache/segments'),props='out/stage-timeline.json',t=JSON.parse(await readFile(props,'utf8'));
 await mkdir(root,{recursive:true});
@@ -26,7 +29,7 @@ const fontPaths=(()=>{try{return [...new Set(execFileSync('fc-list',['-f','%{fil
 const fontIdentity=await Promise.all(fontPaths.map(async p=>[p,await hash(p)]));
 const identity=cacheKey({schema:2,fontIdentity,browser:browser?{path:browser,digest:await hash(browser)}:null,platform:process.platform,arch:process.arch,node:process.version,source:await Promise.all([...src.map(p=>'src/'+p),'package.json','scripts/differential_preview.mjs'].map(async p=>[p,await hash(p)])),lock:await hash('package-lock.json').catch(()=>null),namespace:process.env.ORPHEUS_RENDER_CACHE_NAMESPACE??'local',ffmpeg:execFileSync('ffmpeg',['-version'],{encoding:'utf8'}).split('\n')[0]});
 const remotion=(id,p,extra)=>run(process.platform==='win32'?'npx.cmd':'npx',['--no-install','remotion','render','src/stage.jsx',id,p,'--props='+props,'--concurrency='+cfg.concurrency,...(browser?['--browser-executable='+browser]:[]),...extra]);
-const validVideo=(p,len)=>{const m=probe(p),v=m.streams.find(s=>s.codec_type==='video');return v&&v.width===WIDTH*cfg.scale&&v.height===HEIGHT*cfg.scale&&v.r_frame_rate===FPS+'/1'&&Number(v.nb_frames)===len&&!m.streams.some(s=>s.codec_type==='audio');};
+const validVideo=(p,len)=>{const m=probe(p),v=m.streams.find(s=>s.codec_type==='video');return v&&v.width===Math.round(WIDTH*cfg.scale)&&v.height===Math.round(HEIGHT*cfg.scale)&&v.r_frame_rate===FPS+'/1'&&Number(v.nb_frames)===len&&!m.streams.some(s=>s.codec_type==='audio');};
 const validAudio=p=>{const m=probe(p);return m.streams.some(s=>s.codec_type==='audio')&&Math.abs(Number(m.format.duration)-t.durationInFrames/FPS)<.15;};
 async function get(key,ext,validate,render){
  const started=Date.now(),p=join(root,key+ext),meta=p+'.sha256';

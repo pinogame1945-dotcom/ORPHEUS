@@ -46,7 +46,7 @@ export function compileStage(plan,legacy,manifest,castSizes={},options={}){
   check(a&&int(a.speech)&&speech[a.speech]&&['start','end'].includes(a.edge)&&int(a.offset??0),'Invalid anchor');
   return speech[a.speech][a.edge==='start'?'from':'to']+(a.offset??0);
  }
- const layout=expandLayouts(plan.layoutScenes,speech,anchor,durationInFrames,registry);
+ const layout=expandLayouts(plan.layoutScenes,speech,anchor,durationInFrames,registry,castSizes);
  check(!layout.scenes.length||plan.captions===undefined,'Use scene caption events with layouts');
  plan={...plan,layers:[...plan.layers,...layout.layers],effects:[...(plan.effects??[]),...layout.effects]};
  const ids=new Set();

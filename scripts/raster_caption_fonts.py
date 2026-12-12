@@ -72,17 +72,49 @@ def shape(glyphs,preset,size,missing):
 def measured_width(shaped):
     return shaped[2]-shaped[1]
 
+START_MARKS=set("、。，．・：；！？!?％%）)]｝}〕〉》」』】〗〙〛ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶー…‥々ヽヾゝゞ")
+END_MARKS=set("「『【（([{｛〔〈《〖〘〚")
+
+def bad_break(left,right):
+    return left in END_MARKS or right in START_MARKS
+
+def prefer(left,right):
+    if left in "、。！？!?，．；：" or left.isspace(): return 3
+    if left in "はがをにでとのもへや": return 1
+    if left.isascii() and right.isascii() and left.isalnum() and right.isalnum(): return -2
+    return 0
+
+def wrap_measured(paragraph,measure,limit):
+    rows=[]
+    i=0
+    while i<len(paragraph):
+        n=len(paragraph)
+        if measure(paragraph[i:])<=limit:
+            rows.append(paragraph[i:])
+            break
+        end=i+1
+        while end<n and measure(paragraph[i:end+1])<=limit: end+=1
+        valid=[j for j in range(i+1,end+1) if j<n and not bad_break(paragraph[j-1]["text"],paragraph[j]["text"])]
+        j=valid[-1] if valid else end
+        if n-j==1 and len(valid)>1: j=valid[-2]
+        for k in valid:
+            if k>=i+max(1,int((end-i)*.8)) and n-k>1 and measure(paragraph[k:])<=limit:
+                if prefer(paragraph[k-1]["text"],paragraph[k]["text"])>prefer(paragraph[j-1]["text"],paragraph[j]["text"]): j=k
+        rows.append(paragraph[i:j])
+        i=j
+    return rows or [[]]
+
 def split_lines(paragraphs,preset,size,limit,missing):
     result=[]
     for paragraph in paragraphs:
-        row=[]
-        for g in paragraph:
-            trial=row+[g]
-            if row and measured_width(shape(trial,preset,size,missing))>limit:
-                result.append(shape(row,preset,size,missing))
-                row=[g]
-            else: row=trial
-        result.append(shape(row,preset,size,missing))
+        # Cache candidate spans within each paragraph: font metrics are deterministic.
+        @lru_cache(maxsize=256)
+        def measured(key):
+            return measured_width(shape([{"text":ch,"color":color} for ch,color in key],preset,size,missing))
+        def measure(row):
+            return measured(tuple((g["text"],g["color"]) for g in row))
+        for row in wrap_measured(paragraph,measure,limit):
+            result.append(shape(row,preset,size,missing))
     return result
 
 def line_image(shaped):

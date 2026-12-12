@@ -1,4 +1,5 @@
 // Deterministic structural QA. Creative choices are warnings, not render blockers.
+import {badBreak} from './captions.mjs';
 import {irasutoyaUsage} from './external_usage.mjs';
 import {FPS,WIDTH,HEIGHT,VOICES} from './model.mjs';
 const int=Number.isSafeInteger,finite=Number.isFinite;
@@ -48,7 +49,7 @@ export function inspectStage(t,policy={}){
   if(d<p.minCaptionSeconds)add('warning','CAPTION_SHORT',c.id,d+' s');
   if(d>0&&chars/d>p.maxCaptionCharsPerSecond)add('warning','CAPTION_FAST',c.id,Math.round(chars/d*10)/10+' chars/s');
   if((c.fontSize??48)<p.minCaptionFont)add('warning','CAPTION_SMALL',c.id,'Font below '+p.minCaptionFont+' px');
-  if(c.captionLines?.some((line,i)=>i>0&&/^[、。！？!?）】」』ぁぃぅぇぉっゃゅょ]/u.test(line.map(g=>g.text).join(''))))add('warning','CAPTION_LINE_BREAK',c.id,'Punctuation or small kana at line start');
+  if(c.captionLines?.some((line,i)=>i>0&&badBreak(c.captionLines[i-1].at(-1)?.text,line[0]?.text)))add('warning','CAPTION_LINE_BREAK',c.id,'Forbidden Japanese line boundary');
   if(effects.some(e=>e.type==='dim'&&e.z>c.z&&intersects(e,c)))add('warning','CAPTION_DIMMED',c.id,'Higher-z dim effect overlaps caption');
  }
  for(let i=0;i<caps.length;i++)for(let j=i+1;j<caps.length;j++)if(intersects(caps[i],caps[j])&&rectOverlap(caps[i],caps[j]))add('error','CAPTION_OVERLAP',caps[i].id,caps[j].id);
