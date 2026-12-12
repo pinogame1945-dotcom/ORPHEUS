@@ -124,7 +124,7 @@ def read_pack(archive, staging, seen_assets, seen_packs):
             dest.write_bytes(data)
             measured=probe(dest,a["kind"])
             record={k:a[k] for k in ("id","kind","name","source","license","credit","description","tags","sha256")}
-            for k in ("usage","edition","original","placement"):
+            for k in ("usage","edition","original","placement","provider","sourceAssetKey"):
                 if k in a:record[k]=a[k]
             record.update(measured,path="generated/asset-packs/"+aid+ext,packId=pid,revision=p["revision"])
             out.append(record)

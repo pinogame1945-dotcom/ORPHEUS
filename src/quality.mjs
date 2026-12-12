@@ -1,4 +1,5 @@
 // Deterministic structural QA. Creative choices are warnings, not render blockers.
+import {irasutoyaUsage} from './external_usage.mjs';
 import {FPS,WIDTH,HEIGHT,VOICES} from './model.mjs';
 const int=Number.isSafeInteger,finite=Number.isFinite;
 const intersects=(a,b)=>a.from<b.to&&b.from<a.to;
@@ -55,10 +56,13 @@ export function inspectStage(t,policy={}){
  const used=new Set([...layers.map(l=>l.asset),...tracks.map(x=>x.asset)].filter(Boolean));
  for(const id of used){const c=credits.get(id);if(!c||!['source','license','credit'].every(k=>typeof c[k]==='string'&&c[k].trim()))add('error','CREDIT_MISSING',id,'Registered asset provenance incomplete');}
  for(const l of layers.filter(l=>l.type==='image'&&!l.asset))if(![...credits.values()].some(c=>c.path===l.src))add('warning','UNREGISTERED_IMAGE',l.id,l.src+' has no registered attribution');
+ const externalUsage=irasutoyaUsage([...credits.values()]);
+ if(externalUsage.overLimit)add('warning','IRASUTOYA_LIMIT','stage','More than 20 unique images before thumbnail; verify commercial permission');
+ if(externalUsage.uncertain.length)add('warning','IRASUTOYA_IDENTITY','stage','Original identity requires review');
  const voiceCredits=[...new Set(speech.map(s=>VOICES[s.speaker]?.credit).filter(Boolean))];
  const portraitCredits=layers.some(l=>l.type==='portrait')?['立ち絵：坂本アヒル']:[];
  const previewFrames=[...new Set([...speech.map(s=>s.from+Math.floor((s.to-s.from)/2)),...(t.layoutScenes??[]).map(s=>s.from+Math.floor((s.to-s.from)/2))])].filter(f=>int(f)&&f>=0&&f<n).sort((a,b)=>a-b);
- return {status:issues.some(x=>x.severity==='error')?'fail':issues.length?'warning':'pass',errors:issues.filter(x=>x.severity==='error').length,warnings:issues.filter(x=>x.severity==='warning').length,policy:p,issues,credits:{voices:voiceCredits,portraits:portraitCredits,assets:[...credits.values()]},previewFrames};
+ return {status:issues.some(x=>x.severity==='error')?'fail':issues.length?'warning':'pass',errors:issues.filter(x=>x.severity==='error').length,warnings:issues.filter(x=>x.severity==='warning').length,policy:p,issues,externalUsage,credits:{voices:voiceCredits,portraits:portraitCredits,assets:[...credits.values()]},previewFrames};
 }
 export function parseVolume(log){
  const value=name=>{const m=log.match(new RegExp(name+':\\s*(-?(?:[0-9.]+|inf)) dB'));return !m?null:m[1]==='-inf'?null:Number(m[1]);};

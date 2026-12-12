@@ -1,0 +1,22 @@
+name: ORPHEUS external assets proof
+on:
+  pull_request:
+    paths:
+      - 'scripts/irasutoya_assets.py'
+      - 'test/test_irasutoya_assets.py'
+      - 'src/external_usage.mjs'
+      - 'test/external-usage.test.mjs'
+      - '.github/workflows/external-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest discover -s test -p 'test_irasutoya_assets.py'
+      - run: npm test

@@ -1,0 +1,10 @@
+# v0.16.1 External asset procurement (prototype)
+Official terms https://www.irasutoya.com/p/terms.html and FAQ https://www.irasutoya.com/p/faq.html checked 2026-12-13. Commercial YouTube limit 20 unique images including thumbnail; separate expressions count separately. Use images only as part of original content. Do not distribute or bundle raw illustrations as editing-app assets. Use project-specific local storage, not a shared reusable public library. Official API or explicit automated-download permission not verified; use single-image fetch only when permitted. The optional fetch rejects inaccessible robots.txt, disallowed requests, redirects, unsupported HTML and MIME. Manual registration is supported. No scraping search results; search returns local matches and official search URL.
+```sh
+python3 scripts/irasutoya_assets.py search 米袋
+python3 scripts/irasutoya_assets.py inspect https://www.irasutoya.com/2021/09/blog-post_757.html
+python3 scripts/irasutoya_assets.py fetch https://www.irasutoya.com/2021/09/blog-post_757.html --index 0 --project rice-demo --kind character --description 米屋の店員 --ack-terms
+# Alternatively, register a manually downloaded official image:
+python3 scripts/irasutoya_assets.py register https://www.irasutoya.com/2021/09/blog-post_757.html /path/image.png --project rice-demo --kind character --description 米屋の店員 --ack-terms
+```
+Metadata is compatible with the existing pack builder/importer for local production. Do not upload original artwork or packs to public artifacts; no automatic uploads. QA reports externalUsage, excluding thumbnail. Final commercial check: node scripts/check_external_usage.mjs out/stage-credits.json thumbnail-credits.json commercial. Thumbnail file is an array of asset credit records; explicitly use [] if no external images. Commercial check fails for >20, missing thumbnail review, or uncertain original identity. Exact bytes count once; resized variants can be overcounted, identity must be reviewed. Not a license validator. Tests use synthetic HTML; live fetch not verified.
