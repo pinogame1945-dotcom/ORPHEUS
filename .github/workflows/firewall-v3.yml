@@ -1,0 +1,90 @@
+name: ORPHEUS firewall V3 public render
+on:
+  push:
+    branches: ['demo/firewall-v3']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/demo/firewall-v3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cache public dependencies only
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/pip
+          key: orpheus-deps-${{ runner.os }}-${{ runner.arch }}-node22-psdtools1.10.8-${{ hashFiles('package.json') }}
+      - name: Regression and dependencies
+        run: |
+          npm test
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          npm install --no-audit --no-fund
+          python3 -m venv /tmp/orpheus-cast-venv
+          /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
+      - name: Retrieve authorized asset packs
+        env:
+          ORPHEUS_ASSETS_TOKEN: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
+        run: |
+          python3 scripts/sync_asset_packs.py
+      - name: Prepare scene and portraits
+        run: |
+          python3 scripts/import_asset_packs.py
+          python3 scripts/prepare_firewall_v3.py
+          node scripts/compile_script.mjs out/firewall-v3-prepared.json assets-local/library-manifest.json
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
+      - name: Start VOICEVOX
+        run: |
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 3
+          done
+          docker logs voicevox
+          exit 1
+      - name: Speech and stage
+        run: |
+          npm run prepareVideo -- out/script-dialogue.json
+          node scripts/prepare_stage.mjs out/script-stage.json assets-local/library-manifest.json
+      - name: Render final test video
+        run: |
+          start=$(date +%s)
+          npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+          render=$(( $(date +%s) - start ))
+          start=$(date +%s)
+          node scripts/verify_stage.mjs
+          verify=$(( $(date +%s) - start ))
+          printf '{"renderSeconds":%d,"verifySeconds":%d}\n' "$render" "$verify" > out/render-metrics.json
+          cp out/stage.mp4 out/firewall-v3.mp4
+      - name: Upload combined video and reports only
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-firewall-v3
+          path: |
+            out/firewall-v3.mp4
+            out/stage-credits.json
+            out/stage-quality.json
+            out/prepare-metrics.json
+            out/render-metrics.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firewall-v3-diagnostics
+          path: |
+            out/stage-preflight.json
+            out/stage-quality.json
+          if-no-files-found: ignore
+          retention-days: 7
