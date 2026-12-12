@@ -43,3 +43,25 @@ test('M-3 looping media spans a long scene without allocating repeated frames',(
  assert.equal(t.layers[0].to,3900);assert.equal(t.layers[0].media.cycleFrames,300);
  plan.layers[0].media.loop=false;assert.throws(()=>compileStage(plan,legacy,manifest),/120s nonloop/);
 });
+
+test('prepared cache reuses valid files and rebuilds corruption',async()=>{
+ const {materializePrepared}=await import('../scripts/prepared_cache.mjs');
+ const {mkdtemp,writeFile,rm}=await import('node:fs/promises');
+ const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+ const root=await mkdtemp(join(tmpdir(),'orpheus-prep-')),key='a'.repeat(64);
+ let calls=0;const produce=async p=>{calls++;await writeFile(join(p,'audio.wav'),'fixture');};
+ try{
+  const a=await materializePrepared(root,key,['audio.wav'],produce),b=await materializePrepared(root,key,['audio.wav'],produce);
+  assert.equal(a.hit,false);assert.equal(b.hit,true);assert.equal(calls,1);
+  await writeFile(join(root,a.name,'audio.wav'),'broken');
+  const c=await materializePrepared(root,key,['audio.wav'],produce);assert.equal(c.hit,false);assert.equal(calls,2);
+ }finally{await rm(root,{recursive:true,force:true});}
+});
+test('M-5 registered portrait credits and blink phase may be specified',()=>{
+ const s=read('episodes/script-proof.json'),manifest=read('assets/manifest.json');
+ const z=manifest.actors.find(a=>a.id==='zundamon');z.blinkOffset=42;z.portraitCredit='fixture credit';
+ const {episode,plan}=compileScript(s,manifest),legacy=buildTimeline(episode,episode.scenes.map(()=>4));
+ for(const l of legacy.scenes)l.mouth=Array(l.audioFrames).fill(0);
+ const t=compileStage(plan,legacy,manifest),actor=t.layers.find(l=>l.actorId==='zundamon'&&l.type==='portrait');
+ assert.equal(actor.blinkOffset,42);assert.equal(actor.portraitCredit,'fixture credit');
+});

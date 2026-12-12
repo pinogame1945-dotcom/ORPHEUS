@@ -6,9 +6,9 @@
 人間とAIが脚本・演出を作成し、素材を選択すれば、手作業の動画編集を介さず完成動画を生成できる制作基盤を構築する。研究対象のずんだもん動画は品質ベンチマークであり、素材や画面の完全一致を要求しない。
 
 ## 現状
-2026-12-13 (JST): v0.6〜v0.16.1、制作高速化・カメラ・身体基準点・演出ライブラリ、ファイアウォールV3の研究成果を統合する v0.17.0 を準備。統合元のエンジンCI（58件のNodeテスト、実レンダー、速度実証）およびV3実レンダーは成功済み。美的品質は引き続き人間が評価する。旧実験ブランチと非公開素材保管庫は削除・変更しない。
+2026-12-13 (JST): v0.6〜v0.16.1、制作高速化・カメラ・身体基準点・演出ライブラリ、ファイアウォールV3の研究成果を v0.17.0 に統合済み。統合元のエンジンCI（58件のNodeテスト、実レンダー、速度実証）およびV3実レンダーは成功済み。美的品質は引き続き人間が評価する。旧実験ブランチと非公開素材保管庫は削除・変更しない。
 
-2026-12-13: Next Generation Phase 1〜8 の中核実装を v0.18.0 開発版へ統合。各ブランチの合成素材によるCIは成功。統合後の回帰CI・実素材作品の評価・Claudeレビューは別途必要。
+2026-12-13: Next Generation Phase 1〜8 の中核実装を v0.18.0 開発版へ統合。各ブランチの合成素材によるCIは成功。統合後の回帰CIは成功。Claudeの独立レビュー（16件の指摘）を受け v0.18.1 安定化に着手。実素材作品の評価は別途必要。
 
 ### 次の優先課題
 - Anchor Editor: キャラごとの身体基準点・演出位置を画面で調整、カメラ・反転時の確認、JSON保存。座標計算をエンジンと共有する。任意の制作ツールとして追加し、新たな美的品質ゲートにはしない。
@@ -36,7 +36,9 @@
 | v0.16 | 品質検査 | 字幕・画像・音声同期・無音・音量・クレジット・場面プレビューを検査。美的品質は人間が確認 |
 | v0.16.1 | 外部素材調達（試作） | 既存素材検索、公式候補確認、必要な素材のみ取得・登録、使用点数確認 |
 | v0.17 | 制作高速化・演出機能・V3試作・統合 | 実素材の動画レンダーとキャッシュ実証。画面の座標校正は次段階 |
-| v0.18 | Anchor Editor・別題材の試作 | 同じ仕組みと素材ライブラリを再利用し、特定動画へのハードコードがないことを確認 |
+| v0.18 | Next Generation Phase 1〜8 の中核実装 | 合成素材CI、長尺タイムライン、実レンダー・差分出力の実証 |
+| v0.18.1 | 独立レビュー対応・安定化 | 指摘台帳、回帰・実出力テスト、未解消事項の明示 |
+| v0.19 | Anchor Editor・別題材の試作 | 同じ仕組みと素材ライブラリを再利用し、特定動画へのハードコードがないことを確認 |
 | v1.0 | 本番運用 | 統合回帰テスト、映像の目視確認、素材条件・クレジット確認、運用手順を整備 |
 
 ## v0.12 詳細要件
@@ -67,3 +69,6 @@ Phase 5/6 EFFECTS & FLOW core: deterministic stylized particles, filters, speech
 Phase 7/8 PRODUCTION & ACCELERATION core: bounded long scripts, full-resolution segmented export, cache reuse and timings, speech subtitles and finished-video frame review. See docs/production-acceleration.md. Synthetic long timeline and short actual-render proof are distinct; full long-form production and remaining roadmap items require follow-up. No release claim until CI and real-media evaluation.
 
 各フェーズの中核CIは統合前に合格。未実装項目および統合後の確認事項は [INTEGRATION-v0.18.md](INTEGRATION-v0.18.md) を参照。
+
+## v0.18.1 安定化
+[独立レビュー対応表](STABILIZATION-v0.18.1.md) を参照。実作品の制作・実測を優先し、追加の表現機能は保留する。

@@ -1,7 +1,7 @@
 name: ORPHEUS production acceleration proof
 on:
   push:
-    branches: ['feat/production-acceleration', 'main']
+    branches: ['feat/production-acceleration', 'main', 'fix/v0.18.1-stabilization']
   pull_request:
     branches: ['main']
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   proof:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,6 +41,12 @@ jobs:
           ffprobe -v error -show_streams -show_format -of json out/stage.mp4 > out/production-probe.json
           node -e "const p=require('./out/production-probe.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1920||v.height!==1080||Number(v.nb_frames)!==120||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
           ffmpeg -v error -xerror -i out/stage.mp4 -f null -
+      - name: Decoded video and audio regression
+        run: |
+          npx remotion render src/stage.jsx ORPHEUSStage out/monolithic.mp4 --props=out/stage-timeline.json --concurrency=2 --crf=18
+          node scripts/media_proof.mjs
+          npx remotion render src/stage.jsx ORPHEUSStage out/media-stabilization.mp4 --props=out/media-timeline.json --concurrency=2 --crf=18
+          python3 scripts/compare_renders.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: production-proof
@@ -51,5 +57,8 @@ jobs:
             out/review/
             out/final-*.json
             out/production-probe.json
+            out/decoded-render-proof.json
+            out/audio-prep-proof.json
+            out/media-prep-proof.json
           if-no-files-found: error
           retention-days: 7

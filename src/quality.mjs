@@ -60,7 +60,7 @@ export function inspectStage(t,policy={}){
  if(externalUsage.overLimit)add('warning','IRASUTOYA_LIMIT','stage','More than 20 unique images before thumbnail; verify commercial permission');
  if(externalUsage.uncertain.length)add('warning','IRASUTOYA_IDENTITY','stage','Original identity requires review');
  const voiceCredits=[...new Set(speech.map(s=>VOICES[s.speaker]?.credit).filter(Boolean))];
- const portraitCredits=layers.some(l=>l.type==='portrait')?['立ち絵：坂本アヒル']:[];
+ const portraitCredits=[...new Set(layers.filter(l=>l.type==='portrait').map(l=>l.portraitCredit??'立ち絵：坂本アヒル'))];
  const previewFrames=[...new Set([...speech.map(s=>s.from+Math.floor((s.to-s.from)/2)),...(t.layoutScenes??[]).map(s=>s.from+Math.floor((s.to-s.from)/2))])].filter(f=>int(f)&&f>=0&&f<n).sort((a,b)=>a-b);
  return {status:issues.some(x=>x.severity==='error')?'fail':issues.length?'warning':'pass',errors:issues.filter(x=>x.severity==='error').length,warnings:issues.filter(x=>x.severity==='warning').length,policy:p,issues,externalUsage,credits:{voices:voiceCredits,portraits:portraitCredits,assets:[...credits.values()]},previewFrames};
 }

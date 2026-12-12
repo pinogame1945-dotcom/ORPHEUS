@@ -59,7 +59,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
    check(a,'Unknown actor '+l.actor);
    out.actorId=a.id;
    if(a.kind==='static'){out.type='image';out.asset=a.asset;out.src=registry.assets.get(a.asset).path;}
-   else {out.type='portrait';out.actor=a.portrait;}
+   else {out.type='portrait';out.actor=a.portrait;out.blinkOffset=a.blinkOffset??(a.portrait==='a'?22:57);out.portraitCredit=a.portraitCredit??'立ち絵：坂本アヒル';}
   }
   if(out.type==='image'){
    if(l.asset!==undefined){
@@ -130,7 +130,7 @@ export function stagePortraitKey(layer,speech,frame){
  const state=actingAt(layer,frame);
  const level=layer.lipSync===false||!line?0:mouthAt(line.mouth,frame-line.from,true);
  const mouth=state.mouth==='auto'?(level<0.12?'closed':level<0.55?'mid':'open'):state.mouth;
- const eyes=state.eyes==='closed'?'blink':state.eyes==='open'?'eyes':layer.blink!==false&&blinkAt(frame,layer.actor==='a'?22:57)<0.5?'blink':'eyes';
+ const eyes=state.eyes==='closed'?'blink':state.eyes==='open'?'eyes':layer.blink!==false&&blinkAt(frame,layer.blinkOffset??(layer.actor==='a'?22:57))<0.5?'blink':'eyes';
  return [layer.actor,state.role.emotion,state.role.pose,eyes,mouth].join('-');
 }
 export function stageAssets(stage){

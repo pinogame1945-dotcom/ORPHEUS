@@ -1,5 +1,5 @@
 // Opt-in local scene cache for preview and full-resolution export. Render at absolute frames.
-import {readFile,writeFile,mkdir,rename,rm,readdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,rename,rm,readdir,utimes} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {createReadStream} from 'node:fs';
@@ -21,13 +21,16 @@ const hash=async p=>{const h=createHash('sha256');for await(const chunk of creat
 const seen=new Map();
 const assetHash=async p=>{if(!seen.has(p))seen.set(p,hash('public/'+p));return [p,await seen.get(p)];};
 const src=(await readdir('src')).filter(p=>/\.(mjs|jsx)$/.test(p)).sort();
-const identity=cacheKey({schema:1,platform:process.platform,arch:process.arch,node:process.version,source:await Promise.all([...src.map(p=>'src/'+p),'package.json','scripts/differential_preview.mjs'].map(async p=>[p,await hash(p)])),lock:await hash('package-lock.json').catch(()=>null),namespace:process.env.ORPHEUS_RENDER_CACHE_NAMESPACE??'local',ffmpeg:execFileSync('ffmpeg',['-version'],{encoding:'utf8'}).split('\n')[0]});
-const remotion=(id,p,extra)=>run(process.platform==='win32'?'npx.cmd':'npx',['--no-install','remotion','render','src/stage.jsx',id,p,'--props='+props,'--concurrency='+cfg.concurrency,...extra]);
+const browser=process.env.ORPHEUS_BROWSER_EXECUTABLE;
+const fontPaths=(()=>{try{return [...new Set(execFileSync('fc-list',['-f','%{file}\\n'],{encoding:'utf8'}).split('\n').filter(Boolean))].sort();}catch{return [];}})();
+const fontIdentity=await Promise.all(fontPaths.map(async p=>[p,await hash(p)]));
+const identity=cacheKey({schema:2,fontIdentity,browser:browser?{path:browser,digest:await hash(browser)}:null,platform:process.platform,arch:process.arch,node:process.version,source:await Promise.all([...src.map(p=>'src/'+p),'package.json','scripts/differential_preview.mjs'].map(async p=>[p,await hash(p)])),lock:await hash('package-lock.json').catch(()=>null),namespace:process.env.ORPHEUS_RENDER_CACHE_NAMESPACE??'local',ffmpeg:execFileSync('ffmpeg',['-version'],{encoding:'utf8'}).split('\n')[0]});
+const remotion=(id,p,extra)=>run(process.platform==='win32'?'npx.cmd':'npx',['--no-install','remotion','render','src/stage.jsx',id,p,'--props='+props,'--concurrency='+cfg.concurrency,...(browser?['--browser-executable='+browser]:[]),...extra]);
 const validVideo=(p,len)=>{const m=probe(p),v=m.streams.find(s=>s.codec_type==='video');return v&&v.width===WIDTH*cfg.scale&&v.height===HEIGHT*cfg.scale&&v.r_frame_rate===FPS+'/1'&&Number(v.nb_frames)===len&&!m.streams.some(s=>s.codec_type==='audio');};
 const validAudio=p=>{const m=probe(p);return m.streams.some(s=>s.codec_type==='audio')&&Math.abs(Number(m.format.duration)-t.durationInFrames/FPS)<.15;};
 async function get(key,ext,validate,render){
  const started=Date.now(),p=join(root,key+ext),meta=p+'.sha256';
- try{if((await readFile(meta,'utf8'))===await hash(p)&&validate(p))return {p,hit:true,seconds:(Date.now()-started)/1000};}catch{}
+ try{if((await readFile(meta,'utf8'))===await hash(p)&&validate(p)){await utimes(p,new Date(),new Date());return {p,hit:true,seconds:(Date.now()-started)/1000};}}catch{}
  const tmp=join(root,key+'-'+randomUUID()+ext);
  try{render(tmp);if(!validate(tmp))throw Error('Invalid cached render '+key);const h=await hash(tmp);await rename(tmp,p);await writeFile(meta,h);return {p,hit:false,seconds:(Date.now()-started)/1000};}
  finally{await rm(tmp,{force:true});}
