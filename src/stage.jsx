@@ -118,7 +118,7 @@ function useCaptionFonts(layers){
   Promise.all(fonts.map(loadCaptionFont)).then(()=>continueRender(handle)).catch(err=>cancelRender(err));
  },[handle,identity]);
 }
-function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=[],visualEffects=[]}){
+function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=[],visualEffects=[],visualOnly=false}){
  useCaptionFonts([...layers,...effects]);
  const frame=useCurrentFrame(),shake=shakeFx(effects,frame);
  const camera=motionAt(motionTracks,'@camera',frame)??cameraAt(cameras,frame);
@@ -144,7 +144,7 @@ function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=
    })}
   </AbsoluteFill>
   {activeVisualOverlays(visualEffects,frame).map(e=><VisualOverlay key={e.id} effect={e} frame={frame}/>)}
-  <StageAudio speech={speech} audioTracks={audioTracks} layers={layers}/>
+  {!visualOnly&&<StageAudio speech={speech} audioTracks={audioTracks} layers={layers}/>}
  </AbsoluteFill>;
 }
 function StageAudio({speech=[],audioTracks=[],layers=[]}){const media=layers.filter(l=>l.type==='media'&&l.mediaAudio);return <>{media.map(l=><Sequence key={'media-'+l.id} from={l.from} durationInFrames={l.to-l.from} layout="none">{l.media.loop?<Loop durationInFrames={l.media.cycleFrames} layout="none"><Audio src={staticFile(l.mediaAudio)} volume={l.media.volume}/></Loop>:<Audio src={staticFile(l.mediaAudio)} volume={l.media.volume}/>}</Sequence>)}  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}

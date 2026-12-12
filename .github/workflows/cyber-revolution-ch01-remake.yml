@@ -1,4 +1,4 @@
-name: ORPHEUS Cyber Revolution Chapter 01 full remake
+name: ORPHEUS Cyber Revolution Chapter 01 storyboard
 on:
   push:
     branches: ['demo/cyber-revolution-ch01-remake']
@@ -44,56 +44,24 @@ jobs:
           python3 scripts/import_asset_packs.py
           python3 episodes/cyber-revolution-2026/prepare-remake.py
           node scripts/compile_script.mjs out/chapter01-remake-prepared.json assets-local/library-manifest.json
-          node episodes/cyber-revolution-2026/preflight-remake.mjs
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
-      - name: Start VOICEVOX
+      - name: Prepare visual stage without TTS
+        env:
+          ORPHEUS_CAPTION_PYTHON: /tmp/orpheus-cast-venv/bin/python
         run: |
-          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine@sha256:5bab72a79a45f2ad899a531200042800e149670d3b2ad7a5a1d66e5671ddfd3b
-          for i in $(seq 1 120); do
-            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
-            sleep 3
-          done
-          docker logs voicevox
-          exit 1
-      - name: Speech and stage
+          npm run prepareStoryboard -- assets-local/library-manifest.json episodes/cyber-revolution-2026/reference-timings.json
+      - name: Render storyboard stills
+        env:
+          ORPHEUS_CAPTION_PYTHON: /tmp/orpheus-cast-venv/bin/python
         run: |
-          npm run prepareVideo -- out/script-dialogue.json
-          ORPHEUS_CAPTION_PYTHON=/tmp/orpheus-cast-venv/bin/python node scripts/prepare_stage.mjs out/script-stage.json assets-local/library-manifest.json
-      - name: Render 720p review and verify media
-        run: |
-          npm run previewStage
-          mv out/stage-preview.mp4 out/cyber-revolution-ch01-remake-full.mp4
-          ffprobe -v error -show_streams -show_format -of json out/cyber-revolution-ch01-remake-full.mp4 > out/remake-full-probe.json
-          node -e "const p=require('./out/remake-full-probe.json');const t=require('./out/stage-timeline.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1280||v.height!==720||v.r_frame_rate!=='30/1'||Number(v.nb_frames)!==t.durationInFrames||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
-          ffmpeg -v error -xerror -i out/cyber-revolution-ch01-remake-full.mp4 -f null -
-          npm run subtitles
-          npm run review -- out/cyber-revolution-ch01-remake-full.mp4
-          ffmpeg -v error -i out/cyber-revolution-ch01-remake-full.mp4 -vf 'fps=1/12,scale=360:202,tile=4x6' -frames:v 1 out/mobile-review.jpg
-      - name: Upload combined video and reports only
+          npm run storyboard -- --mode=draft --sampling=speech
+      - name: Upload composed stills and review sheets
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ORPHEUS-cyber-revolution-ch01-remake-full
+          name: ORPHEUS-ch01-storyboard
           path: |
-            out/cyber-revolution-ch01-remake-full.mp4
-            out/remake-full-probe.json
-            out/stage-credits.json
-            out/stage-preflight.json
-            out/preview-metrics.json
+            out/storyboard/
+            out/storyboard-preflight.json
             out/caption-font-report.json
-            out/stage.srt
-            out/stage.vtt
-            out/mobile-review.jpg
-            out/review/contact.png
-            out/review/frames.json
           if-no-files-found: error
-          retention-days: 7
-      - name: Failure diagnostics
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: remake-full-diagnostics
-          path: |
-            out/stage-preflight.json
-            out/caption-font-report.json
-          if-no-files-found: ignore
           retention-days: 7
