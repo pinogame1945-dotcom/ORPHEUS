@@ -1,7 +1,7 @@
 import {expandPerformances} from './performance.mjs';
 import {expandSceneTemplates} from './flow.mjs';
 import {compileRegistry} from './asset_registry.mjs';
-import {validateEpisode} from './model.mjs';
+import {validateEpisode,MAX_SCENES,MAX_UTTERANCES} from './model.mjs';
 import {PRESETS} from './layouts.mjs';
 import {EMOTIONS,POSES} from './acting.mjs';
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -29,7 +29,7 @@ function music(input,registry){
 }
 export function compileScript(script,manifest){
  keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions','extraVisualEffects','flows','flowTemplates','sceneTemplates'],'script');
- check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=40,'Invalid script version/scenes');
+ check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=MAX_SCENES,'Invalid script version/scenes');
  const registry=compileRegistry(manifest);
  script=expandPerformances(expandSceneTemplates(script),registry);
  const episode={title:script.title,scenes:[]},plan={version:1,speech:[],layers:[],layoutScenes:[],audio:[],effects:[]};
@@ -37,7 +37,7 @@ export function compileScript(script,manifest){
  for(const s of script.scenes){
   keys(s,['id','layout','background','backgroundMedia','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue'],'scene');
   check(id(s.id)&&!names.has(s.id)&&Object.hasOwn(PRESETS,s.layout),'Invalid scene ID/layout');names.add(s.id);
-  check(Array.isArray(s.dialogue)&&s.dialogue.length>0,'Scene needs dialogue');
+  check(Array.isArray(s.dialogue)&&s.dialogue.length>0&&s.dialogue.length<=200&&episode.scenes.length+s.dialogue.length<=MAX_UTTERANCES,'Invalid scene dialogue or total utterance limit');
   const preset=PRESETS[s.layout],from=episode.scenes.length,actors=s.actors??{};
   check(obj(actors)&&Object.keys(actors).length===Object.keys(preset.actors).length&&Object.keys(actors).every(k=>Object.hasOwn(preset.actors,k)),'Invalid actor slots '+s.id);
   const rendered={},byActor=new Map(),roles=new Map(),eyes=new Map(),mouths=new Map(),portraits=new Set();

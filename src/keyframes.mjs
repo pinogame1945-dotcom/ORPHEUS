@@ -12,7 +12,7 @@ const easings={
 const bounds={x:[-7680,7680],y:[-4320,4320],scale:[.05,8],rotation:[-3600,3600],opacity:[0,1]};
 export function compileMotionTracks(input,layers,anchor,duration){
  if(input===undefined)return [];
- check(Array.isArray(input)&&input.length<=200,'Invalid motion tracks');
+ check(Array.isArray(input)&&input.length<=2000,'Invalid motion tracks');
  const byId=new Map(layers.map(l=>[l.id,l]));
  const tracks=input.map(t=>{
   check(obj(t)&&Object.keys(t).every(k=>['target','from','to','pivot','repeat','direction','keyframes'].includes(k)),'Invalid motion track');

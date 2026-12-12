@@ -4,7 +4,7 @@ const integer=Number.isSafeInteger;
 const validGain=v=>Number.isFinite(v)&&v>=0&&v<=1;
 export function compileAudio(config,registry,anchor,duration){
  if(config===undefined)return [];
- check(Array.isArray(config)&&config.length<=128,'Invalid audio tracks');
+ check(Array.isArray(config)&&config.length<=1024,'Invalid audio tracks');
  const ids=new Set();
  return config.map((t,i)=>{
   check(t&&typeof t.id==='string'&&t.id&&!ids.has(t.id),'Invalid/duplicate audio ID');ids.add(t.id);

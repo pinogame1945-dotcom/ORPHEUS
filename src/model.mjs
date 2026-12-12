@@ -1,6 +1,7 @@
 import {validateStage} from './acting.mjs';
 import {speechOptions} from './speech_options.mjs';
 export const FPS=30, WIDTH=1920, HEIGHT=1080;
+export const MAX_UTTERANCES=600, MAX_SCENES=200;
 export const VOICES={
  a:{engine:'voicevox',id:3,name:'ずんだもん',credit:'VOICEVOX:ずんだもん',role:'聞き手'},
  b:{engine:'voicevox',id:2,name:'四国めたん',credit:'VOICEVOX:四国めたん',role:'解説役'},
@@ -17,7 +18,7 @@ export function wrap(text,width=23){
  return lines;
 }
 export function validateEpisode(e){
- if(!e||typeof e.title!=='string'||!e.title.trim()||Array.from(e.title).length>30||!Array.isArray(e.scenes)||e.scenes.length<2||e.scenes.length>40) throw Error('Invalid title/scenes');
+ if(!e||typeof e.title!=='string'||!e.title.trim()||Array.from(e.title).length>30||!Array.isArray(e.scenes)||e.scenes.length<2||e.scenes.length>MAX_UTTERANCES) throw Error('Invalid title/scenes');
  const speakers=new Set();
  for(const [i,s] of e.scenes.entries()){
   if(!s||!Object.hasOwn(VOICES,s.speaker)||!VISUALS.includes(s.visual)||typeof s.text!=='string'||!s.text.trim()||/[\r\n\t]/.test(s.text)||wrap(s.text).length>2) throw Error('Invalid scene '+i+' (max 46 characters)');

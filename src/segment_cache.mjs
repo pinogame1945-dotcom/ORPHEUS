@@ -1,10 +1,14 @@
 import {createHash} from 'node:crypto';
 const intersects=(x,r)=>x.from<r.to&&x.to>r.from;
 export function cacheKey(v){return createHash('sha256').update(JSON.stringify(v)).digest('hex');}
-export function segmentRanges(t){
+export function segmentRanges(t,maxFrames){
+ if(maxFrames!==undefined&&(!Number.isSafeInteger(maxFrames)||maxFrames<1||maxFrames>3600))throw Error('Invalid segment size');
  const scenes=t.layoutScenes??[];
- if(scenes.length&&scenes[0].from===0&&scenes.at(-1).to===t.durationInFrames&&scenes.every((s,i)=>s.to>s.from&&(!i||scenes[i-1].to===s.from)))return scenes.map(({from,to})=>({from,to}));
- const r=[];for(let from=0;from<t.durationInFrames;from+=300)r.push({from,to:Math.min(from+300,t.durationInFrames)});return r;
+ const valid=scenes.length&&scenes[0].from===0&&scenes.at(-1).to===t.durationInFrames&&scenes.every((s,i)=>Number.isSafeInteger(s.from)&&Number.isSafeInteger(s.to)&&s.to>s.from&&(!i||scenes[i-1].to===s.from));
+ const ranges=valid?scenes:[{from:0,to:t.durationInFrames}];
+ const result=[];
+ for(const s of ranges){const step=maxFrames??(valid?s.to-s.from:300);for(let from=s.from;from<s.to;from+=step)result.push({from,to:Math.min(from+step,s.to)});}
+ return result;
 }
 export function visualInputs(t,r){
  // Absolute frames retained because blinking and animation phase use global time.

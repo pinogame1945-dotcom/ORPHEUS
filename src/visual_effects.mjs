@@ -6,7 +6,7 @@ const point=(v,a,b)=>num(v,a,b);
 export const FILTER_TYPES=['glow','shadow','blur','audioPulse'];
 export function compileVisualEffects(input,layers,anchor,duration,ids){
  if(input===undefined)return [];
- check(Array.isArray(input)&&input.length<=200,'Invalid visual effects');
+ check(Array.isArray(input)&&input.length<=2000,'Invalid visual effects');
  const byId=new Map(layers.map(l=>[l.id,l]));
  return input.map(e=>{
   check(e&&typeof e.id==='string'&&e.id&&!ids.has(e.id),'Duplicate visual effect id');ids.add(e.id);
