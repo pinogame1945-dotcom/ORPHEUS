@@ -13,9 +13,17 @@ def main():
     root = Path(os.environ["AQUESTALK_LIB64"])
     with tempfile.TemporaryDirectory() as td:
         archive = Path(td) / "sdk.zip"
-        subprocess.run(["curl", "--fail", "--location", "--silent", "--show-error",
+        supplied = os.environ.get("AQUESTALK_EVAL_ZIP")
+        if supplied:
+            archive = Path(supplied).expanduser().resolve()
+            if not archive.is_file():
+                raise FileNotFoundError(f"Local evaluation ZIP not found: {archive}")
+        else:
+            result = subprocess.run(["curl", "--referer", "https://www.a-quest.com/download.html", "--fail", "--location", "--silent", "--show-error",
                         "--retry", "2", "--connect-timeout", "15", "--max-time", "90",
-                        "--output", str(archive), URL], check=True)
+                        "--output", str(archive), URL], check=False)
+            if result.returncode:
+                raise RuntimeError("Official SDK download failed. Obtain the evaluation ZIP via the official download page and set AQUESTALK_EVAL_ZIP locally; do not commit or redistribute the SDK.")
         print("Evaluation ZIP SHA256", hashlib.sha256(archive.read_bytes()).hexdigest(), flush=True)
         with zipfile.ZipFile(archive) as z:
             for voice in VOICES:

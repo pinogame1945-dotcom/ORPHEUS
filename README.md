@@ -1,4 +1,4 @@
-# ORPHEUS v0.5.0 — From Knowledge to Narrative
+# ORPHEUS v0.5.1 — From Knowledge to Narrative
 
 台本 JSON を、二人の掛け合い・字幕・アニメーション図解・レイヤー式立ち絵付きの MP4 に変換する技術実証。外部 AI や BGM はまだ不要。
 
@@ -45,3 +45,6 @@ psd-tools 1.10.8 の composite_pil は保存済みプレビューの透過情報
 通常の demo は従来どおり VOICEVOX のみ。別 workflow **ORPHEUS AquesTalk evaluation** は評価実験用で、workflowファイル変更時または手動起動のみ実行。公式 AquesTalk1 Linux 2.0.1 評価版を一時領域に取得し、SDK本体・キーはGitや成果物に含めない。評価版の発音制限（ナ行・マ行がヌになる）は解除しない。継続運用は適切な利用条件を確認する。
 
 話者 a/b のほか narrator(f1), mob_male(m1), mob_female(f2) を追加。AquesTalkのシーンにはかな音声記号列 reading を明示する（漢字自動変換は未実装）。任意の speakerName で字幕上の役名を指定。cast:[] で主要人物を非表示、cast:["a","b"] で表示。省略時は a/b の発言で両名を表示、ナレーション・モブでは非表示。episodes/voice-eval.json は冒頭3シーンにゆっくり音声を加えた実証用、元の demo.json は維持。公式マニュアル: https://www.a-quest.com/archive/manual/aqtk1_lnx_man.pdf 。ローカルでは AQUESTALK_LIB64 に正規入手したSDKの lib64 を指定して npm run prepareVideo -- episodes/voice-eval.json を実行する（先に同じエピソードで立ち絵を生成）。
+
+### SDK取得エラー (v0.5.1)
+公式ページの通常のリンク参照元を指定してダウンロードを試行する。HTTP 403などで取得できない場合は停止する。ローカルで公式ページ https://www.a-quest.com/download.html から入手した AquesTalk1 Linux 評価版ZIPを使用するには、`AQUESTALK_EVAL_ZIP=/path/to/aqtk1_lnx_201.zip AQUESTALK_LIB64=/path/to/private/lib64 python3 scripts/setup_aquestalk_eval.py` を実行する。ZIPやSDKは公開リポジトリに追加しない。CIではSDK取得と3声種のスモークテストを重い依存導入・立ち絵生成より前に実施する。

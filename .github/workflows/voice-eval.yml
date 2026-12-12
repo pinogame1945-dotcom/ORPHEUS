@@ -24,6 +24,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Obtain official evaluation SDK
+        run: |
+          export AQUESTALK_LIB64="$RUNNER_TEMP/aquestalk-eval/lib64"
+          echo "AQUESTALK_LIB64=$AQUESTALK_LIB64" >> "$GITHUB_ENV"
+          python3 scripts/setup_aquestalk_eval.py
+      - name: Smoke test three evaluation voices
+        run: |
+          for voice in f1 m1 f2; do
+            python3 scripts/aquestalk.py --voice "$voice" --reading 'こんにちは。' --output "$RUNNER_TEMP/aq-$voice.wav"
+            test -s "$RUNNER_TEMP/aq-$voice.wav"
+            rm "$RUNNER_TEMP/aq-$voice.wav"
+          done
       - name: Install system packages and Japanese fonts
         run: |
           sudo apt-get update
@@ -36,11 +48,6 @@ jobs:
           /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
           /tmp/orpheus-cast-venv/bin/python -m unittest discover -s test -p 'test_*.py'
           /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py episodes/voice-eval.json
-      - name: Obtain official evaluation SDK
-        run: |
-          export AQUESTALK_LIB64="$RUNNER_TEMP/aquestalk-eval/lib64"
-          echo "AQUESTALK_LIB64=$AQUESTALK_LIB64" >> "$GITHUB_ENV"
-          python3 scripts/setup_aquestalk_eval.py
       - name: Start VOICEVOX
         run: |
           docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine:cpu-0.26.2
