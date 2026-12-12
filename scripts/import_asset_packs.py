@@ -15,8 +15,8 @@ from pathlib import Path
 from import_audio_vol1 import EXPECTED, IDS
 
 ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,63}\Z")
-FILE = re.compile(r"files/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp|mp3|wav|ogg)\Z")
-KINDS = {"background", "character", "prop", "evidence", "image", "music", "sfx"}
+FILE = re.compile(r"files/[A-Za-z0-9_-]+\.(?:png|jpg|jpeg|webp|mp3|wav|ogg|mp4|webm|gif)\Z")
+KINDS = {"background", "character", "prop", "evidence", "image", "music", "sfx", "video", "gif"}
 AUDIO = {"music", "sfx"}
 MAX_FILE = 64 * 1024**2
 MAX_TOTAL = 256 * 1024**2
@@ -85,6 +85,13 @@ def probe(path, kind):
             levels[label+"Db"] = float(m.group(1)) if m else None
         return dict(duration=round(duration,3), **levels)
     v = next((s for s in streams if s["codec_type"] == "video"), None)
+    if kind in ("video", "gif"):
+        require(v is not None and (v.get("codec_name") == "gif" if kind == "gif" else v.get("codec_name") in ("h264","hevc","vp8","vp9","av1","mpeg4")), "Invalid video format")
+        duration = float(v.get("duration") or info["format"]["duration"])
+        w,h=v["width"],v["height"]
+        require(math.isfinite(duration) and 0 < duration <= 3600 and 0 < w <= 8192 and 0 < h <= 8192 and w*h <= 32_000_000, "Invalid media duration/dimensions")
+        subprocess.run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(path),"-map","0:v:0","-frames:v","1","-f","null","-"], timeout=30, check=True)
+        return dict(width=w,height=h,duration=duration,hasAudio=any(s["codec_type"]=="audio" for s in streams),pixelFormat=v.get("pix_fmt","unknown"))
     require(v is not None and v.get("codec_name") in ("png","mjpeg","webp"), "Invalid image format")
     w,h=v["width"],v["height"]
     require(0 < w <= 8192 and 0 < h <= 8192 and w*h <= 32_000_000, "Invalid image dimensions")
@@ -113,7 +120,7 @@ def read_pack(archive, staging, seen_assets, seen_packs):
             require(isinstance(n,str) and n in names and n not in expected and (legacy or FILE.fullmatch(n)), "Invalid asset file")
             expected.add(n)
             ext=Path(n).suffix.lower()
-            require(ext in ({".mp3",".wav",".ogg"} if a["kind"] in AUDIO else {".png",".jpg",".jpeg",".webp"}), "Asset extension mismatch")
+            require(ext in ({".mp3",".wav",".ogg"} if a["kind"] in AUDIO else {".mp4",".webm"} if a["kind"]=="video" else {".gif"} if a["kind"]=="gif" else {".png",".jpg",".jpeg",".webp"}), "Asset extension mismatch")
             for k in ("name","source","license","credit","description"):
                 require(isinstance(a.get(k),str) and bool(a[k].strip()) and len(a[k])<=2000, "Missing asset "+k)
             require(isinstance(a.get("tags"),list) and len(a["tags"])<=50 and all(isinstance(t,str) and 0<len(t)<=100 for t in a["tags"]), "Invalid tags")
@@ -138,7 +145,7 @@ def catalog_html(records):
     parts=["<!doctype html><meta charset=utf-8><title>ORPHEUS asset catalog</title><style>body{font:16px sans-serif;margin:2rem;color:#222}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}article{border:1px solid #ccc;padding:12px}img{width:100%;height:150px;object-fit:contain;background:#eee}audio{width:100%}small{overflow-wrap:anywhere}</style><h1>ORPHEUS 素材カタログ</h1><main>"]
     for a in records:
         src=esc("../public/"+a["path"])
-        media=f'<audio controls preload="none" src="{src}"></audio>' if a["kind"] in AUDIO else f'<img loading="lazy" src="{src}">'
+        media=f'<audio controls preload="none" src="{src}"></audio>' if a["kind"] in AUDIO else f'<video controls muted preload="metadata" width="100%" src="{src}"></video>' if a["kind"]=="video" else f'<img loading="lazy" src="{src}">'
         parts.append(f'<article>{media}<h3>{esc(a["name"])}</h3><code>{esc(a["id"])}</code><p>{esc(a["description"])}</p><small>{esc(" / ".join(a["tags"]))}<br>{esc(a["credit"])}<br>{esc(a["license"])}</small></article>')
     return "".join(parts)+"</main>"
 

@@ -2,6 +2,7 @@ import {readFile,writeFile,access,mkdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {inspectStage} from '../src/quality.mjs';
 import {FPS} from '../src/model.mjs';
+import {prepareMedia} from './prepare_media.mjs';
 import {compileStage,stageAssets} from '../src/stage.mjs';
 const read=async p=>JSON.parse(await readFile(p,'utf8'));
 const plan=await read(process.argv[2]??'episodes/stage-proof.json');
@@ -28,5 +29,6 @@ for(const t of stage.audioTracks){
  // Remotion volume curves use a continuous timeline even across loop seams.
  execFileSync('ffmpeg',['-nostdin','-v','error','-y',...(t.loop?['-stream_loop','-1']:[]),'-i',input,'-map','0:a:0','-vn','-af','apad','-t',seconds.toFixed(9),'-ar','48000','-ac','2','-c:a','pcm_s16le',output],{stdio:'inherit',timeout:120000});
 }
+await prepareMedia(stage);
 await writeFile('out/stage-timeline.json',JSON.stringify(stage,null,2));
 console.log('Stage compiled:',stage.durationInFrames,'frames;',stage.layers.length,'layers;',stage.speech.length,'speech clips');

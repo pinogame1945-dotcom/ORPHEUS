@@ -34,7 +34,7 @@ export function compileScript(script,manifest){
  const episode={title:script.title,scenes:[]},plan={version:1,speech:[],layers:[],layoutScenes:[],audio:[],effects:[]};
  const names=new Set(),beds=[];
  for(const s of script.scenes){
-  keys(s,['id','layout','background','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue'],'scene');
+  keys(s,['id','layout','background','backgroundMedia','backgroundColor','label','actors','narrator','media','comments','commentInterval','captionStyles','props','bgm','dialogue'],'scene');
   check(id(s.id)&&!names.has(s.id)&&Object.hasOwn(PRESETS,s.layout),'Invalid scene ID/layout');names.add(s.id);
   check(Array.isArray(s.dialogue)&&s.dialogue.length>0,'Scene needs dialogue');
   const preset=PRESETS[s.layout],from=episode.scenes.length,actors=s.actors??{};
@@ -141,7 +141,7 @@ export function compileScript(script,manifest){
    (plan.cameras??=[]).push({...c,...(!wide?{target:'layout-'+s.id+'-'+target}:{}),from:at(from+j),to:at(from+j+1)});
   }
   const scene={id:s.id,layout:s.layout,from:at(from),to:at(next),actors:rendered,captions,captionEvents};
-  for(const k of ['background','backgroundColor','label','media','comments','commentInterval'])if(s[k]!==undefined)scene[k]=s[k];
+  for(const k of ['background','backgroundMedia','backgroundColor','label','media','comments','commentInterval'])if(s[k]!==undefined)scene[k]=s[k];
   if(s.props!==undefined){
    check(Array.isArray(s.props),'Invalid props');
    for(const [j,p] of s.props.entries()){

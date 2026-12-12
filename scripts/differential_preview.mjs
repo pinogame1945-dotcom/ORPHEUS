@@ -35,7 +35,7 @@ for(const r of segmentRanges(t)){
  const item=await get(key,'.mp4',p=>validVideo(p,r.to-r.from),p=>remotion('ORPHEUSStage',p,['--muted','--codec=h264','--scale='+cfg.scale,'--crf=28','--frames='+r.from+'-'+(r.to-1)]));
  segments.push({...r,...item});
 }
-const a=audioInputs(t),paths=[...new Set([...a.speech.map(s=>s.audio),...a.audioTracks.map(s=>s.renderSrc)])].sort();
+const a=audioInputs(t),paths=[...new Set([...a.speech.map(s=>s.audio),...a.audioTracks.map(s=>s.renderSrc),...a.mediaAudio.map(s=>s.src)])].sort();
 const audioKey=cacheKey({identity,audio:a,assets:await Promise.all(paths.map(assetHash))});
 const audio=await get(audioKey,'.wav',validAudio,p=>remotion('ORPHEUSAudio',p,['--codec=wav']));
 const list=join(root,'concat-'+randomUUID()+'.txt');

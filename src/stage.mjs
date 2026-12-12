@@ -8,6 +8,7 @@ import {compileChart} from './charts.mjs';
 import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
 import {compileMotionTracks} from './keyframes.mjs';
+import {compileMedia,MEDIA_KINDS} from './media.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
 import {anchorBox,validateAnchors,compileCameras} from './camera.mjs';
 export {assetPath} from './asset_registry.mjs';
@@ -45,7 +46,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
   check(l&&typeof l.id==='string'&&l.id&&!ids.has(l.id),'Duplicate/missing layer id');ids.add(l.id);
   const from=anchor(l.from??0),to=anchor(l.to??'end'),z=l.z??0;
   check(int(from)&&int(to)&&from>=0&&to>from&&to<=durationInFrames&&int(z),'Invalid interval '+l.id);
-  check(['solid','image','text','portrait','actor','chart'].includes(l.type),'Unknown layer type '+l.id);
+  check(['solid','image','text','portrait','actor','chart','media'].includes(l.type),'Unknown layer type '+l.id);
   const x=l.x??0,y=l.y??0,width=l.width??(l.attachTo?1:WIDTH),height=l.height??(l.attachTo?1:HEIGHT);
   check([x,y,width,height].every(Number.isFinite)&&width>0&&height>0,'Invalid geometry '+l.id);
   check(l.opacity===undefined||(Number.isFinite(l.opacity)&&l.opacity>=0&&l.opacity<=1),'Invalid opacity');
@@ -63,9 +64,10 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
     out.src=registry.assets.get(l.asset).path;
    }
    assetPath(out.src);
-   if(out.asset)check(!['music','sfx'].includes(registry.assets.get(out.asset)?.kind),'Audio asset cannot be image');
+   if(out.asset)check(!['music','sfx',...MEDIA_KINDS].includes(registry.assets.get(out.asset)?.kind),'Audio asset cannot be image');
    check(out.flip===undefined||typeof out.flip==='boolean','Invalid image flip');
   }
+  if(l.type==='media')return compileMedia(out,registry);
   if(l.type==='chart')out.chart=compileChart(l.chart);
   if(l.type==='solid')check(typeof l.color==='string'&&l.color.length>0,'Missing color');
   if(l.type==='text'){
@@ -127,6 +129,7 @@ export function stageAssets(stage){
  const assets=new Set([...stage.speech.map(s=>s.audio),...(stage.audioTracks??[]).map(t=>t.src)]);
  for(const l of stage.layers){
   if(l.type==='image')assets.add(l.src);
+  if(l.type==='media'){assets.add(l.src);if(l.renderSrc)assets.add(l.renderSrc);for(const p of l.frameSources??[])assets.add(p);}
   if(l.type==='portrait')for(const role of actingRoles(l))for(const eyes of ['eyes','blink'])for(const mouth of ['closed','mid','open'])
    assets.add('generated/cast/'+[l.actor,role.emotion,role.pose,eyes,mouth].join('-')+'.png');
  }

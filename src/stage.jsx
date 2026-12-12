@@ -1,7 +1,8 @@
 import React from 'react';
-import {AbsoluteFill,Composition,Sequence,Audio,Img,staticFile,registerRoot,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,Composition,Sequence,Audio,Img,OffthreadVideo,staticFile,registerRoot,useCurrentFrame} from 'remotion';
 import {cameraAt} from './camera.mjs';
 import {motionAt} from './keyframes.mjs';
+import {mediaFrame} from './media.mjs';
 import {FPS,WIDTH,HEIGHT} from './model.mjs';
 import {visibleLayers,stagePortraitKey} from './stage.mjs';
 import {trackVolume} from './audio.mjs';
@@ -30,6 +31,12 @@ function Layer({layer:l,speech,frame}){
  if(l.type==='chart')return <Chart chart={l.chart} box={box}/>;
  if(l.type==='solid')return <div style={{...box,backgroundColor:l.color}}/>;
  if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined}}/>;
+ if(l.type==='media'){
+  const mask=l.media.mask,style={...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined,...(mask?{clipPath:'inset('+['top','right','bottom','left'].map(k=>(mask[k]??0)+'%').join(' ')+')'}:{})};
+  if(l.frameSources)return <Img src={staticFile(l.frameSources[mediaFrame(l,frame)])} style={style}/>;
+  if(!l.renderSrc)throw Error('Media not prepared: '+l.id);
+  return <Sequence from={l.from} durationInFrames={l.to-l.from} layout="none"><OffthreadVideo muted src={staticFile(l.renderSrc)} style={style}/></Sequence>;
+ }
  if(l.type==='portrait'){
   const key=stagePortraitKey(l,speech,frame);
   return <Img src={staticFile('generated/cast/'+key+'.png')} style={{...box,objectFit:'contain',objectPosition:'center bottom',transform:l.flip?'scaleX(-1)':undefined}}/>;
@@ -69,10 +76,10 @@ function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=
     return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:f.opacity,transform:`translate(${f.x}px,${f.y}px) scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}>{motionStyle?<AbsoluteFill style={motionStyle}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill>:<Layer layer={l} speech={speech} frame={frame}/>}</AbsoluteFill></AbsoluteFill>;
    })}
   </AbsoluteFill>
-  <StageAudio speech={speech} audioTracks={audioTracks}/>
+  <StageAudio speech={speech} audioTracks={audioTracks} layers={layers}/>
  </AbsoluteFill>;
 }
-function StageAudio({speech=[],audioTracks=[]}){return <>  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
+function StageAudio({speech=[],audioTracks=[],layers=[]}){const media=layers.filter(l=>l.type==='media'&&l.mediaAudio);return <>{media.map(l=><Sequence key={'media-'+l.id} from={l.from} durationInFrames={l.to-l.from} layout="none"><Audio src={staticFile(l.mediaAudio)} volume={l.media.volume}/></Sequence>)}  {audioTracks.map(t=><Sequence key={'audio-'+t.id} from={t.from} durationInFrames={t.to-t.from} layout="none"><Audio src={staticFile(t.renderSrc)} volume={f=>trackVolume(t,f,speech)}/></Sequence>)}
   {speech.map((s,i)=><Sequence key={i} from={s.from} durationInFrames={s.to-s.from} layout="none"><Audio src={staticFile(s.audio)} volume={s.gain??1}/></Sequence>)}
  </>;}
 function Root(){return <><Composition id="ORPHEUSStage" component={Stage} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,layers:[],speech:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/><Composition id="ORPHEUSAudio" component={StageAudio} durationInFrames={1} fps={FPS} width={WIDTH} height={HEIGHT} defaultProps={{durationInFrames:1,speech:[],audioTracks:[]}} calculateMetadata={({props})=>({durationInFrames:props.durationInFrames})}/></>;}

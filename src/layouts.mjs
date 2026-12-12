@@ -44,8 +44,8 @@ export function expandLayouts(input,speech,anchor,duration,registry){
   const prefix='layout-'+s.id+'-', interval={from,to};
   const actors=new Map();
   if(s.background!==undefined){
-   check(typeof s.background==='string'&&registry.assets.get(s.background)?.kind==='background','Unknown background '+s.background);
-   layers.push({id:prefix+'background',type:'image',asset:s.background,fit:'cover',z:0,...interval});
+   check(typeof s.background==='string'&&['background','video','gif'].includes(registry.assets.get(s.background)?.kind),'Unknown background '+s.background);
+   layers.push({id:prefix+'background',type:registry.assets.get(s.background).kind==='background'?'image':'media',asset:s.background,...(s.backgroundMedia?{media:s.backgroundMedia}:{}),fit:'cover',z:0,...interval});
   }else layers.push({id:prefix+'background',type:'solid',color:s.backgroundColor??'#20252b',z:0,...interval});
   for(const [slot,a] of slots(s.actors??{},p.actors,'actor')){
    check(obj(a)&&registry.actors.has(a.actor)&&![...actors.values()].includes(a.actor),'Unknown or duplicate actor');
@@ -58,8 +58,8 @@ export function expandLayouts(input,speech,anchor,duration,registry){
    check(obj(m)&&[m.asset!==undefined,m.text!==undefined,m.chart!==undefined].filter(Boolean).length===1,'Media needs one asset, text or chart');
    const g=geometry(p.media[slot],m.box);
    if(m.asset!==undefined){
-    check(['evidence','image','background'].includes(registry.assets.get(m.asset)?.kind),'Unknown media asset '+m.asset);
-    layers.push({id:prefix+'media-'+slot,type:'image',asset:m.asset,fit:m.fit??'contain',z:3,...g,...interval});
+    check(['evidence','image','background','video','gif'].includes(registry.assets.get(m.asset)?.kind),'Unknown media asset '+m.asset);
+    layers.push({id:prefix+'media-'+slot,type:['video','gif'].includes(registry.assets.get(m.asset).kind)?'media':'image',asset:m.asset,...(m.media?{media:m.media}:{}),fit:m.fit??'contain',z:3,...g,...interval});
    }else if(m.chart!==undefined)layers.push({id:prefix+'media-'+slot,type:'chart',chart:m.chart,z:3,...g,...interval});
    else layers.push({id:prefix+'media-'+slot,type:'text',text:m.text,fontSize:m.fontSize??62,color:m.color??'#19232d',background:m.background??'#ffffff',radius:16,padding:24,z:3,...g,...interval});
   }

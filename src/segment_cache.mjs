@@ -15,4 +15,4 @@ export function visualInputs(t,r){
  const speech=t.speech.filter(s=>intersects(s,r)).map(({audio,gain,text,...s})=>s);
  return {range:r,layers,effects,speech,cameras:(t.cameras??[]).filter(c=>intersects(c,r)),motionTracks:(t.motionTracks??[]).filter(m=>intersects(m,r)&&(m.target==='@camera'||ids.has(m.target)))};
 }
-export function audioInputs(t){return {durationInFrames:t.durationInFrames,speech:t.speech.map(({mouth,text,...s})=>s),audioTracks:t.audioTracks??[]};}
+export function audioInputs(t){return {durationInFrames:t.durationInFrames,speech:t.speech.map(({mouth,text,...s})=>s),audioTracks:t.audioTracks??[],mediaAudio:(t.layers??[]).filter(l=>l.type==='media'&&l.mediaAudio).map(l=>({id:l.id,from:l.from,to:l.to,src:l.mediaAudio,gain:l.media.volume}))};}
