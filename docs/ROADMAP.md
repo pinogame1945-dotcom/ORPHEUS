@@ -46,3 +46,7 @@ v0.6〜v0.11 は開発ブランチで実装し、2026-12-13時点のGitHub Actio
 
 ## 開発原則
 素材・脚本・画面構成・レンダリングを分離する。今回の教材専用の処理はハードコードしない。機能追加はテストとデモを伴い、CIの成功と作品の美的品質は区別する。
+
+## Next generation (development branches)
+
+Phase 1 MOTION: generic frame-addressable keyframes, rotation, scale, opacity, pivot, simultaneous targets, continuous camera and repeat/ping-pong. See docs/motion-keyframes.md; verify CI before declaring completion. Subsequent phases: MEDIA (video/GIF), GRAPH (hierarchy), PATH & SHAPE, EFFECTS, FLOW, PRODUCTION (long-form), ACCELERATION (measure throughout). Keep existing v0.17/v0.18 production demonstrations and v1.0 acceptance goals; do not replace them with feature accumulation.

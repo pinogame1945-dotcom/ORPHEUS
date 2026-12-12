@@ -13,6 +13,6 @@ export function visualInputs(t,r){
  const ids=new Set(layers.map(l=>l.id));
  const effects=(t.effects??[]).filter(e=>intersects(e,r)||e.hold&&e.from<r.to&&ids.has(e.target));
  const speech=t.speech.filter(s=>intersects(s,r)).map(({audio,gain,text,...s})=>s);
- return {range:r,layers,effects,speech,cameras:(t.cameras??[]).filter(c=>intersects(c,r))};
+ return {range:r,layers,effects,speech,cameras:(t.cameras??[]).filter(c=>intersects(c,r)),motionTracks:(t.motionTracks??[]).filter(m=>intersects(m,r)&&(m.target==='@camera'||ids.has(m.target)))};
 }
 export function audioInputs(t){return {durationInFrames:t.durationInFrames,speech:t.speech.map(({mouth,text,...s})=>s),audioTracks:t.audioTracks??[]};}

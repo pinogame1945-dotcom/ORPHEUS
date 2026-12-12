@@ -7,6 +7,7 @@ import {expandLayouts} from './layouts.mjs';
 import {compileChart} from './charts.mjs';
 import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
+import {compileMotionTracks} from './keyframes.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
 import {anchorBox,validateAnchors,compileCameras} from './camera.mjs';
 export {assetPath} from './asset_registry.mjs';
@@ -108,7 +109,8 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
  const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
  for(const l of layers.filter(l=>l.type==='image'&&!l.asset))for(const a of registry.assets.values())if(a.path===l.src)used.add(a.id);
  const cameras=compileCameras(plan.cameras,layers,anchor,durationInFrames);
- return {durationInFrames,speech,layers,audioTracks,effects,...(cameras.length?{cameras}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
+ const motionTracks=compileMotionTracks(plan.motionTracks,layers,anchor,durationInFrames);
+ return {durationInFrames,speech,layers,audioTracks,effects,...(cameras.length?{cameras}:{}),...(motionTracks.length?{motionTracks}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);

@@ -27,7 +27,7 @@ function music(input,registry){
  return {asset:v.asset,gain:v.gain??.12,loop:true,fadeIn:v.fadeIn??0,fadeOut:v.fadeOut??0,duck:v.duck??{gain:.45,attack:3,release:7}};
 }
 export function compileScript(script,manifest){
- keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio'],'script');
+ keys(script,['version','title','scenes','extraLayers','extraEffects','extraAudio','extraMotions'],'script');
  check(script.version===1&&Array.isArray(script.scenes)&&script.scenes.length>0&&script.scenes.length<=40,'Invalid script version/scenes');
  const registry=compileRegistry(manifest);
  script=expandPerformances(script,registry);
@@ -159,6 +159,7 @@ export function compileScript(script,manifest){
    else beds.push({from,next,sig,bgm});
   }
  }
+ if(script.extraMotions!==undefined){check(Array.isArray(script.extraMotions),'Invalid extraMotions');plan.motionTracks=structuredClone(script.extraMotions);}
  validateEpisode(episode);
  const total=episode.scenes.length;
  plan.layoutScenes.at(-1).to='end';

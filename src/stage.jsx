@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill,Composition,Sequence,Audio,Img,staticFile,registerRoot,useCurrentFrame} from 'remotion';
 import {cameraAt} from './camera.mjs';
+import {motionAt} from './keyframes.mjs';
 import {FPS,WIDTH,HEIGHT} from './model.mjs';
 import {visibleLayers,stagePortraitKey} from './stage.mjs';
 import {trackVolume} from './audio.mjs';
@@ -51,9 +52,9 @@ function Overlay({effect:e,frame}){
  </div>;
  return null;
 }
-function Stage({layers,speech,audioTracks=[],effects=[],cameras=[]}){
+function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=[]}){
  const frame=useCurrentFrame(),shake=shakeFx(effects,frame);
- const camera=cameraAt(cameras,frame);
+ const camera=motionAt(motionTracks,'@camera',frame)??cameraAt(cameras,frame);
  const ordered=[...visibleLayers({layers},frame).map(l=>({l,z:l.z,order:l.order})),...activeOverlays(effects,frame).map(e=>({e,z:e.z,order:e.order}))].sort((a,b)=>a.z-b.z||a.order-b.order);
  return <AbsoluteFill style={{backgroundColor:'#000',overflow:'hidden'}}>
   <AbsoluteFill style={{transform:`translate(${shake.x}px,${shake.y}px) scale(${shake.scale})`}}>
@@ -61,9 +62,11 @@ function Stage({layers,speech,audioTracks=[],effects=[],cameras=[]}){
     if(e)return <Overlay key={e.id} effect={e} frame={frame}/>;
     const parent=l.attachTo?layers.find(p=>p.id===l.attachTo):l;
     const f=layerFx(effects,parent.id,frame);
+    const m=motionAt(motionTracks,parent.id,frame);
+    const motionStyle=m?{opacity:m.opacity,transform:`translate(${m.x}px,${m.y}px) rotate(${m.rotation}deg) scale(${m.scale})`,transformOrigin:`${parent.x+parent.width*m.pivot.x}px ${parent.y+parent.height*m.pivot.y}px`}:null;
     const hud=l.screenSpace===true||Boolean(l.captionLines);
     const view=hud?{x:0,y:0,scale:1}:camera;
-    return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:f.opacity,transform:`translate(${f.x}px,${f.y}px) scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill></AbsoluteFill>;
+    return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:f.opacity,transform:`translate(${f.x}px,${f.y}px) scale(${f.scale})`,transformOrigin:`${parent.x+parent.width/2}px ${parent.y+parent.height/2}px`}}>{motionStyle?<AbsoluteFill style={motionStyle}><Layer layer={l} speech={speech} frame={frame}/></AbsoluteFill>:<Layer layer={l} speech={speech} frame={frame}/>}</AbsoluteFill></AbsoluteFill>;
    })}
   </AbsoluteFill>
   <StageAudio speech={speech} audioTracks={audioTracks}/>
