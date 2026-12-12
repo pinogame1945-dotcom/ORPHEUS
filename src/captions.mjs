@@ -33,12 +33,12 @@ export function compileCaptions(config,speech,anchor,duration,registry,ids,prefi
  const styles=new Map(),active=new Map(),out=[];
  for(const [actor,input] of Object.entries(config.styles)){
   check(registry.actors.has(actor)&&input&&typeof input==='object','Unknown caption actor '+actor);
-  const s={fontSize:44,padding:14,gap:10,maxLines:2,maxStack:3,color:'#111111',background:'#ffffff',borderColor:'#39864c',radius:22,z:10,align:'center',anchorX:'left',...(input.presentation==='popBox'?{fontSize:52,padding:16,gap:12,radius:22,borderWidth:7,fontPreset:'roundedBlack',color:'#111111',background:'#ffffff',align:'left'}:{}),...input};
+  const s={fontSize:44,padding:14,gap:10,maxLines:2,maxStack:3,color:'#111111',background:'#ffffff',borderColor:'#39864c',radius:22,z:10,align:'center',anchorX:'left',...(input.presentation==='popBox'?{fontSize:52,padding:16,gap:12,radius:22,borderWidth:7,fontPreset:'keifont',color:'#111111',background:'#ffffff',align:'left'}:{}),...input};
   s.lineHeight=s.lineHeight??Math.ceil(s.fontSize*1.35);
   check(s.presentation===undefined||['box','outline','popBox'].includes(s.presentation),'Invalid caption presentation');
   check([s.x,s.y,s.maxWidth,s.fontSize,s.padding,s.gap,s.lineHeight,s.radius].every(finite)&&s.x>=0&&s.y>=0&&s.fontSize>0&&s.padding>=0&&s.gap>=0&&s.lineHeight>=s.fontSize&&s.radius>=0&&s.maxWidth>0,'Invalid caption style '+actor);
   check(integer(s.maxLines)&&s.maxLines>=1&&s.maxLines<=4&&integer(s.maxStack)&&s.maxStack>=1&&s.maxStack<=6&&integer(s.z)&&['left','right','center'].includes(s.anchorX),'Invalid caption limits '+actor);
-  check(s.fontPreset===undefined||['sans','roundedBlack'].includes(s.fontPreset),'Invalid caption font preset');
+  check(s.fontPreset===undefined||['sans','roundedBlack','keifont'].includes(s.fontPreset),'Invalid caption font preset');
   check(s.borderWidth===undefined||integer(s.borderWidth)&&s.borderWidth>=1&&s.borderWidth<=20,'Invalid caption border width');
   check(['left','center','right'].includes(s.align),'Invalid caption alignment');
   const left=s.anchorX==='right'?s.x-s.maxWidth:s.anchorX==='center'?s.x-s.maxWidth/2:s.x;

@@ -1,3 +1,4 @@
+import {requiredCaptionFonts} from './caption_fonts.mjs';
 import {FPS, WIDTH, HEIGHT, CAST} from './model.mjs';
 import {roleFor} from './acting.mjs';
 import {mouthAt, blinkAt} from './motion.mjs';
@@ -141,5 +142,6 @@ export function stageAssets(stage){
   if(l.type==='portrait')for(const role of actingRoles(l))for(const eyes of ['eyes','blink'])for(const mouth of ['closed','mid','open'])
    assets.add('generated/cast/'+[l.actor,role.emotion,role.pose,eyes,mouth].join('-')+'.png');
  }
+ for(const f of requiredCaptionFonts(stage.layers))assets.add(f.src);
  return [...assets];
 }

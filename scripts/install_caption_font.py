@@ -1,24 +1,54 @@
-"""Install pinned public font for reproducible Linux renders; no private credentials."""
+"""Fetch fonts from their official sources into local generated assets."""
 import hashlib
-from pathlib import Path
-import subprocess
-from urllib.request import urlopen
+import io
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import zipfile
+from urllib.request import Request, urlopen
 
-REV = "bc0a790ea62a542b47a4ba2478249c0625057ae4"
-BLOB = "d40929b9cef49c4e5c650cb9f1dfc5544ff28bb0"
-SIZE = 3635260
-NAME = "MPLUSRounded1c-Black.ttf"
-URL = f"https://raw.githubusercontent.com/google/fonts/{REV}/ofl/mplusrounded1c/{NAME}"
-dest = Path.home() / ".local/share/fonts/orpheus" / NAME
-with urlopen(URL, timeout=60) as response:
-    data = response.read(SIZE + 1)
-digest = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
-if len(data) != SIZE or digest != BLOB:
-    raise ValueError("Caption font size or git blob hash mismatch")
-dest.parent.mkdir(parents=True, exist_ok=True)
-dest.write_bytes(data)
-subprocess.run(["fc-cache", "-f", str(dest.parent)], check=True)
-match = subprocess.check_output(["fc-match", "-f", "%{file}", "M PLUS Rounded 1c:weight=black"], text=True)
-if Path(match).resolve() != dest.resolve():
-    raise RuntimeError("Pinned caption font not selected: " + match)
-print("Caption font verified:", NAME)
+DEST = Path("public/generated/fonts")
+LIMIT = 32 * 1024 * 1024
+KEI = "https://font.sumomo.ne.jp/fontdata-c2157415/k-font.zip"
+ROUNDED = "https://raw.githubusercontent.com/google/fonts/bc0a790ea62a542b47a4ba2478249c0625057ae4/ofl/mplusrounded1c/MPLUSRounded1c-Black.ttf"
+
+def fetch(url):
+    req = Request(url, headers={"User-Agent":"Mozilla/5.0 ORPHEUS font installer"})
+    with urlopen(req, timeout=60) as response:
+        if not response.geturl().startswith("https://"):
+            raise ValueError("Font download must remain HTTPS")
+        data = response.read(LIMIT + 1)
+    if len(data) > LIMIT:
+        raise ValueError("Font download too large")
+    return data
+
+def save(name, data):
+    if len(data) < 1024 or len(data) > LIMIT or data[:4] not in (b"\x00\x01\x00\x00", b"OTTO"):
+        raise ValueError("Invalid font binary")
+    DEST.mkdir(parents=True, exist_ok=True)
+    (DEST / name).write_bytes(data)
+    print(name, "sha256", hashlib.sha256(data).hexdigest())
+
+def kei():
+    with zipfile.ZipFile(io.BytesIO(fetch(KEI))) as z:
+        entries = [i for i in z.infolist() if PurePosixPath(i.filename.replace("\\","/")).name.lower() == "keifont.ttf" and not i.is_dir()]
+        if len(entries) != 1 or not 1024 <= entries[0].file_size <= LIMIT:
+            raise ValueError("Expected a single keifont.ttf in the official archive")
+        # Do not extract paths or execute archive contents.
+        with z.open(entries[0]) as member:
+            data = member.read(LIMIT + 1)
+        save("keifont.ttf",data)
+
+def rounded():
+    data = fetch(ROUNDED)
+    digest = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+    if len(data) != 3635260 or digest != "d40929b9cef49c4e5c650cb9f1dfc5544ff28bb0":
+        raise ValueError("Rounded font blob mismatch")
+    save("rounded-black.ttf",data)
+
+if __name__ == "__main__":
+    choices = sys.argv[1:] or ["keifont","roundedBlack"]
+    for choice in choices:
+        if choice == "keifont": kei()
+        elif choice == "roundedBlack": rounded()
+        else: raise ValueError("Unknown font preset")
