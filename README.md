@@ -1,4 +1,4 @@
-# ORPHEUS v0.5.2 — From Knowledge to Narrative
+# ORPHEUS v0.5.3 — From Knowledge to Narrative
 
 台本 JSON を、二人の掛け合い・字幕・アニメーション図解・レイヤー式立ち絵付きの MP4 に変換する技術実証。外部 AI や BGM はまだ不要。
 
@@ -62,3 +62,6 @@ npm run prepareVideo -- episodes/voice-eval.json
 npm run render
 npm run verify
 ```
+
+### v0.5.3: 非公開素材保管庫との接続
+`pinogame1945-dotcom/ORPHEUS-ASSETS` (Private) の main 直下に正規取得済み `aqtk1_lnx_201.zip` を配置する。ORPHEUS の Actions secret `ORPHEUS_ASSETS_TOKEN` に、素材保管庫のみ Contents read 権限を与えた fine-grained PAT を登録する。評価workflowは main からの手動起動のみ。GitHub APIのraw responseを一時領域に取得し、既存のSHA-256検査を実施する。ZIPは展開直後に削除し、SDKは成果物アップロード前および終了時に削除する。トークンは取得ステップだけに渡す。通常のVOICEVOX workflowに変更なし。

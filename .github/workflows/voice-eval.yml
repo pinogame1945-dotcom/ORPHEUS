@@ -13,6 +13,7 @@ jobs:
           node-version: '22'
       - run: npm test
   render:
+    if: github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -21,11 +22,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Obtain official evaluation SDK
+      - name: Obtain evaluation SDK from private asset repository
+        env:
+          ORPHEUS_ASSETS_TOKEN: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
         run: |
+          if [ -z "$ORPHEUS_ASSETS_TOKEN" ]; then
+            echo "::error::Register ORPHEUS_ASSETS_TOKEN (read-only Contents access to ORPHEUS-ASSETS)."
+            exit 1
+          fi
+          umask 077
+          mkdir -p "$RUNNER_TEMP/aquestalk-eval"
           export AQUESTALK_LIB64="$RUNNER_TEMP/aquestalk-eval/lib64"
-          echo "AQUESTALK_LIB64=$AQUESTALK_LIB64" >> "$GITHUB_ENV"
+          export AQUESTALK_EVAL_ZIP="$RUNNER_TEMP/aquestalk-eval/sdk.zip"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 \
+            -H "Authorization: Bearer $ORPHEUS_ASSETS_TOKEN" \
+            -H "Accept: application/vnd.github.raw+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/pinogame1945-dotcom/ORPHEUS-ASSETS/contents/aqtk1_lnx_201.zip?ref=main" \
+            -o "$AQUESTALK_EVAL_ZIP"
           python3 scripts/setup_aquestalk_eval.py
+          rm -f "$AQUESTALK_EVAL_ZIP"
+          echo "AQUESTALK_LIB64=$AQUESTALK_LIB64" >> "$GITHUB_ENV"
       - name: Smoke test actual episode readings
         run: python3 scripts/check_aquestalk_eval.py
       - name: Install system packages and Japanese fonts
@@ -58,6 +75,8 @@ jobs:
           echo "{\"renderSeconds\":$(( $(date +%s) - start ))}" > out/render-metrics.json
       - name: Verify video and audio
         run: npm run verify
+      - name: Remove evaluation SDK before upload
+        run: rm -rf "$RUNNER_TEMP/aquestalk-eval"
       - name: Upload verified video
         uses: actions/upload-artifact@v4
         with:
