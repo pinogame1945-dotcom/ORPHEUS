@@ -1,0 +1,8 @@
+# v0.13 Layout presets
+Seven layouts compile into the existing stage layers, caption events, and effect timeline. Use optional layoutScenes in the stage plan; each has id, layout, from/to (speech anchors or frames), background asset or backgroundColor, actor/media/caption slots, optional label. Layout scenes cover the complete timeline without cutting speech. Raw layers/audio/effects remain usable. Raw global captions cannot be combined with layoutScenes; use captionEvents per scene, or omit them to automatically REPLACE the speaking actor's caption at speech start. Captions expire at scene end. All slots listed for a preset are required; actor slot captions default to the matching actor. NARRATION and COMPARE require explicit captions.narrator.actor. Actor boxes and media boxes can be overridden with box {x,y,width,height}; caption style can be overridden per slot. Actor cropping is intentional; media slots must stay on screen. Existing caption validation checks same-scene overlap and bounds. No automatic visual collision detection with arbitrary raw layers or image content. COMMENTARY uses the existing discrete comment rows. REACTION uses a large actor box rather than automatic facial detection. All geometry is preliminary. Use existing v0.11 prepared speech and portraits, test audio, then:
+```sh
+node scripts/prepare_stage.mjs episodes/layout-proof.json assets/manifest.json
+npx remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2
+node scripts/verify_stage.mjs
+```
+CI generates a seven-scene technical demonstration with repeated test dialogue, not an editorial-quality video. Next: high-level script compiler v0.14.

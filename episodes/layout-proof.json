@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "speech": [
+    {
+      "line": 0,
+      "actor": "zundamon",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 2,
+      "actor": "zundamon",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 3,
+      "actor": "clerk",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 0,
+      "actor": "zundamon",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 4,
+      "actor": "zundamon",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 1,
+      "actor": "zundamon",
+      "gapAfterFrames": 8
+    },
+    {
+      "line": 3,
+      "actor": "clerk",
+      "gapAfterFrames": 8
+    }
+  ],
+  "layers": [],
+  "layoutScenes": [
+    {
+      "id": "solo",
+      "layout": "SOLO",
+      "from": {
+        "speech": 0,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 1,
+        "edge": "start"
+      },
+      "background": "market",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "roleLine": 0,
+          "blink": false
+        }
+      },
+      "label": "SOLO"
+    },
+    {
+      "id": "dialogue",
+      "layout": "DIALOGUE",
+      "from": {
+        "speech": 1,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 2,
+        "edge": "start"
+      },
+      "background": "shop",
+      "actors": {
+        "left": {
+          "actor": "clerk",
+          "roleLine": 3,
+          "blink": false
+        },
+        "right": {
+          "actor": "zundamon",
+          "roleLine": 2,
+          "blink": false
+        }
+      },
+      "label": "DIALOGUE"
+    },
+    {
+      "id": "evidence",
+      "layout": "EVIDENCE",
+      "from": {
+        "speech": 2,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 3,
+        "edge": "start"
+      },
+      "background": "shop",
+      "actors": {
+        "left": {
+          "actor": "clerk",
+          "roleLine": 3,
+          "blink": false
+        },
+        "right": {
+          "actor": "zundamon",
+          "roleLine": 0,
+          "blink": false
+        }
+      },
+      "media": {
+        "center": {
+          "text": "在庫状況\n現在：売り切れ"
+        }
+      },
+      "label": "EVIDENCE"
+    },
+    {
+      "id": "narration",
+      "layout": "NARRATION",
+      "from": {
+        "speech": 3,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start"
+      },
+      "media": {
+        "center": {
+          "text": "店頭の在庫がない\n（資料表示のテスト）"
+        }
+      },
+      "captions": {
+        "narrator": {
+          "actor": "zundamon"
+        }
+      },
+      "label": "NARRATION"
+    },
+    {
+      "id": "reaction",
+      "layout": "REACTION",
+      "from": {
+        "speech": 4,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start"
+      },
+      "background": "shop",
+      "actors": {
+        "center": {
+          "actor": "zundamon",
+          "roleLine": 4,
+          "blink": false
+        }
+      },
+      "label": "REACTION"
+    },
+    {
+      "id": "commentary",
+      "layout": "COMMENTARY",
+      "from": {
+        "speech": 5,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 6,
+        "edge": "start"
+      },
+      "background": "shop",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "roleLine": 0,
+          "blink": false
+        }
+      },
+      "comments": [
+        "別の店も確認しよう",
+        "今日は売り切れか",
+        "明日は入荷するかな"
+      ],
+      "commentInterval": 6,
+      "label": "COMMENTARY"
+    },
+    {
+      "id": "compare",
+      "layout": "COMPARE",
+      "from": {
+        "speech": 6,
+        "edge": "start"
+      },
+      "to": "end",
+      "media": {
+        "left": {
+          "text": "店舗A\n在庫なし"
+        },
+        "right": {
+          "text": "店舗B\n在庫なし"
+        }
+      },
+      "captions": {
+        "narrator": {
+          "actor": "clerk"
+        }
+      },
+      "label": "COMPARE"
+    }
+  ],
+  "audio": [
+    {
+      "id": "music-bed",
+      "asset": "test-music",
+      "gain": 0.1,
+      "loop": true,
+      "fadeIn": 8,
+      "fadeOut": 8,
+      "duck": {
+        "gain": 0.45
+      }
+    }
+  ]
+}

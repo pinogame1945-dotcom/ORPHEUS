@@ -3,6 +3,7 @@ import {roleFor} from './acting.mjs';
 import {mouthAt, blinkAt} from './motion.mjs';
 import {assetPath,compileRegistry} from './asset_registry.mjs';
 import {compileCaptions} from './captions.mjs';
+import {expandLayouts} from './layouts.mjs';
 import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
@@ -33,6 +34,9 @@ export function compileStage(plan,legacy,manifest){
   check(a&&int(a.speech)&&speech[a.speech]&&['start','end'].includes(a.edge)&&int(a.offset??0),'Invalid anchor');
   return speech[a.speech][a.edge==='start'?'from':'to']+(a.offset??0);
  }
+ const layout=expandLayouts(plan.layoutScenes,speech,anchor,durationInFrames,registry);
+ check(!layout.scenes.length||plan.captions===undefined,'Use scene caption events with layouts');
+ plan={...plan,layers:[...plan.layers,...layout.layers],effects:[...(plan.effects??[]),...layout.effects]};
  const ids=new Set();
  const layers=plan.layers.map((l,i)=>{
   check(l&&typeof l.id==='string'&&l.id&&!ids.has(l.id),'Duplicate/missing layer id');ids.add(l.id);
@@ -91,11 +95,12 @@ export function compileStage(plan,legacy,manifest){
   l.flip=Boolean(l.flip)!==mirror;
  }
  layers.push(...compileCaptions(plan.captions,speech,anchor,durationInFrames,registry,ids));
+ for(const group of layout.captions)layers.push(...compileCaptions(group.config,speech,anchor,group.to,registry,ids,group.prefix));
  layers.sort((a,b)=>a.z-b.z||a.order-b.order);
  const effects=compileEffects(plan.effects,layers,anchor,durationInFrames,ids);
  const audioTracks=compileAudio(plan.audio,registry,anchor,durationInFrames);
  const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
- return {durationInFrames,speech,layers,audioTracks,effects,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
+ return {durationInFrames,speech,layers,audioTracks,effects,layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);
