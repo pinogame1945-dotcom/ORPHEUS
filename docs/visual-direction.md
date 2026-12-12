@@ -13,3 +13,6 @@ Both estimated JS and measured Python text paths avoid automatic forbidden line 
 
 ## Boundaries
 These engine additions do not change chapter01 V1 or previous demo scripts. Actual first-chapter editorial changes, graph redesign and material animation remain separate. Full render and manual visual review are needed to judge appearance.
+
+## Editorial charts
+Opt-in chart style:"editorial" uses a wider viewBox with larger labels. Each value can specify color. Bar revealFrames (0–180) animates the growth in sequence; exact data labels appear only when a bar has nearly finished, and final geometry uses the original value. Existing classic charts remain available; duplicate leading 出典： is removed in display. Use with EVIDENCE_WIDE or EXPLAIN_FULL.

@@ -39,3 +39,9 @@ test('render profile output sizes and old scales',()=>{
  assert.deepEqual(['draft','preview','review','final'].map(k=>[Math.round(1920*RENDER_PROFILES[k]),Math.round(1080*RENDER_PROFILES[k])]),[[960,540],[1280,720],[1600,900],[1920,1080]]);
  assert.ok(validRenderScale(.25));assert.ok(!validRenderScale(.6));
 });
+
+test('editorial chart keeps values, supports per-bar accents and reveal',async()=>{
+ const {compileChart,chartGeometry}=await import('../src/charts.mjs');
+ const c=compileChart({type:'bar',title:'例示',unit:'件',source:'架空の数値',style:'editorial',revealFrames:30,values:[{label:'A',value:3},{label:'B',value:12,color:'#e65b68'}]});
+ assert.deepEqual(c.values.map(p=>p.value),[3,12]);assert.equal(c.values[1].color,'#e65b68');assert.equal(c.revealFrames,30);assert.ok(chartGeometry(c).right>1000);
+});

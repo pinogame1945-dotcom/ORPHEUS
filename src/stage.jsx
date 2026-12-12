@@ -14,21 +14,31 @@ import {layerFx,shakeFx,activeOverlays,commentRows,radialPoints} from './effects
 
 const fontFamily=p=>captionFont(p)?'"'+captionFont(p).family+'", Noto Sans CJK JP, sans-serif':'Noto Sans CJK JP, sans-serif';
 const fontWeight=(p,fallback)=>captionFont(p)?.weight??fallback;
-function Chart({chart:c,box,preset}){
- const g=chartGeometry(c);
- return <svg viewBox="0 0 1000 600" style={box} fontFamily={fontFamily(preset)}>
-  <rect width="1000" height="600" rx="15" fill="#ffffff"/>
-  <text x="500" y="51" fontSize="30" fontWeight="800" textAnchor="middle" fill="#17232d">{c.title}</text>
-  <text x="32" y="85" fontSize="19" fill="#475569">{c.unit}</text>
-  {g.ticks.map((t,i)=><g key={i}><line x1={g.left} x2={g.right} y1={t.y} y2={t.y} stroke="#d6dce2"/><text x={g.left-14} y={t.y+7} fontSize="20" textAnchor="end" fill="#475569">{chartNumber(t.value)}</text></g>)}
+function Chart({chart:c,box,preset,frame,from,to}){
+ const g=chartGeometry(c),wide=c.style==='editorial',W=wide?1600:1000;
+ const len=Math.min(c.revealFrames??0,to-from);
+ const progress=i=>{
+  if(!len)return 1;
+  const step=len*.38/Math.max(1,c.values.length-1),a=i*step,b=Math.max(1,len-1-(c.values.length-1)*step);
+  const t=Math.max(0,Math.min(1,(frame-from-a)/b));return 1-(1-t)**3;
+ };
+ const source=c.source.replace(/^(?:出典[：:]\s*)+/u,'');
+ return <svg viewBox={'0 0 '+W+' 600'} style={box} fontFamily={fontFamily(preset)}>
+  <rect width={W} height="600" rx={wide?24:15} fill={wide?'#f5f8fb':'#ffffff'}/>
+  {wide&&<rect x="0" y="0" width={W} height="8" rx="4" fill={c.color}/>}
+  <text x={wide?60:500} y={wide?67:51} fontSize={wide?42:30} fontWeight="800" textAnchor={wide?'start':'middle'} fill="#17232d">{c.title}</text>
+  <text x={wide?60:32} y={wide?108:85} fontSize={wide?26:19} fill="#475569">{c.unit}</text>
+  {g.ticks.map((t,i)=><g key={i}><line x1={g.left} x2={g.right} y1={t.y} y2={t.y} stroke="#d6dce2"/><text x={g.left-14} y={t.y+7} fontSize={wide?26:20} textAnchor="end" fill="#475569">{chartNumber(t.value)}</text></g>)}
   <line x1={g.left} x2={g.right} y1={g.bottom} y2={g.bottom} stroke="#334155" strokeWidth="2"/>
   {c.type==='line'&&<polyline fill="none" stroke={c.color} strokeWidth="5" points={g.points.map(p=>p.x+','+p.y).join(' ')}/>}
-  {g.points.map((p,i)=><g key={i}>
-   {c.type==='bar'?<rect x={p.x-g.barWidth/2} y={p.y} width={g.barWidth} height={g.bottom-p.y} fill={c.color}/>:<circle cx={p.x} cy={p.y} r="7" fill={c.color}/>}
-   <text x={p.x} y={p.y-13} fontSize="21" fontWeight="700" textAnchor="middle" fill="#17232d">{chartNumber(p.value)}</text>
-   <text x={p.x} y="523" fontSize="19" textAnchor="middle" fill="#334155">{p.label}</text>
-  </g>)}
-  <text x="30" y="574" fontSize="18" fill="#475569">出典：{c.source}</text>
+  {g.points.map((p,i)=>{const a=progress(i),y=g.bottom-(g.bottom-p.y)*a;
+   return <g key={i}>
+    {c.type==='bar'?<rect x={p.x-g.barWidth/2} y={y} width={g.barWidth} height={g.bottom-y} rx={wide?8:0} fill={p.color??c.color}/>:<circle cx={p.x} cy={p.y} r="7" fill={p.color??c.color}/>}
+    <text x={p.x} y={y-(wide?17:13)} fontSize={wide?36:21} fontWeight="800" textAnchor="middle" fill="#17232d" opacity={a>=.995?1:0}>{chartNumber(p.value)}</text>
+    <text x={p.x} y={wide?515:523} fontSize={wide?28:19} textAnchor="middle" fill="#334155">{p.label}</text>
+   </g>;
+  })}
+  <text x={wide?60:30} y={wide?567:574} fontSize={wide?24:18} fill="#475569">出典：{source}</text>
  </svg>;
 }
 function Layer({layer:l,speech,frame}){
@@ -38,7 +48,7 @@ function Layer({layer:l,speech,frame}){
   const s=l.shape,w=l.width,h=l.height,paint={fill:s.fill,stroke:s.stroke,strokeWidth:s.strokeWidth};
   return <svg style={{...box,overflow:'visible'}} viewBox={'0 0 '+w+' '+h}>{s.kind==='rect'?<rect width={w} height={h} rx={Math.min(w,h)*s.radius} {...paint}/>:s.kind==='ellipse'?<ellipse cx={w/2} cy={h/2} rx={w/2} ry={h/2} {...paint}/>:<polygon points={s.points.map(p=>p.x*w+','+p.y*h).join(' ')} {...paint}/>}</svg>;
  }
- if(l.type==='chart')return <Chart chart={l.chart} box={box} preset={l.fontPreset}/>;
+ if(l.type==='chart')return <Chart chart={l.chart} box={box} preset={l.fontPreset} frame={frame} from={l.from} to={l.to}/>;
  if(l.type==='solid')return <div style={{...box,backgroundColor:l.color}}/>;
  if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined}}/>;
  if(l.type==='media'){

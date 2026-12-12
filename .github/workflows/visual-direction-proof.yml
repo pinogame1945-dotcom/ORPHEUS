@@ -1,0 +1,96 @@
+name: ORPHEUS visual direction 720p proof
+on:
+  push:
+    branches: ['integration/v0.19.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/integration/v0.19.0' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Retrieve authorized asset packs
+        env:
+          ORPHEUS_ASSETS_TOKEN: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
+        run: |
+          python3 scripts/sync_asset_packs.py
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Cache public dependencies only
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/pip
+          key: orpheus-deps-${{ runner.os }}-${{ runner.arch }}-node22-psdtools1.10.8-${{ hashFiles('package-lock.json') }}
+      - name: Regression and dependencies
+        run: |
+          npm test
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          python3 scripts/install_caption_font.py keifont
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m venv /tmp/orpheus-cast-venv
+          /tmp/orpheus-cast-venv/bin/pip install 'psd-tools==1.10.8'
+          /tmp/orpheus-cast-venv/bin/python -m unittest discover -s test -p 'test_typography.py'
+      - name: Prepare scene and portraits
+        run: |
+          python3 scripts/import_asset_packs.py
+          python3 episodes/cyber-revolution-2026/prepare.py
+          node scripts/compile_script.mjs episodes/visual-direction-proof.json assets-local/library-manifest.json
+          /tmp/orpheus-cast-venv/bin/python scripts/prepare_cast.py out/script-dialogue.json
+      - name: Start VOICEVOX
+        run: |
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine@sha256:5bab72a79a45f2ad899a531200042800e149670d3b2ad7a5a1d66e5671ddfd3b
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 3
+          done
+          docker logs voicevox
+          exit 1
+      - name: Speech and stage
+        run: |
+          npm run prepareVideo -- out/script-dialogue.json
+          ORPHEUS_CAPTION_PYTHON=/tmp/orpheus-cast-venv/bin/python node scripts/prepare_stage.mjs out/script-stage.json assets-local/library-manifest.json
+      - name: Render 720p review and verify media
+        run: |
+          npm run previewStage
+          mv out/stage-preview.mp4 out/visual-direction-720p.mp4
+          ffprobe -v error -show_streams -show_format -of json out/visual-direction-720p.mp4 > out/visual-direction-probe.json
+          node -e "const p=require('./out/visual-direction-probe.json');const t=require('./out/stage-timeline.json');const v=p.streams.find(s=>s.codec_type==='video');if(!v||v.width!==1280||v.height!==720||v.r_frame_rate!=='30/1'||Number(v.nb_frames)!==t.durationInFrames||!p.streams.some(s=>s.codec_type==='audio'))process.exit(1)"
+          ffmpeg -v error -xerror -i out/visual-direction-720p.mp4 -f null -
+          npm run subtitles
+          npm run review -- out/visual-direction-720p.mp4
+      - name: Upload combined video and reports only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ORPHEUS-visual-direction-720p
+          path: |
+            out/visual-direction-720p.mp4
+            out/visual-direction-probe.json
+            out/stage-credits.json
+            out/stage-preflight.json
+            out/preview-metrics.json
+            out/caption-font-report.json
+            out/stage.srt
+            out/stage.vtt
+            out/review/contact.png
+            out/review/frames.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: visual-direction-diagnostics
+          path: |
+            out/stage-preflight.json
+            out/caption-font-report.json
+          if-no-files-found: ignore
+          retention-days: 7
