@@ -1,4 +1,4 @@
-"""Download author-distributed ZIPs and export their saved PSD compositions.
+"""Download author-distributed ZIPs and render their visible PSD layers.
 Raw art is never committed or uploaded as a standalone artifact."""
 import hashlib
 import json
@@ -30,6 +30,32 @@ def describe(group):
              "children": describe(layer) if layer.is_group() else []}
             for layer in group]
 
+def transparent_composite(psd):
+    # A PSD's flattened preview can be RGB even when the layers contain alpha.
+    image = psd.composite(ignore_preview=True, alpha=0.0)
+    if image is None:
+        raise RuntimeError("PSD layer composition returned no image")
+    image = image.convert("RGBA")
+    alpha = image.getchannel("A")
+    print("Layer composite alpha:", alpha.getextrema(), flush=True)
+    if alpha.getextrema()[0] == 255:
+        # Remove only explicitly named top-level background layers.
+        names = {"背景", "背景色", "background", "background color"}
+        backgrounds = {id(layer) for layer in psd
+                       if layer.name.strip().casefold() in names and layer.is_visible()}
+        if backgrounds:
+            image = psd.composite(ignore_preview=True, alpha=0.0,
+                                  layer_filter=lambda layer: layer.is_visible() and id(layer) not in backgrounds)
+            if image is None:
+                raise RuntimeError("PSD composition without background returned no image")
+            image = image.convert("RGBA")
+            print("Without explicit background alpha:", image.getchannel("A").getextrema(), flush=True)
+    alpha = image.getchannel("A")
+    if not alpha.getbbox() or alpha.getextrema()[0] == 255:
+        raise RuntimeError("No transparent portrait; inspect logged layer structure")
+    return image
+
+
 def prepare(speaker, source, workspace, output):
     archive = workspace / (speaker + ".zip")
     supplied = Path(os.environ.get("ORPHEUS_CAST_DIR", "assets-local")) / archive.name
@@ -50,12 +76,11 @@ def prepare(speaker, source, workspace, output):
         psd_path = workspace / (speaker + ".psd")
         psd_path.write_bytes(z.read(psds[0]))
     psd = PSDImage.open(psd_path)
-    image = psd.composite().convert("RGBA")
-    alpha = image.getchannel("A")
-    bbox = alpha.getbbox()
-    if bbox is None or alpha.getextrema()[0] == 255:
-        raise RuntimeError("Portrait is empty or has no transparent background")
-    image = image.crop(bbox)
+    print(f"Verified ZIP: {source['name']} SHA-256 {digest}", flush=True)
+    print(f"PSD {source['name']} size={psd.size} channels={psd.channels}", flush=True)
+    print(json.dumps(describe(psd), ensure_ascii=False), flush=True)
+    image = transparent_composite(psd)
+    image = image.crop(image.getchannel("A").getbbox())
     if min(image.size) < 100:
         raise RuntimeError("Portrait unexpectedly small")
     image.thumbnail((1000, 1400), Image.Resampling.LANCZOS)
