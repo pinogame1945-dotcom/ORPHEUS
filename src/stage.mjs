@@ -9,6 +9,7 @@ import {compileAudio} from './audio.mjs';
 import {compileEffects} from './effects.mjs';
 import {compileMotionTracks} from './keyframes.mjs';
 import {compileMedia,MEDIA_KINDS} from './media.mjs';
+import {compileGraphGeometry,compileGraphLinks,compileShape} from './graph.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
 import {anchorBox,validateAnchors,compileCameras} from './camera.mjs';
 export {assetPath} from './asset_registry.mjs';
@@ -46,7 +47,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
   check(l&&typeof l.id==='string'&&l.id&&!ids.has(l.id),'Duplicate/missing layer id');ids.add(l.id);
   const from=anchor(l.from??0),to=anchor(l.to??'end'),z=l.z??0;
   check(int(from)&&int(to)&&from>=0&&to>from&&to<=durationInFrames&&int(z),'Invalid interval '+l.id);
-  check(['solid','image','text','portrait','actor','chart','media'].includes(l.type),'Unknown layer type '+l.id);
+  check(['solid','image','text','portrait','actor','chart','media','group','shape','path'].includes(l.type),'Unknown layer type '+l.id);
   const x=l.x??0,y=l.y??0,width=l.width??(l.attachTo?1:WIDTH),height=l.height??(l.attachTo?1:HEIGHT);
   check([x,y,width,height].every(Number.isFinite)&&width>0&&height>0,'Invalid geometry '+l.id);
   check(l.opacity===undefined||(Number.isFinite(l.opacity)&&l.opacity>=0&&l.opacity<=1),'Invalid opacity');
@@ -68,6 +69,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
    check(out.flip===undefined||typeof out.flip==='boolean','Invalid image flip');
   }
   if(l.type==='media')return compileMedia(out,registry);
+  if(l.type==='shape')out.shape=compileShape(l.shape);
   if(l.type==='chart')out.chart=compileChart(l.chart);
   if(l.type==='solid')check(typeof l.color==='string'&&l.color.length>0,'Missing color');
   if(l.type==='text'){
@@ -85,6 +87,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
   }
   return out;
  });
+ compileGraphGeometry(layers);
  const byId=new Map(layers.map(l=>[l.id,l]));
  for(const l of layers){
   if(l.attachTo===undefined)continue;
@@ -112,6 +115,7 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
  for(const l of layers.filter(l=>l.type==='image'&&!l.asset))for(const a of registry.assets.values())if(a.path===l.src)used.add(a.id);
  const cameras=compileCameras(plan.cameras,layers,anchor,durationInFrames);
  const motionTracks=compileMotionTracks(plan.motionTracks,layers,anchor,durationInFrames);
+ compileGraphLinks(layers,anchor,effects,motionTracks);
  return {durationInFrames,speech,layers,audioTracks,effects,...(cameras.length?{cameras}:{}),...(motionTracks.length?{motionTracks}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
 }
 export function visibleLayers(stage,frame){

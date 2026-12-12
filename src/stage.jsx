@@ -3,6 +3,7 @@ import {AbsoluteFill,Composition,Sequence,Audio,Img,OffthreadVideo,staticFile,re
 import {cameraAt} from './camera.mjs';
 import {motionAt} from './keyframes.mjs';
 import {mediaFrame} from './media.mjs';
+import {graphAt,partialPath,samplePath} from './graph.mjs';
 import {FPS,WIDTH,HEIGHT} from './model.mjs';
 import {visibleLayers,stagePortraitKey} from './stage.mjs';
 import {trackVolume} from './audio.mjs';
@@ -28,6 +29,11 @@ function Chart({chart:c,box}){
 }
 function Layer({layer:l,speech,frame}){
  const box={position:'absolute',left:l.x,top:l.y,width:l.width,height:l.height,opacity:l.opacity??1,boxSizing:'border-box'};
+ if(l.type==='group')return null;
+ if(l.type==='shape'){
+  const s=l.shape,w=l.width,h=l.height,paint={fill:s.fill,stroke:s.stroke,strokeWidth:s.strokeWidth};
+  return <svg style={{...box,overflow:'visible'}} viewBox={'0 0 '+w+' '+h}>{s.kind==='rect'?<rect width={w} height={h} rx={Math.min(w,h)*s.radius} {...paint}/>:s.kind==='ellipse'?<ellipse cx={w/2} cy={h/2} rx={w/2} ry={h/2} {...paint}/>:<polygon points={s.points.map(p=>p.x*w+','+p.y*h).join(' ')} {...paint}/>}</svg>;
+ }
  if(l.type==='chart')return <Chart chart={l.chart} box={box}/>;
  if(l.type==='solid')return <div style={{...box,backgroundColor:l.color}}/>;
  if(l.type==='image')return <Img src={staticFile(l.src)} style={{...box,objectFit:l.fit??'contain',transform:l.flip?'scaleX(-1)':undefined}}/>;
@@ -59,14 +65,27 @@ function Overlay({effect:e,frame}){
  </div>;
  return null;
 }
+function GraphPath({layer:l,geometry:g}){
+ const p=l.path,points=partialPath(g,g.visible);if(points.length<2)return null;
+ const tip=samplePath(g,g.visible),size=Math.max(12,p.strokeWidth*3),a=tip.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+ const left=[tip.x-size*c-size*.5*s,tip.y-size*s+size*.5*c],right=[tip.x-size*c+size*.5*s,tip.y-size*s-size*.5*c];
+ return <svg width={WIDTH} height={HEIGHT} style={{position:'absolute',inset:0,overflow:'visible',opacity:l.opacity??1}}><polyline points={points.map(q=>q.x+','+q.y).join(' ')} fill="none" stroke={p.stroke} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round"/>{p.arrow&&<polygon points={[[tip.x,tip.y],left,right].map(q=>q.join(',')).join(' ')} fill={p.stroke}/>}</svg>;
+}
 function Stage({layers,speech,audioTracks=[],effects=[],cameras=[],motionTracks=[]}){
  const frame=useCurrentFrame(),shake=shakeFx(effects,frame);
  const camera=motionAt(motionTracks,'@camera',frame)??cameraAt(cameras,frame);
+ const graph=layers.some(l=>l.parentId||l.pathFollow||l.type==='group'||l.type==='path')?graphAt(layers,effects,motionTracks,frame):null;
  const ordered=[...visibleLayers({layers},frame).map(l=>({l,z:l.z,order:l.order})),...activeOverlays(effects,frame).map(e=>({e,z:e.z,order:e.order}))].sort((a,b)=>a.z-b.z||a.order-b.order);
  return <AbsoluteFill style={{backgroundColor:'#000',overflow:'hidden'}}>
   <AbsoluteFill style={{transform:`translate(${shake.x}px,${shake.y}px) scale(${shake.scale})`}}>
    {ordered.map(({l,e})=>{
     if(e)return <Overlay key={e.id} effect={e} frame={frame}/>;
+    if(l.type==='group')return null;
+    if(graph){
+     const hud=l.screenSpace===true||Boolean(l.captionLines),view=hud?{x:0,y:0,scale:1}:camera;
+     const v=graph.state(l.id);
+     return <AbsoluteFill key={l.id} style={{transformOrigin:'0 0',transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><AbsoluteFill style={{opacity:v.opacity,transformOrigin:'0 0',transform:'matrix('+v.matrix.join(',')+')'}}>{l.type==='path'?<GraphPath layer={l} geometry={graph.path(l.id)}/>:<Layer layer={l} speech={speech} frame={frame}/>}</AbsoluteFill></AbsoluteFill>;
+    }
     const parent=l.attachTo?layers.find(p=>p.id===l.attachTo):l;
     const f=layerFx(effects,parent.id,frame);
     const m=motionAt(motionTracks,parent.id,frame);

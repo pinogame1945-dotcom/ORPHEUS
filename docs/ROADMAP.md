@@ -52,3 +52,5 @@ v0.6〜v0.11 は開発ブランチで実装し、2026-12-13時点のGitHub Actio
 Phase 1 MOTION: generic frame-addressable keyframes, rotation, scale, opacity, pivot, simultaneous targets, continuous camera and repeat/ping-pong. See docs/motion-keyframes.md; verify CI before declaring completion. Subsequent phases: MEDIA (video/GIF), GRAPH (hierarchy), PATH & SHAPE, EFFECTS, FLOW, PRODUCTION (long-form), ACCELERATION (measure throughout). Keep existing v0.17/v0.18 production demonstrations and v1.0 acceptance goals; do not replace them with feature accumulation.
 
 Phase 2 MEDIA: registered MP4/WebM/GIF layers, trim/speed/reverse/loop, explicit clip audio, alpha/chroma and rectangular mask; see docs/media-clips.md. Core implemented on feat/media-clips, subject to proof CI. GRAPH follows after review.
+
+Phase 3/4 GRAPH & PATH/SHAPE core: nested transforms, group opacity, live anchor connections, polyline/cubic paths, arc-length movement, tangent rotation, progressive drawing and basic shapes. See docs/graph-path.md. Morphing, chart animation and automatic graph layout remain follow-ups. CI proof required before completion claims.
