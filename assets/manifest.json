@@ -32,6 +32,30 @@
       "source": "ORPHEUS original test fixture",
       "license": "Original project fixture; no external asset",
       "credit": "ORPHEUS"
+    },
+    {
+      "id": "test-music",
+      "kind": "music",
+      "path": "generated/audio-fixtures/test-music.wav",
+      "source": "ORPHEUS procedural audio fixture",
+      "license": "Original synthetic test audio",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "test-cut",
+      "kind": "sfx",
+      "path": "generated/audio-fixtures/test-cut.wav",
+      "source": "ORPHEUS procedural audio fixture",
+      "license": "Original synthetic test audio",
+      "credit": "ORPHEUS"
+    },
+    {
+      "id": "test-surprise",
+      "kind": "sfx",
+      "path": "generated/audio-fixtures/test-surprise.wav",
+      "source": "ORPHEUS procedural audio fixture",
+      "license": "Original synthetic test audio",
+      "credit": "ORPHEUS"
     }
   ],
   "actors": [

@@ -3,6 +3,7 @@ import {roleFor} from './acting.mjs';
 import {mouthAt, blinkAt} from './motion.mjs';
 import {assetPath,compileRegistry} from './asset_registry.mjs';
 import {compileCaptions} from './captions.mjs';
+import {compileAudio} from './audio.mjs';
 export {assetPath} from './asset_registry.mjs';
 
 const check=(ok,msg)=>{if(!ok)throw Error(msg);};
@@ -17,7 +18,9 @@ export function compileStage(plan,legacy,manifest){
   check(int(s.line)&&source&&int(gap)&&gap>=0,'Invalid speech '+i);
   check(int(source.audioFrames)&&source.audioFrames>0&&Array.isArray(source.mouth),'Invalid prepared speech '+i);
   if(s.actor!==undefined)check(registry.actors.get(s.actor)?.speaker===source.speaker,'Speech actor/voice mismatch '+i);
-  const out={actor:s.actor,line:s.line,speaker:source.speaker,text:source.text,audio:assetPath(source.audio),mouth:source.mouth,from:cursor,to:cursor+source.audioFrames};
+  const gain=s.gain??1;
+  check(Number.isFinite(gain)&&gain>=0&&gain<=1,'Invalid speech gain '+i);
+  const out={gain,actor:s.actor,line:s.line,speaker:source.speaker,text:source.text,audio:assetPath(source.audio),mouth:source.mouth,from:cursor,to:cursor+source.audioFrames};
   cursor=out.to+gap;return out;
  });
  const durationInFrames=cursor;
@@ -51,6 +54,7 @@ export function compileStage(plan,legacy,manifest){
     out.src=registry.assets.get(l.asset).path;
    }
    assetPath(out.src);
+   if(out.asset)check(!['music','sfx'].includes(registry.assets.get(out.asset)?.kind),'Audio asset cannot be image');
    check(out.flip===undefined||typeof out.flip==='boolean','Invalid image flip');
   }
   if(l.type==='solid')check(typeof l.color==='string'&&l.color.length>0,'Missing color');
@@ -85,8 +89,9 @@ export function compileStage(plan,legacy,manifest){
  }
  layers.push(...compileCaptions(plan.captions,speech,anchor,durationInFrames,registry,ids));
  layers.sort((a,b)=>a.z-b.z||a.order-b.order);
- const used=new Set(layers.filter(l=>l.asset).map(l=>l.asset));
- return {durationInFrames,speech,layers,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
+ const audioTracks=compileAudio(plan.audio,registry,anchor,durationInFrames);
+ const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
+ return {durationInFrames,speech,layers,audioTracks,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit})=>({id,source,license,credit}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);
@@ -99,7 +104,7 @@ export function stagePortraitKey(layer,speech,frame){
  return [layer.actor,layer.role.emotion,layer.role.pose,eyes,mouth].join('-');
 }
 export function stageAssets(stage){
- const assets=new Set(stage.speech.map(s=>s.audio));
+ const assets=new Set([...stage.speech.map(s=>s.audio),...(stage.audioTracks??[]).map(t=>t.src)]);
  for(const l of stage.layers){
   if(l.type==='image')assets.add(l.src);
   if(l.type==='portrait')for(const eyes of ['eyes','blink'])for(const mouth of ['closed','mid','open'])

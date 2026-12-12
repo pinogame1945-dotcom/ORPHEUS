@@ -11,7 +11,7 @@ export function compileRegistry(manifest={version:1,assets:[],actors:[]}){
  const assets=new Map(),actors=new Map();
  for(const a of manifest.assets){
   check(a&&id(a.id)&&!assets.has(a.id),'Invalid/duplicate asset id');
-  check(['background','character','prop','evidence','image'].includes(a.kind),'Invalid asset kind '+a.id);
+  check(['background','character','prop','evidence','image','music','sfx'].includes(a.kind),'Invalid asset kind '+a.id);
   assetPath(a.path);
   for(const key of ['source','license','credit'])check(typeof a[key]==='string'&&a[key].trim().length>0,'Missing asset '+key+' '+a.id);
   assets.set(a.id,{...a});
