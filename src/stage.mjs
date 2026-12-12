@@ -10,6 +10,8 @@ import {compileEffects} from './effects.mjs';
 import {compileMotionTracks} from './keyframes.mjs';
 import {compileMedia,MEDIA_KINDS} from './media.mjs';
 import {compileGraphGeometry,compileGraphLinks,compileShape} from './graph.mjs';
+import {compileFlows} from './flow.mjs';
+import {compileVisualEffects} from './visual_effects.mjs';
 import {compilePortraitActing,actingAt,actingRoles} from './portrait_acting.mjs';
 import {anchorBox,validateAnchors,compileCameras} from './camera.mjs';
 export {assetPath} from './asset_registry.mjs';
@@ -109,14 +111,16 @@ export function compileStage(plan,legacy,manifest,castSizes={}){
  layers.push(...compileCaptions(plan.captions,speech,anchor,durationInFrames,registry,ids));
  for(const group of layout.captions)layers.push(...compileCaptions(group.config,speech,anchor,group.to,registry,ids,group.prefix));
  layers.sort((a,b)=>a.z-b.z||a.order-b.order);
- const effects=compileEffects(plan.effects,layers,anchor,durationInFrames,ids);
- const audioTracks=compileAudio(plan.audio,registry,anchor,durationInFrames);
+ const flow=compileFlows(plan.flows,plan.flowTemplates,anchor,durationInFrames);
+ const effects=compileEffects([...(plan.effects??[]),...flow.effects],layers,anchor,durationInFrames,ids);
+ const visualEffects=compileVisualEffects([...(plan.visualEffects??[]),...flow.visualEffects],layers,anchor,durationInFrames,ids);
+ const audioTracks=compileAudio([...(plan.audio??[]),...flow.audio],registry,anchor,durationInFrames);
  const used=new Set([...layers.filter(l=>l.asset).map(l=>l.asset),...audioTracks.map(t=>t.asset)]);
  for(const l of layers.filter(l=>l.type==='image'&&!l.asset))for(const a of registry.assets.values())if(a.path===l.src)used.add(a.id);
  const cameras=compileCameras(plan.cameras,layers,anchor,durationInFrames);
- const motionTracks=compileMotionTracks(plan.motionTracks,layers,anchor,durationInFrames);
+ const motionTracks=compileMotionTracks([...(plan.motionTracks??[]),...flow.motionTracks],layers,anchor,durationInFrames);
  compileGraphLinks(layers,anchor,effects,motionTracks);
- return {durationInFrames,speech,layers,audioTracks,effects,...(cameras.length?{cameras}:{}),...(motionTracks.length?{motionTracks}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
+ return {durationInFrames,speech,layers,audioTracks,effects,...(visualEffects.length?{visualEffects}:{}),...(cameras.length?{cameras}:{}),...(motionTracks.length?{motionTracks}:{}),layoutScenes:layout.scenes,assetCredits:[...used].map(id=>registry.assets.get(id)).filter(Boolean).map(({id,source,license,credit,path,provider,sourceAssetKey})=>({id,source,license,credit,path,provider,sourceAssetKey}))};
 }
 export function visibleLayers(stage,frame){
  return stage.layers.filter(l=>frame>=l.from&&frame<l.to);
