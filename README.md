@@ -65,3 +65,6 @@ npm run verify
 
 ### v0.5.3: 非公開素材保管庫との接続
 `pinogame1945-dotcom/ORPHEUS-ASSETS` (Private) の main 直下に正規取得済み `aqtk1_lnx_201.zip` を配置する。ORPHEUS の Actions secret `ORPHEUS_ASSETS_TOKEN` に、素材保管庫のみ Contents read 権限を与えた fine-grained PAT を登録する。評価workflowは main からの手動起動のみ。GitHub APIのraw responseを一時領域に取得し、既存のSHA-256検査を実施する。ZIPは展開直後に削除し、SDKは成果物アップロード前および終了時に削除する。トークンは取得ステップだけに渡す。通常のVOICEVOX workflowに変更なし。
+
+### 評価CIの起動条件
+手動起動に加え、main の評価ワークフロー定義自体の変更時にも評価CIを自動実行する。通常のコード変更や外部PRでは起動しない。
