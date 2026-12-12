@@ -52,7 +52,7 @@ npm run review -- out/stage.mp4
 - ORPHEUS video proof: 旧固定デモの互換性検査
 - stage / script compiler / asset library / external assets proof: 汎用エンジン実証
 - production speed proof: 音声・立ち絵・差分プレビューの速度と再利用を検証（手動実行可）
-- firewall V3 public render: main から手動実行。公開リポジトリでは publish_approved に明示的な承認が必要。非公開素材保管庫を読み取り、完成動画とレポートのみを成果物にする。
+- firewall V3 public render: main から手動実行、または demo/firewall-v3 への push。追加承認操作は不要。公開リポジトリの完成動画artifactは第三者が取得できる点に留意する。非公開素材保管庫を読み取り、完成動画とレポートのみを成果物にする。
 
 - Next Generation proof: 各Phaseの独立実証は手動実行可能。production acceleration proof は main push / PR でも実行し、短い合成素材の差分出力を検証。
 

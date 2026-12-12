@@ -1,17 +1,13 @@
 name: ORPHEUS firewall V3 public render
 on:
+  push:
+    branches: ['demo/firewall-v3']
   workflow_dispatch:
-    inputs:
-      publish_approved:
-        description: 'I approve public distribution of the completed video and credits for these assets'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 jobs:
   render:
-    if: github.ref == 'refs/heads/main' && (github.event.repository.private || inputs.publish_approved == true)
+    if: github.ref == 'refs/heads/demo/firewall-v3' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:

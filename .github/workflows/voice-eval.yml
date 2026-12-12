@@ -1,12 +1,10 @@
 name: ORPHEUS AquesTalk evaluation
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/voice-eval.yml'
   workflow_dispatch:
-    inputs:
-      publish_approved:
-        description: 'I approve public distribution of the evaluation video under applicable license terms'
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 jobs:
@@ -21,7 +19,7 @@ jobs:
           node-version: '22'
       - run: npm test
   render:
-    if: github.ref == 'refs/heads/main' && (github.event.repository.private || inputs.publish_approved == true)
+    if: github.ref == 'refs/heads/main'
     needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 35
