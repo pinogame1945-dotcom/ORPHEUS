@@ -29,7 +29,7 @@ test('graph applies nonuniform scale around center',()=>{
  const layers=[{...layer}];compileGraphGeometry(layers);
  const t=c([{at:0,scaleX:2,scaleY:.5},{at:1}]);
  const m=graphAt(layers,[],[t],0).state('a').matrix;
- assert.deepEqual(m.map(v=>Math.round(v*100)/100),[2,0,0,.5,-150,75]);
+ assert.ok(m.every((v,i)=>Math.abs(v-[2,0,0,.5,-150,75][i])<1e-9));
 });
 test('all motion presets expand and validate',()=>{
  const lib=JSON.parse(readFileSync(new URL('../assets/motion-presets.json',import.meta.url),'utf8'));
