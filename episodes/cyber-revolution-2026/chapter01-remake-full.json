@@ -461,7 +461,7 @@
         },
         {
           "actor": "metan",
-          "text": "なぜ今なのか。公表された事案の数字から考えてみましょう。",
+          "text": "数字を見てみましょう。",
           "gain": 0.88,
           "clear": [
             "zundamon"
@@ -469,8 +469,7 @@
           "gapFrames": 8,
           "prosody": {
             "speedScale": 1.12
-          },
-          "captionText": "なぜ今なのか。\n公表された事案の数字から考えてみましょう。"
+          }
         }
       ]
     },
@@ -602,7 +601,7 @@
       "dialogue": [
         {
           "actor": "metan",
-          "text": "まず、ウェブ侵害の公表事案がどれほど増えたのか見てみましょう。",
+          "text": "国内のWebシステムへの攻撃を見てみましょう。",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -611,11 +610,11 @@
           "clear": [
             "zundamon"
           ],
-          "captionText": "まず、ウェブ侵害の公表事案が\nどれほど増えたのか見てみましょう。"
+          "captionText": "国内のWebシステムへの攻撃を\n見てみましょう。"
         },
         {
           "actor": "metan",
-          "text": "マクニカというセキュリティ企業が、公表事案を調査しているわ。",
+          "text": "セキュリティ企業のマクニカが調べた数字よ。",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -624,20 +623,7 @@
           "clear": [
             "zundamon"
           ],
-          "captionText": "マクニカというセキュリティ企業が、\n公表事案を調査しているわ。"
-        },
-        {
-          "actor": "metan",
-          "text": "国内ウェブシステムへの不正アクセスに関する、独自の集計よ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "国内ウェブシステムへの不正アクセスに関する、\n独自の集計よ。"
+          "captionText": "セキュリティ企業のマクニカが\n調べた数字よ。"
         },
         {
           "actor": "metan",
@@ -692,7 +678,7 @@
         },
         {
           "actor": "metan",
-          "text": "しかも、注目すべきなのは増加した時期なのよ。",
+          "text": "しかも、増えた時期が妙なのよ。",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -700,8 +686,7 @@
           },
           "clear": [
             "zundamon"
-          ],
-          "captionText": "しかも、注目すべきなのは\n増加した時期なのよ。"
+          ]
         }
       ]
     },
@@ -801,7 +786,7 @@
       "dialogue": [
         {
           "actor": "metan",
-          "text": "2026年の前半は、月平均で見ると前年と大差なかったの。",
+          "text": "今年の前半は、去年とほぼ同じだったの。",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -809,12 +794,11 @@
           },
           "clear": [
             "zundamon"
-          ],
-          "captionText": "2026年の前半は、月平均で見ると\n前年と大差なかったの。"
+          ]
         },
         {
           "actor": "zundamon",
-          "text": "ずっと増え続けていたわけじゃないのだ？",
+          "text": "最初から増えていたわけじゃないのだ？",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -826,7 +810,7 @@
         },
         {
           "actor": "metan",
-          "text": "ええ。変化が目立ち始めたのは、7月以降よ。",
+          "text": "増え始めたのは7月からよ。",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -869,8 +853,20 @@
           "pose": "raise"
         },
         {
+          "actor": "zundamon",
+          "text": "去年一年分の2倍なのだ！？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.12
+          },
+          "clear": [
+            "metan"
+          ]
+        },
+        {
           "actor": "metan",
-          "text": "そう。一年間じゃないわ。",
+          "text": "今年の前半と比べると、月平均で25倍ね。",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -879,58 +875,6 @@
           "clear": [
             "zundamon"
           ]
-        },
-        {
-          "actor": "zundamon",
-          "text": "去年一年間の2倍が、たった一か月で公表されたのだ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "去年一年間の2倍が、\nたった一か月で公表されたのだ。"
-        },
-        {
-          "actor": "metan",
-          "text": "上半期の月平均と比べると、およそ25倍ね。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ]
-        },
-        {
-          "actor": "metan",
-          "text": "漏洩の可能性を含む公表事案の数よ。攻撃の回数とは違うわ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "漏洩の可能性を含む公表事案の数よ。\n攻撃の回数とは違うわ。"
-        },
-        {
-          "actor": "zundamon",
-          "text": "なるほど。でも、それでも異常な数字なのだ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "emotion": "confused",
-          "pose": "think"
         }
       ]
     },
@@ -942,26 +886,12 @@
         "left": {
           "actor": "metan",
           "emotion": "normal",
-          "pose": "neutral",
-          "box": {
-            "x": 0,
-            "y": 305,
-            "width": 440,
-            "height": 775
-          },
-          "framing": "WAIST_UP"
+          "pose": "neutral"
         },
         "right": {
           "actor": "zundamon",
           "emotion": "normal",
-          "pose": "neutral",
-          "box": {
-            "x": 1480,
-            "y": 305,
-            "width": 440,
-            "height": 775
-          },
-          "framing": "WAIST_UP"
+          "pose": "neutral"
         }
       },
       "captionStyles": {
@@ -1030,7 +960,7 @@
       "dialogue": [
         {
           "actor": "zundamon",
-          "text": "でも、ちょっと待つのだ。",
+          "text": "昔の被害が、今になって発覚しただけじゃないのだ？",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -1039,98 +969,21 @@
           "clear": [
             "metan"
           ],
+          "captionText": "昔の被害が、今になって\n発覚しただけじゃないのだ？",
           "pose": "think",
           "emotion": "confused"
         },
         {
-          "actor": "zundamon",
-          "text": "昔の被害が、最近になって一斉に発覚しただけかもしれないのだ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "昔の被害が、最近になって\n一斉に発覚しただけかもしれないのだ。"
-        },
-        {
           "actor": "metan",
-          "text": "その可能性も考えられるわね。",
+          "text": "最近の攻撃も、何十件と確認されているのよ。",
           "gain": 0.88,
-          "gapFrames": 6,
+          "gapFrames": 12,
           "prosody": {
             "speedScale": 1.12
           },
           "clear": [
             "zundamon"
           ]
-        },
-        {
-          "actor": "metan",
-          "text": "攻撃された日、被害に気づいた日、公表した日は別々の場合がある。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "攻撃された日、被害に気づいた日、\n公表した日は別々の場合がある。"
-        },
-        {
-          "actor": "zundamon",
-          "text": "じゃあ、この数字だけでは攻撃が急増したとは言い切れないのだ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "じゃあ、この数字だけでは\n攻撃が急増したとは言い切れないのだ。"
-        },
-        {
-          "actor": "metan",
-          "text": "10月公表分のうち、9月か10月の実行日が分かった38事案も調べているわ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "10月公表分のうち、9月か10月の実行日が\n分かった38事案も調べているわ。"
-        },
-        {
-          "actor": "metan",
-          "text": "その中には、10月後半に新たに侵害された事案もあったの。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "その中には、10月後半に\n新たに侵害された事案もあったの。"
-        },
-        {
-          "actor": "zundamon",
-          "text": "少なくとも、最近起きた侵害も含まれているのだな。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "少なくとも、最近起きた侵害も\n含まれているのだな。"
         }
       ]
     },
@@ -1230,46 +1083,7 @@
       "dialogue": [
         {
           "actor": "zundamon",
-          "text": "やっぱり、日本企業のセキュリティ対策が弱いからなのだ？",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "やっぱり、日本企業の\nセキュリティ対策が弱いからなのだ？"
-        },
-        {
-          "actor": "metan",
-          "text": "日本企業のセキュリティには、以前からさまざまな課題が指摘されてきたわ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "日本企業のセキュリティには、\n以前からさまざまな課題が指摘されてきたわ。"
-        },
-        {
-          "actor": "metan",
-          "text": "セキュリティ人材の不足。予算の不足。古いシステムの残存。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "セキュリティ人材の不足。予算の不足。\n古いシステムの残存。"
-        },
-        {
-          "actor": "zundamon",
-          "text": "どれもよく聞く話なのだ。",
+          "text": "日本企業のセキュリティが弱いからなのだ？",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -1280,8 +1094,20 @@
           ]
         },
         {
+          "actor": "metan",
+          "text": "人材不足、予算不足、古いシステムね。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.12
+          },
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
           "actor": "zundamon",
-          "text": "……でも、それって昔から言われてないのだ？",
+          "text": "でも、それって昔から言われてないのだ？",
           "gain": 0.88,
           "gapFrames": 15,
           "prosody": {
@@ -1295,54 +1121,15 @@
         },
         {
           "actor": "metan",
-          "text": "そうなのよ。",
+          "text": "そう。何かが変わったのよ。",
           "gain": 0.88,
-          "gapFrames": 6,
+          "gapFrames": 12,
           "prosody": {
             "speedScale": 1.12
           },
           "clear": [
             "zundamon"
           ]
-        },
-        {
-          "actor": "zundamon",
-          "text": "今年の夏に、突然セキュリティ人材がいなくなったわけでもないのだ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "今年の夏に、突然セキュリティ人材が\nいなくなったわけでもないのだ。"
-        },
-        {
-          "actor": "metan",
-          "text": "昔からある問題だけでは、今回の急増を十分に説明できないわ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "昔からある問題だけでは、\n今回の急増を十分に説明できないわ。"
-        },
-        {
-          "actor": "metan",
-          "text": "何か別の変化が起きている可能性を考える必要があるわね。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "何か別の変化が起きている可能性を\n考える必要があるわね。"
         }
       ]
     },
@@ -1354,26 +1141,12 @@
         "left": {
           "actor": "metan",
           "emotion": "normal",
-          "pose": "neutral",
-          "box": {
-            "x": 0,
-            "y": 305,
-            "width": 440,
-            "height": 775
-          },
-          "framing": "WAIST_UP"
+          "pose": "neutral"
         },
         "right": {
           "actor": "zundamon",
           "emotion": "normal",
-          "pose": "neutral",
-          "box": {
-            "x": 1480,
-            "y": 305,
-            "width": 440,
-            "height": 775
-          },
-          "framing": "WAIST_UP"
+          "pose": "neutral"
         }
       },
       "captionStyles": {
@@ -1431,7 +1204,7 @@
       "dialogue": [
         {
           "actor": "zundamon",
-          "text": "じゃあ、ランサムウェアの被害が増えたからなのだ？",
+          "text": "じゃあ、ランサムウェアが増えたのだ？",
           "gain": 0.88,
           "gapFrames": 6,
           "prosody": {
@@ -1439,46 +1212,20 @@
           },
           "clear": [
             "metan"
-          ],
-          "captionText": "じゃあ、ランサムウェアの被害が\n増えたからなのだ？"
-        },
-        {
-          "actor": "zundamon",
-          "text": "データを暗号化したり盗んだりして、身代金を要求するやつなのだ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "データを暗号化したり盗んだりして、\n身代金を要求するやつなのだ。"
-        },
-        {
-          "actor": "metan",
-          "text": "ランサムウェアも、依然として深刻な脅威よ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
           ]
         },
         {
           "actor": "metan",
-          "text": "でもね。さっきのグラフにはランサムウェアの事案は含まれていないの。",
+          "text": "実は、さっきのグラフにランサムウェアは含まれていないのよ。",
           "gain": 0.88,
-          "gapFrames": 15,
+          "gapFrames": 18,
           "prosody": {
             "speedScale": 1.12
           },
           "clear": [
             "zundamon"
           ],
-          "captionText": "でもね。さっきのグラフには\nランサムウェアの事案は含まれていないの。"
+          "captionText": "実は、さっきのグラフに\nランサムウェアは含まれていないのよ。"
         },
         {
           "actor": "zundamon",
@@ -1498,45 +1245,6 @@
             "frames": 16,
             "gain": 0.17
           }
-        },
-        {
-          "actor": "metan",
-          "text": "外部からの不正アクセスによる、ウェブシステムの漏洩関連事案の集計よ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "外部からの不正アクセスによる、\nウェブシステムの漏洩関連事案の集計よ。"
-        },
-        {
-          "actor": "metan",
-          "text": "同じ委託先の侵害で複数の会社が公表しても、重複計上しないの。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "同じ委託先の侵害で複数の会社が公表しても、\n重複計上しないの。"
-        },
-        {
-          "actor": "zundamon",
-          "text": "今までよく聞いていた攻撃とは、少し違うものが増えているのだ？",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ],
-          "captionText": "今までよく聞いていた攻撃とは、\n少し違うものが増えているのだ？"
         }
       ]
     },
@@ -1621,45 +1329,8 @@
       },
       "dialogue": [
         {
-          "actor": "metan",
-          "text": "今回注目したいのは、ウェブシステムからの情報窃取に関わる攻撃よ。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "今回注目したいのは、ウェブシステムからの\n情報窃取に関わる攻撃よ。"
-        },
-        {
           "actor": "zundamon",
-          "text": "日本企業の課題は昔からあった。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ]
-        },
-        {
-          "actor": "zundamon",
-          "text": "でも、最近になってウェブ侵害の公表が急増した。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "metan"
-          ]
-        },
-        {
-          "actor": "zundamon",
-          "text": "もしかして、変わったのは企業じゃなくて、攻撃者の方なのだ？",
+          "text": "変わったのは企業じゃなくて、攻撃者の方なのだ？",
           "gain": 0.88,
           "gapFrames": 15,
           "prosody": {
@@ -1670,45 +1341,19 @@
           ],
           "emotion": "confused",
           "pose": "think",
-          "captionText": "もしかして、変わったのは企業じゃなくて、\n攻撃者の方なのだ？"
+          "captionText": "変わったのは企業じゃなくて、\n攻撃者の方なのだ？"
         },
         {
           "actor": "metan",
-          "text": "その可能性について、もう少し詳しく考えてみましょう。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ]
-        },
-        {
-          "actor": "metan",
-          "text": "まずは、従来のランサムウェアと、今回の事案の違いからね。",
-          "gain": 0.88,
-          "gapFrames": 6,
-          "prosody": {
-            "speedScale": 1.12
-          },
-          "clear": [
-            "zundamon"
-          ],
-          "captionText": "まずは、従来のランサムウェアと、\n今回の事案の違いからね。"
-        },
-        {
-          "actor": "zundamon",
-          "text": "そこから調べていくのだ！",
+          "text": "次は、攻撃の変化を見ていきましょう。",
           "gain": 0.88,
           "gapFrames": 15,
           "prosody": {
             "speedScale": 1.12
           },
           "clear": [
-            "metan"
-          ],
-          "emotion": "happy"
+            "zundamon"
+          ]
         }
       ]
     },
@@ -1958,7 +1603,7 @@
       "id": "chapter-two-number",
       "type": "text",
       "from": {
-        "speech": 61,
+        "speech": 36,
         "edge": "start",
         "offset": 0
       },
@@ -1980,12 +1625,12 @@
       "id": "annual-bg",
       "type": "shape",
       "from": {
-        "speech": 11,
+        "speech": 12,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 16,
+        "speech": 15,
         "edge": "start",
         "offset": 0
       },
@@ -2011,7 +1656,7 @@
         "offset": 0
       },
       "to": {
-        "speech": 14,
+        "speech": 13,
         "edge": "start",
         "offset": 0
       },
@@ -2032,7 +1677,7 @@
         "offset": 0
       },
       "to": {
-        "speech": 14,
+        "speech": 13,
         "edge": "start",
         "offset": 0
       },
@@ -2053,12 +1698,12 @@
       "id": "first-count",
       "type": "text",
       "from": {
-        "speech": 14,
+        "speech": 13,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 16,
+        "speech": 15,
         "edge": "start",
         "offset": 0
       },
@@ -2079,12 +1724,12 @@
       "id": "first-period",
       "type": "text",
       "from": {
-        "speech": 14,
+        "speech": 13,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 16,
+        "speech": 15,
         "edge": "start",
         "offset": 0
       },
@@ -2105,12 +1750,12 @@
       "id": "annual-chart",
       "type": "chart",
       "from": {
-        "speech": 16,
+        "speech": 15,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 19,
+        "speech": 18,
         "edge": "start",
         "offset": 0
       },
@@ -2144,12 +1789,12 @@
       "id": "monthly-early",
       "type": "chart",
       "from": {
-        "speech": 19,
+        "speech": 18,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 22,
+        "speech": 21,
         "edge": "start",
         "offset": 0
       },
@@ -2187,12 +1832,12 @@
       "id": "monthly-full",
       "type": "chart",
       "from": {
-        "speech": 22,
+        "speech": 21,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 29,
+        "speech": 25,
         "edge": "start",
         "offset": 0
       },
@@ -2231,234 +1876,15 @@
       "z": 4
     },
     {
-      "id": "dates-panel",
-      "type": "shape",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "x": 440,
-      "y": 65,
-      "width": 1040,
-      "height": 710,
-      "z": 3,
-      "shape": {
-        "kind": "rect",
-        "fill": "#e9f0f6",
-        "stroke": "#c7d4df",
-        "strokeWidth": 3,
-        "radius": 0.045
-      }
-    },
-    {
-      "id": "date-attack",
-      "type": "image",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "asset": "prop-pc-01",
-      "x": 565,
-      "y": 152,
-      "width": 173,
-      "height": 290,
-      "fit": "contain",
-      "z": 4
-    },
-    {
-      "id": "date-label-attack",
-      "type": "text",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "攻撃発生日",
-      "x": 532,
-      "y": 479,
-      "width": 238,
-      "height": 87,
-      "fontSize": 34,
-      "color": "#192b3d",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "date-arrow-0",
-      "type": "text",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 12
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "→",
-      "x": 754,
-      "y": 277,
-      "width": 81,
-      "height": 92,
-      "fontSize": 52,
-      "color": "#567f9b",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "date-discovery",
-      "type": "image",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 15
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "asset": "fx-warning-01",
-      "x": 873,
-      "y": 152,
-      "width": 173,
-      "height": 290,
-      "fit": "contain",
-      "z": 4
-    },
-    {
-      "id": "date-label-discovery",
-      "type": "text",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 15
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "発覚日",
-      "x": 841,
-      "y": 479,
-      "width": 238,
-      "height": 87,
-      "fontSize": 34,
-      "color": "#192b3d",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "date-arrow-1",
-      "type": "text",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 27
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "→",
-      "x": 1063,
-      "y": 277,
-      "width": 81,
-      "height": 92,
-      "fontSize": 52,
-      "color": "#567f9b",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "date-publication",
-      "type": "image",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 30
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "asset": "prop-smartphone-blank-20261213",
-      "x": 1182,
-      "y": 152,
-      "width": 173,
-      "height": 290,
-      "fit": "contain",
-      "z": 4
-    },
-    {
-      "id": "date-label-publication",
-      "type": "text",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 30
-      },
-      "to": {
-        "speech": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "公表日",
-      "x": 1150,
-      "y": 479,
-      "width": 238,
-      "height": 87,
-      "fontSize": 34,
-      "color": "#192b3d",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
       "id": "usual-panel",
       "type": "shape",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2479,12 +1905,12 @@
       "id": "old-staff",
       "type": "image",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2500,12 +1926,12 @@
       "id": "old-label-staff",
       "type": "text",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2526,12 +1952,12 @@
       "id": "old-coin-0",
       "type": "shape",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 15
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2551,12 +1977,12 @@
       "id": "old-coin-1",
       "type": "shape",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 19
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2576,12 +2002,12 @@
       "id": "old-coin-2",
       "type": "shape",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 23
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2601,12 +2027,12 @@
       "id": "money-mark",
       "type": "text",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 27
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2627,12 +2053,12 @@
       "id": "old-label-money",
       "type": "text",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 15
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2653,12 +2079,12 @@
       "id": "old-legacy",
       "type": "image",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 30
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2674,12 +2100,12 @@
       "id": "old-label-legacy",
       "type": "text",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 30
       },
       "to": {
-        "speech": 46,
+        "speech": 31,
         "edge": "start",
         "offset": 0
       },
@@ -2695,220 +2121,6 @@
       "radius": 16,
       "padding": 8,
       "z": 5
-    },
-    {
-      "id": "ransom-panel",
-      "type": "shape",
-      "from": {
-        "speech": 47,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 0
-      },
-      "x": 440,
-      "y": 65,
-      "width": 1040,
-      "height": 710,
-      "z": 3,
-      "shape": {
-        "kind": "rect",
-        "fill": "#e9f0f6",
-        "stroke": "#c7d4df",
-        "strokeWidth": 3,
-        "radius": 0.045
-      }
-    },
-    {
-      "id": "ransom-lock",
-      "type": "image",
-      "from": {
-        "speech": 47,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 0
-      },
-      "asset": "prop-locked-folder-20261213",
-      "x": 808,
-      "y": 162,
-      "width": 303,
-      "height": 432,
-      "fit": "contain",
-      "z": 4
-    },
-    {
-      "id": "ransom-name",
-      "type": "text",
-      "from": {
-        "speech": 47,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "ランサムウェア",
-      "x": 624,
-      "y": 97,
-      "width": 672,
-      "height": 83,
-      "fontSize": 40,
-      "color": "#192b3d",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "ransom-excluded",
-      "type": "text",
-      "from": {
-        "speech": 49,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "今回の集計対象外",
-      "x": 689,
-      "y": 576,
-      "width": 542,
-      "height": 92,
-      "fontSize": 41,
-      "color": "#ffffff",
-      "background": "#9a414a",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "web-demo",
-      "type": "image",
-      "from": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 0
-      },
-      "asset": "prop-web-dashboard-20261213",
-      "x": 630,
-      "y": 152,
-      "width": 325,
-      "height": 432,
-      "fit": "contain",
-      "z": 4
-    },
-    {
-      "id": "data-demo",
-      "type": "image",
-      "from": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 10
-      },
-      "to": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 0
-      },
-      "asset": "prop-personal-info-card-20261213",
-      "x": 1036,
-      "y": 198,
-      "width": 217,
-      "height": 285,
-      "fit": "contain",
-      "z": 4
-    },
-    {
-      "id": "web-type",
-      "type": "text",
-      "from": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "Webシステム",
-      "x": 624,
-      "y": 566,
-      "width": 330,
-      "height": 87,
-      "fontSize": 35,
-      "color": "#192b3d",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "data-type",
-      "type": "text",
-      "from": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 0
-      },
-      "text": "漏洩・漏洩の可能性",
-      "x": 982,
-      "y": 566,
-      "width": 352,
-      "height": 87,
-      "fontSize": 34,
-      "color": "#192b3d",
-      "background": "transparent",
-      "align": "center",
-      "radius": 16,
-      "padding": 8,
-      "z": 5
-    },
-    {
-      "id": "question-card",
-      "type": "image",
-      "from": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 57,
-        "edge": "start",
-        "offset": 0
-      },
-      "asset": "prop-personal-info-card-20261213",
-      "x": 770,
-      "y": 140,
-      "width": 380,
-      "height": 320,
-      "fit": "contain",
-      "z": 4
     }
   ],
   "extraMotions": [
@@ -3058,12 +2270,12 @@
     {
       "target": "first-count",
       "from": {
-        "speech": 14,
+        "speech": 13,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 14,
+        "speech": 13,
         "edge": "start",
         "offset": 14
       },
@@ -3090,116 +2302,14 @@
       ]
     },
     {
-      "target": "date-attack",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 12
-      },
-      "keyframes": [
-        {
-          "at": 0,
-          "scale": 0.25,
-          "opacity": 0,
-          "y": 20,
-          "ease": "spring",
-          "spring": {
-            "mass": 1,
-            "stiffness": 180,
-            "damping": 12,
-            "seconds": 0.5
-          }
-        },
-        {
-          "at": 1,
-          "scale": 1,
-          "opacity": 1,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "target": "date-discovery",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 15
-      },
-      "to": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 27
-      },
-      "keyframes": [
-        {
-          "at": 0,
-          "scale": 0.25,
-          "opacity": 0,
-          "y": 20,
-          "ease": "spring",
-          "spring": {
-            "mass": 1,
-            "stiffness": 180,
-            "damping": 12,
-            "seconds": 0.5
-          }
-        },
-        {
-          "at": 1,
-          "scale": 1,
-          "opacity": 1,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "target": "date-publication",
-      "from": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 30
-      },
-      "to": {
-        "speech": 32,
-        "edge": "start",
-        "offset": 42
-      },
-      "keyframes": [
-        {
-          "at": 0,
-          "scale": 0.25,
-          "opacity": 0,
-          "y": 20,
-          "ease": "spring",
-          "spring": {
-            "mass": 1,
-            "stiffness": 180,
-            "damping": 12,
-            "seconds": 0.5
-          }
-        },
-        {
-          "at": 1,
-          "scale": 1,
-          "opacity": 1,
-          "y": 0
-        }
-      ]
-    },
-    {
       "target": "old-staff",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 12
       },
@@ -3228,12 +2338,12 @@
     {
       "target": "old-coin-0",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 15
       },
       "to": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 27
       },
@@ -3262,12 +2372,12 @@
     {
       "target": "old-coin-1",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 19
       },
       "to": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 31
       },
@@ -3296,12 +2406,12 @@
     {
       "target": "old-coin-2",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 23
       },
       "to": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 35
       },
@@ -3330,12 +2440,12 @@
     {
       "target": "old-legacy",
       "from": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 30
       },
       "to": {
-        "speech": 39,
+        "speech": 28,
         "edge": "start",
         "offset": 42
       },
@@ -3345,149 +2455,6 @@
           "scale": 0.25,
           "opacity": 0,
           "y": 20,
-          "ease": "spring",
-          "spring": {
-            "mass": 1,
-            "stiffness": 180,
-            "damping": 12,
-            "seconds": 0.5
-          }
-        },
-        {
-          "at": 1,
-          "scale": 1,
-          "opacity": 1,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "target": "ransom-lock",
-      "from": {
-        "speech": 47,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 47,
-        "edge": "start",
-        "offset": 14
-      },
-      "keyframes": [
-        {
-          "at": 0,
-          "scale": 0.25,
-          "opacity": 0,
-          "y": 20,
-          "ease": "spring",
-          "spring": {
-            "mass": 1,
-            "stiffness": 180,
-            "damping": 12,
-            "seconds": 0.5
-          }
-        },
-        {
-          "at": 1,
-          "scale": 1,
-          "opacity": 1,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "target": "ransom-excluded",
-      "from": {
-        "speech": 49,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 49,
-        "edge": "start",
-        "offset": 14
-      },
-      "keyframes": [
-        {
-          "at": 0,
-          "scale": 0.25,
-          "opacity": 0,
-          "y": 20,
-          "ease": "spring",
-          "spring": {
-            "mass": 1,
-            "stiffness": 180,
-            "damping": 12,
-            "seconds": 0.5
-          }
-        },
-        {
-          "at": 1,
-          "scale": 1,
-          "opacity": 1,
-          "y": 0
-        }
-      ]
-    },
-    {
-      "target": "data-demo",
-      "from": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 10
-      },
-      "to": {
-        "speech": 51,
-        "edge": "start",
-        "offset": 34
-      },
-      "keyframes": [
-        {
-          "at": 0,
-          "x": -286,
-          "y": 30,
-          "scale": 0.65,
-          "opacity": 0,
-          "rotation": -8,
-          "ease": "easeOut"
-        },
-        {
-          "at": 0.55,
-          "x": -100,
-          "y": -76,
-          "scale": 1.08,
-          "opacity": 1,
-          "rotation": 9,
-          "ease": "smooth"
-        },
-        {
-          "at": 1,
-          "x": 0,
-          "y": 0,
-          "scale": 1,
-          "opacity": 1,
-          "rotation": 0
-        }
-      ]
-    },
-    {
-      "target": "question-card",
-      "from": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 54,
-        "edge": "start",
-        "offset": 14
-      },
-      "keyframes": [
-        {
-          "at": 0,
-          "scale": 0.25,
-          "opacity": 0,
-          "y": 24,
           "ease": "spring",
           "spring": {
             "mass": 1,
@@ -3528,12 +2495,12 @@
       "type": "fade",
       "target": "layout-next-chapter-media-center",
       "from": {
-        "speech": 61,
+        "speech": 36,
         "edge": "start",
         "offset": 0
       },
       "to": {
-        "speech": 61,
+        "speech": 36,
         "edge": "start",
         "offset": 12
       },
@@ -3545,11 +2512,11 @@
       "type": "fade",
       "target": "layout-annual-counts-left",
       "from": {
-        "speech": 16,
+        "speech": 15,
         "edge": "start"
       },
       "to": {
-        "speech": 19,
+        "speech": 18,
         "edge": "start"
       },
       "start": 0,
@@ -3560,11 +2527,11 @@
       "type": "fade",
       "target": "layout-annual-counts-right",
       "from": {
-        "speech": 16,
+        "speech": 15,
         "edge": "start"
       },
       "to": {
-        "speech": 19,
+        "speech": 18,
         "edge": "start"
       },
       "start": 0,
@@ -3575,11 +2542,11 @@
       "type": "fade",
       "target": "layout-monthly-counts-left",
       "from": {
-        "speech": 19,
+        "speech": 18,
         "edge": "start"
       },
       "to": {
-        "speech": 29,
+        "speech": 25,
         "edge": "start"
       },
       "start": 0,
@@ -3590,11 +2557,11 @@
       "type": "fade",
       "target": "layout-monthly-counts-right",
       "from": {
-        "speech": 19,
+        "speech": 18,
         "edge": "start"
       },
       "to": {
-        "speech": 29,
+        "speech": 25,
         "edge": "start"
       },
       "start": 0,
