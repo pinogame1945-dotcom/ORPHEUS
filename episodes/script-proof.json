@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "title": "売り切れの朝・脚本実証",
+  "scenes": [
+    {
+      "id": "market",
+      "layout": "SOLO",
+      "background": "market",
+      "label": "スーパー",
+      "actors": {
+        "right": {
+          "actor": "zundamon",
+          "emotion": "confused",
+          "pose": "think",
+          "blink": false
+        }
+      },
+      "props": [
+        {
+          "asset": "basket",
+          "slot": "right",
+          "x": 0.64,
+          "y": 0.69,
+          "width": 0.45,
+          "height": 0.28
+        }
+      ],
+      "bgm": {
+        "asset": "test-music",
+        "gain": 0.1,
+        "fadeIn": 8,
+        "fadeOut": 8
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "お米が売り切れなのだ。",
+          "reading": "おこめがうりきれなのだ。",
+          "caption": "REPLACE"
+        },
+        {
+          "actor": "zundamon",
+          "text": "別の店に行こう！",
+          "emotion": "angry",
+          "pose": "raise",
+          "caption": "APPEND",
+          "gapFrames": 12
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "layout": "DIALOGUE",
+      "background": "shop",
+      "label": "米屋",
+      "actors": {
+        "left": "clerk",
+        "right": {
+          "actor": "zundamon",
+          "emotion": "happy",
+          "blink": false
+        }
+      },
+      "bgm": {
+        "asset": "test-music",
+        "gain": 0.1,
+        "fadeIn": 8,
+        "fadeOut": 8
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "お米はありますか？",
+          "reading": "おこめはありますか？",
+          "se": {
+            "asset": "test-cut",
+            "frames": 12
+          }
+        },
+        {
+          "actor": "clerk",
+          "text": "ごめんね。今日も売り切れだよ。",
+          "prosody": {
+            "speedScale": 0.92
+          },
+          "reactions": {
+            "zundamon": {
+              "emotion": "surprised",
+              "pose": "raise",
+              "mouth": "closed"
+            }
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "ここもか！",
+          "mouth": "auto",
+          "caption": "REPLACE",
+          "prosody": {
+            "speedScale": 1.15,
+            "pitchScale": 0.03
+          },
+          "se": {
+            "asset": "test-surprise",
+            "frames": 12
+          },
+          "fx": [
+            {
+              "type": "actor_shake",
+              "target": "right",
+              "frames": 12,
+              "amplitude": 18
+            },
+            {
+              "type": "radial",
+              "frames": 12,
+              "cx": 1550,
+              "cy": 400,
+              "radius": 300,
+              "z": 8
+            }
+          ],
+          "gapFrames": 10
+        }
+      ]
+    },
+    {
+      "id": "summary",
+      "layout": "NARRATION",
+      "narrator": "clerk",
+      "media": {
+        "center": {
+          "text": "店頭在庫：売り切れ\n次の入荷を待とう"
+        }
+      },
+      "label": "まとめ",
+      "bgm": {
+        "asset": "test-music",
+        "gain": 0.1,
+        "fadeIn": 8,
+        "fadeOut": 8
+      },
+      "dialogue": [
+        {
+          "actor": "clerk",
+          "text": "次の入荷を待ってね。",
+          "gapFrames": 12
+        }
+      ]
+    }
+  ]
+}
