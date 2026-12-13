@@ -94,7 +94,7 @@ shot('A047-oscilloscope',168,({D,B,T,R,P})=>{
  T('unit',100,180,650,60,'通信量（仮の単位）',38,pale,{align:'left'});T('time',1450,860,260,70,'時間 →',40,pale);
  const val=t=>Math.max(0,Math.min(100,23+6*Math.sin(t*.26)+4*Math.cos(t*.59)+68*Math.exp(-(((t-107)/6)**2))));
  // Quantized 2-frame windows. Actual samples and readouts share the same deterministic function.
- for(let f=0;f<132;f+=2){const pts=Array.from({length:65},(_,i)=>[x0+i*W/64,y0-val(f+i-64)*H/100]);let to=f===130?D:f+2;P('wave'+f,pts,f>=108?'#ec8c76':'#84c6b9',6,f,to,undefined,{z:2});T('read'+f,1150,160,570,100,Math.round(val(f))+' 単位',62,f>=102&&f<=116?'#ec8c76':pale,{from:f,to});}
+ for(let f=0;f<132;f+=2){const pts=Array.from({length:32},(_,i)=>[x0+i*W/31,y0-val(f+2*(i-31))*H/100]);let to=f===130?D:f+2;P('wave'+f,pts,f>=108?'#ec8c76':'#84c6b9',6,f,to,undefined,{z:2});T('read'+f,1150,160,570,100,Math.round(val(f))+' 単位',62,f>=102&&f<=116?'#ec8c76':pale,{from:f,to});}
  T('note',200,955,1520,75,'説明用の合成データ',32,pale);
 });
 
@@ -118,7 +118,7 @@ shot('S008-swiss-grid',180,({D,B,T,R,L,S})=>{
 shot('S009-whiteboard',210,({D,B,T,P,L})=>{
  B('#fffefa');heading(T,'アクセス制御を図で考える');
  const nodes=[['person','利用者'],['shield','許可の確認'],['folder','情報']];nodes.forEach(([n,s],i)=>{let x=240+i*560,a=10+i*36;P('frame'+i,[[x,270],[x+400,270],[x+400,720],[x,720],[x,270]],ink,6,a,D,[a,a+24]);I(L,'icon'+i,n,x+110,330,180,'ink',{from:a+24});T('label'+i,x,560,400,100,s,64,ink,{from:a+24,fontPreset:'keifont'});if(i<2)P('arrow'+i,[[x+400,490],[x+560,490]],'#3a76a9',8,a+25,D,[a+25,a+39]);});
- const points=Array.from({length:65},(_,i)=>[1000+240*Math.cos(i*Math.PI/32),495+270*Math.sin(i*Math.PI/32)]);P('circle',points,red,9,125,D,[125,146],{z:5});T('note',250,860,1420,100,'ここで判断する',76,red,{from:146,fontPreset:'keifont'});
+ const points=Array.from({length:32},(_,i)=>[1000+240*Math.cos(i*2*Math.PI/31),495+270*Math.sin(i*2*Math.PI/31)]);P('circle',points,red,9,125,D,[125,146],{z:5});T('note',250,860,1420,100,'ここで判断する',76,red,{from:146,fontPreset:'keifont'});
 });
 shot('S010-cutout-jazz',150,({D,B,T,R,L,S,A})=>{
  B('#d9aa47');heading(T,'アクセス制御');for(let i=0;i<7;i++){let id='strip'+i;R(id,160+i*225,250,120,460,i%2?'#f5eedc':'#222b2d');S(id,f=>({rotation:30,x:0,y:900*(1-out(p(f,4+i*3,20+i*3)))}),2,[4+i*3,20+i*3]);}
