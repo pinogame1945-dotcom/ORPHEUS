@@ -108,7 +108,7 @@ shot('S012-gold-line',240,({D,B,T,P,O,S})=>{
 });
 shot('S013-pastel-ui',180,({D,B,T,R,O,L,G,S,A})=>{
  B('#e8e3f4');for(let i=0;i<5;i++)O('blob'+i,80+i*370,180+i%2*440,390,['#e9cfdc','#cce6db','#f5e0bf','#d4d9f2','#dfc9e8'][i],{opacity:.75});heading(T,'アクセス制御をやさしく');
- for(let i=0;i<3;i++){let id='card'+i,a=12+i*20,x=170+i*550;G(id,x,290,480,500,{from:a});R(id+'bg',0,0,480,500,'#ffffff',{from:a,parentId:id,z:2,shape:{kind:'rect',fill:'#ffffff',radius:.09}});I(L,id+'icon',['person','folder','shield'][i],145,85,190,'teal',{from:a,parentId:id,z:3});T(id+'label',20,330,440,110,['誰に','何を','どこまで'][i],74,ink,{from:a,parentId:id,z:3});S(id,f=>{let q=out(p(f,a,a+15)),hit=60+i*28;return{y:35*(1-q)-20*Math.sin(Math.PI*p(f,hit,hit+24)),scale:.9+.1*q+.06*Math.sin(Math.PI*p(f,hit,hit+24)),opacity:q}},2,[a+15,hit,hit+24],a,D);A('pop'+i,'accent',a,a+5,.14);}
+ for(let i=0;i<3;i++){let id='card'+i,a=12+i*20,x=170+i*550,hit=60+i*28;G(id,x,290,480,500,{from:a});R(id+'bg',0,0,480,500,'#ffffff',{from:a,parentId:id,z:2,shape:{kind:'rect',fill:'#ffffff',radius:.09}});I(L,id+'icon',['person','folder','shield'][i],145,85,190,'teal',{from:a,parentId:id,z:3});T(id+'label',20,330,440,110,['誰に','何を','どこまで'][i],74,ink,{from:a,parentId:id,z:3});S(id,f=>{let q=out(p(f,a,a+15));return{y:35*(1-q)-20*Math.sin(Math.PI*p(f,hit,hit+24)),scale:.9+.1*q+.06*Math.sin(Math.PI*p(f,hit,hit+24)),opacity:q}},2,[a+15,hit,hit+24],a,D);A('pop'+i,'accent',a,a+5,.14);}
  T('result',170,880,1580,100,'許可された操作だけ実行',63,'#6558a1',{from:125});
 });
 shot('S014-brutalist-meme',150,({D,B,T,R,L,K,A})=>{
