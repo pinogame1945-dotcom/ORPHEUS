@@ -393,6 +393,140 @@
       "spec": 1,
       "poster": 3,
       "beats": null
+    },
+    {
+      "slug": "scratched-type",
+      "composition": "OpenVideoScratchedType",
+      "renderer": "canvas2d",
+      "name": "傷・削り文字",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "symmetry-pastel",
+      "composition": "OpenVideoSymmetryPastel",
+      "renderer": "canvas2d",
+      "name": "対称構図・パステル",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "synthwave-outrun",
+      "composition": "OpenVideoSynthwave",
+      "renderer": "webgl",
+      "name": "80年代風ネオン",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "bouncy-flat-2d",
+      "composition": "OpenVideoBouncyFlat",
+      "renderer": "canvas2d",
+      "name": "弾むフラットアニメ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "deep-space-explainer",
+      "composition": "OpenVideoDeepSpace",
+      "renderer": "webgl",
+      "name": "宇宙科学解説",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 6.2,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      }
+    },
+    {
+      "slug": "monumental-scifi",
+      "composition": "OpenVideoMonumentalSciFi",
+      "renderer": "canvas2d",
+      "name": "巨大構造物SF",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "product-keynote",
+      "composition": "OpenVideoProductKeynote",
+      "renderer": "webgl",
+      "name": "製品発表・立体描画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "bubble-chart-story",
+      "composition": "OpenVideoBubbleChart",
+      "renderer": "canvas2d",
+      "name": "バブルチャート",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "clockwork-map",
+      "composition": "OpenVideoClockworkMap",
+      "renderer": "canvas2d",
+      "name": "機械仕掛け地図",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
     }
   ]
 }
