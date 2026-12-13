@@ -52,6 +52,14 @@
     "styles/pixel-16bit/swatch.js": "136e7f61c935877322a0fbcca26c9e207d170fd2",
     "styles/pixel-16bit/tokens.json": "86b672487b0e6a1a2d878133ac9ddc80e68d9460",
     "styles/crt-terminal/swatch.js": "6abe0d09de69c7a00f8cf59caee0a0c5e2c7d5b2",
-    "styles/crt-terminal/tokens.json": "288c63c1ffc15a6f6ccc8564a4f93ff59ca672a1"
+    "styles/crt-terminal/tokens.json": "288c63c1ffc15a6f6ccc8564a4f93ff59ca672a1",
+    "styles/iso-anatomy/swatch.js": "0459d65438fa494b12770a3b4e3dfb84c3fa0f60",
+    "styles/iso-anatomy/tokens.json": "1e4106e129fe0cbb70ed371972325ea4c067735d",
+    "styles/shadow-puppet/swatch.js": "447b81fc23d7b9be4150f304a32064be4a705d56",
+    "styles/shadow-puppet/tokens.json": "10e8ffdad13ead1a942e39abbaf42e8bc5406d4c",
+    "styles/shadow-puppet/events.json": "6c1543ebf289d349f30d42546de75e9e228c1584",
+    "styles/silhouette-papercut/swatch.js": "64fb9711656e5466a994c1ae7358d2075483ff62",
+    "styles/silhouette-papercut/tokens.json": "1b481439360bd9fe1782c23913b41749bec1e3f8",
+    "styles/silhouette-papercut/events.json": "f853ebd208ffc9d28e8beff16d9ac7a41b401988"
   }
 }
