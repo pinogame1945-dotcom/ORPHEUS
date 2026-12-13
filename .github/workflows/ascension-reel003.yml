@@ -7,7 +7,7 @@ on:
       - 'scripts/ascension_reel003.mjs'
   workflow_dispatch:
 permissions:
-  contwenty-fivets: read
+  contents: read
 concurrency:
   group: ascension-reel003-${{ github.ref }}
   cancel-in-progress: true
@@ -107,4 +107,4 @@ jobs:
             out/ascension-reel-003/render-seconds.csv
             out/ascension-reel-003/render-verification.json
           if-no-files-found: warn
-          retwenty-fivetion-days: 14
+          retention-days: 14
