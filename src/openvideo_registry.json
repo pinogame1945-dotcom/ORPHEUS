@@ -1,0 +1,627 @@
+{
+  "version": 1,
+  "styles": [
+    {
+      "slug": "watercolor-pastoral",
+      "composition": "OpenVideoWatercolor",
+      "renderer": "canvas2d",
+      "name": "水彩画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "blueprint",
+      "composition": "OpenVideoBlueprint",
+      "renderer": "canvas2d",
+      "name": "設計図",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "dark-math",
+      "composition": "OpenVideoDarkMath",
+      "renderer": "canvas2d",
+      "name": "数学解説",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "cutout-jazz",
+      "composition": "OpenVideoCutoutJazz",
+      "renderer": "canvas2d",
+      "name": "切り紙ジャズ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "halftone-comic",
+      "composition": "OpenVideoHalftoneComic",
+      "renderer": "webgl",
+      "name": "網点漫画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "ink-wash",
+      "composition": "OpenVideoInkWash",
+      "renderer": "webgl",
+      "name": "水墨画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "risograph",
+      "composition": "OpenVideoRisograph",
+      "renderer": "webgl",
+      "name": "リソグラフ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "chalkboard",
+      "composition": "OpenVideoChalkboard",
+      "renderer": "canvas2d",
+      "name": "黒板手描き",
+      "frames": 300,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 8,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          9
+        ],
+        "close": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "slug": "gold-line-dark",
+      "composition": "OpenVideoGoldLine",
+      "renderer": "canvas2d",
+      "name": "金線描画",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 6.4,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      }
+    },
+    {
+      "slug": "whiteboard",
+      "composition": "OpenVideoWhiteboard",
+      "renderer": "canvas2d",
+      "name": "ホワイトボード",
+      "frames": 300,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 8,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          9
+        ],
+        "close": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "slug": "era-media-relay",
+      "composition": "OpenVideoEraMedia",
+      "renderer": "canvas2d",
+      "name": "時代別画材",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.05,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      }
+    },
+    {
+      "slug": "guochao-festive",
+      "composition": "OpenVideoFestive",
+      "renderer": "canvas2d",
+      "name": "伝統版画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "dunhuang-mural",
+      "composition": "OpenVideoMural",
+      "renderer": "canvas2d",
+      "name": "敦煌壁画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "lacquer-screen",
+      "composition": "OpenVideoLacquer",
+      "renderer": "canvas2d",
+      "name": "漆金屏風",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.4,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "slug": "pixel-16bit",
+      "composition": "OpenVideoPixel16",
+      "renderer": "canvas2d",
+      "name": "16bitゲーム",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "crt-terminal",
+      "composition": "OpenVideoCRT",
+      "renderer": "webgl",
+      "name": "CRT端末",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "iso-anatomy",
+      "composition": "OpenVideoIsoAnatomy",
+      "renderer": "canvas2d",
+      "name": "等軸投影・機構分解",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "shadow-puppet",
+      "composition": "OpenVideoShadowPuppet",
+      "renderer": "canvas2d",
+      "name": "影絵人形",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "silhouette-papercut",
+      "composition": "OpenVideoPapercut",
+      "renderer": "canvas2d",
+      "name": "切り絵",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "archival-pan-zoom",
+      "composition": "OpenVideoArchival",
+      "renderer": "canvas2d",
+      "name": "資料写真・パンとズーム",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "visual-investigation",
+      "composition": "OpenVideoInvestigation",
+      "renderer": "canvas2d",
+      "name": "調査・証拠の可視化",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.9,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "slug": "fui-hud",
+      "composition": "OpenVideoFuiHud",
+      "renderer": "canvas2d",
+      "name": "未来型HUD",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "pastel-ui",
+      "composition": "OpenVideoPastelUI",
+      "renderer": "canvas2d",
+      "name": "パステルUI",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "neon-step-print",
+      "composition": "OpenVideoNeonStep",
+      "renderer": "canvas2d",
+      "name": "ネオン・残像印刷",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "scratched-type",
+      "composition": "OpenVideoScratchedType",
+      "renderer": "canvas2d",
+      "name": "傷・削り文字",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "symmetry-pastel",
+      "composition": "OpenVideoSymmetryPastel",
+      "renderer": "canvas2d",
+      "name": "対称構図・パステル",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "synthwave-outrun",
+      "composition": "OpenVideoSynthwave",
+      "renderer": "webgl",
+      "name": "80年代風ネオン",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "bouncy-flat-2d",
+      "composition": "OpenVideoBouncyFlat",
+      "renderer": "canvas2d",
+      "name": "弾むフラットアニメ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "deep-space-explainer",
+      "composition": "OpenVideoDeepSpace",
+      "renderer": "webgl",
+      "name": "宇宙科学解説",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 6.2,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      }
+    },
+    {
+      "slug": "monumental-scifi",
+      "composition": "OpenVideoMonumentalSciFi",
+      "renderer": "canvas2d",
+      "name": "巨大構造物SF",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "product-keynote",
+      "composition": "OpenVideoProductKeynote",
+      "renderer": "webgl",
+      "name": "製品発表・立体描画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "bubble-chart-story",
+      "composition": "OpenVideoBubbleChart",
+      "renderer": "canvas2d",
+      "name": "バブルチャート",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "clockwork-map",
+      "composition": "OpenVideoClockworkMap",
+      "renderer": "canvas2d",
+      "name": "機械仕掛け地図",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "editorial-data",
+      "composition": "OpenVideoEditorialData",
+      "renderer": "canvas2d",
+      "name": "雑誌風データ解説",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "isotype",
+      "composition": "OpenVideoIsotype",
+      "renderer": "canvas2d",
+      "name": "ピクトグラム統計",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "map-explainer",
+      "composition": "OpenVideoMapExplainer",
+      "renderer": "canvas2d",
+      "name": "地形・地図解説",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 5.6,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "slug": "swiss-grid-type",
+      "composition": "OpenVideoSwissGrid",
+      "renderer": "canvas2d",
+      "name": "スイス式組版",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "y2k-chrome",
+      "composition": "OpenVideoY2KChrome",
+      "renderer": "webgl",
+      "name": "メタリック美術",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "walk-in-world",
+      "composition": "OpenVideoWalkInWorld",
+      "renderer": "webgl",
+      "name": "3D空間移動",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    }
+  ]
+}

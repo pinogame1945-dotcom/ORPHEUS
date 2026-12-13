@@ -1,0 +1,1203 @@
+{
+  "version": 1,
+  "asOf": "2026-12-13",
+  "scope": "OpenVideoHarness 43 styles; historical approximation audit through JP008; native original renderer separately tracked",
+  "sourceCatalog": {
+    "url": "https://github.com/ZLHad/OpenVideoHarness/blob/main/styles/README.md",
+    "blob": "d88b4f45340acb8ea34ba74cf16a2e24a12088cf"
+  },
+  "method": "Source catalog + actual 40 ORPHEUS style fixtures + successful CI history; eight missing STYLE.md individually consulted; provisional code-based fidelity classification, no side-by-side video review. Extension_required is reserved for unstarted styles whose core needs new 3D/projection/shader capability or external render pipeline; existing approximations may also have extension gaps. No complete claims without visual and semantic checks. JP008専用試作を実装記録・実際のfixture定義・CI成功に基づき追加。",
+  "counts": {
+    "complete": 0,
+    "approximate": 40,
+    "not_started": 0,
+    "extension_required": 3
+  },
+  "coverage": {
+    "mapped": 40,
+    "total": 43,
+    "percent": 93.02325581395348,
+    "styleFixtures": 45,
+    "matchedVariants": 3,
+    "originalExtras": 2
+  },
+  "entries": [
+    {
+      "slug": "blueprint",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/blueprint",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/S001-blueprint",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 150,
+          "frames": 150,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "白線・順次描画・図面構成",
+      "gap": "寸法線と部品寸法の連動、詳細な工学図",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49101292185,
+        "sourcePath": "vendor/openvideo/styles/blueprint/swatch.js",
+        "sourceBlob": "3701a8b542281adacbd0875a7deffd5bc2cfe110"
+      }
+    },
+    {
+      "slug": "chalkboard",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/chalkboard",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/S007-chalkboard",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 107,
+          "frames": 210,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "緑板・粉風の線・順次図解",
+      "gap": "粉チョークの筆圧、消去跡",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/chalkboard/swatch.js",
+        "sourceBlob": "fa94cb1ff6fa90b07db9f472daaab76e4ec757e7"
+      }
+    },
+    {
+      "slug": "dark-math",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/dark-math",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/S016-dark-math",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 101,
+          "frames": 180,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "色分けした三角形・式・描線",
+      "gap": "数式の変形と同期、音響・比較評価",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49101292185,
+        "sourcePath": "vendor/openvideo/styles/dark-math/swatch.js",
+        "sourceBlob": "4e138b96fa401298a7be8d7c719c7cd28a05a552"
+      }
+    },
+    {
+      "slug": "era-media-relay",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/era-media-relay",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp008/S036-era-media",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 83,
+          "frames": 240,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "同じ鳥図形、4種の画材風表示。実筆触・木版・画材転換・時代別音色なし",
+      "gap": "JP008実装と限界: 同じ鳥図形、4種の画材風表示。実筆触・木版・画材転換・時代別音色なし",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/era-media-relay/swatch.js",
+        "sourceBlob": "9be7dad0c8a906c4595782dd3d4b4c2e9222c31d"
+      }
+    },
+    {
+      "slug": "gold-line-dark",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/gold-line-dark",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/S012-gold-line",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 106,
+          "frames": 240,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "金線と移動する光点",
+      "gap": "連続した描線、光の減衰・余韻",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/gold-line-dark/swatch.js",
+        "sourceBlob": "768eaec12f18151130ccd7951e4b530dc104c135"
+      }
+    },
+    {
+      "slug": "iso-anatomy",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/iso-anatomy",
+      "status": "extension_required",
+      "confidence": "high",
+      "fixtures": [],
+      "implemented": "A087は板の分離のみ、専用試作なし",
+      "gap": "正交投影・部品姿勢・遮蔽順・モデル連動読数",
+      "priority": "P0",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/iso-anatomy/swatch.js",
+        "sourceBlob": "0459d65438fa494b12770a3b4e3dfb84c3fa0f60"
+      }
+    },
+    {
+      "slug": "whiteboard",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/whiteboard",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/S009-whiteboard",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 118,
+          "frames": 210,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "線画・図解・赤い囲み",
+      "gap": "手書きの不均一さ、連続した板上の移動",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/whiteboard/swatch.js",
+        "sourceBlob": "a678623bcf8182651ecf39c9f036bc4fa0f6c286"
+      }
+    },
+    {
+      "slug": "watercolor-pastoral",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/watercolor-pastoral",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp008/S037-watercolor-field",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 87,
+          "frames": 210,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "淡色の層と風の位相差、粒状風図形。水彩の湿潤拡散なし",
+      "gap": "JP008実装と限界: 淡色の層と風の位相差、粒状風図形。水彩の湿潤拡散なし",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49101292185,
+        "sourcePath": "vendor/openvideo/styles/watercolor-pastoral/swatch.js",
+        "sourceBlob": "2ae5dedbc55361a68ec2394b842eac7b21bdbbe8"
+      }
+    },
+    {
+      "slug": "cutout-jazz",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/cutout-jazz",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/S010-cutout-jazz",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 123,
+          "frames": 150,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "紙片風図形、強拍SE",
+      "gap": "紙の切断面、ジャズの楽曲・音響同期",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49101292185,
+        "sourcePath": "vendor/openvideo/styles/cutout-jazz/swatch.js",
+        "sourceBlob": "388b928eec95fa21b426f7a12a2f7e17daa75ced"
+      }
+    },
+    {
+      "slug": "halftone-comic",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/halftone-comic",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/S002-halftone-comic",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 155,
+          "frames": 150,
+          "runId": 49079980344,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/S003-comic-light",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 95,
+          "frames": 180,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "網点、漫画コマ、段階的な動き",
+      "gap": "網点の濃度、版ずれ、アニメ作画",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49101292185,
+        "sourcePath": "vendor/openvideo/styles/halftone-comic/swatch.js",
+        "sourceBlob": "2c91204382b1835be90b7256202c6a5707108110"
+      }
+    },
+    {
+      "slug": "paper-desk-dossier",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/paper-desk-dossier",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/S003-paper-dossier",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 159,
+          "frames": 150,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "紙面、付箋落下、赤筆",
+      "gap": "資料写真、紙物性、長い紙面上のカメラ",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "deferred",
+        "reason": "Two original photographs not imported"
+      }
+    },
+    {
+      "slug": "risograph",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/risograph",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/S017-risograph",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 105,
+          "frames": 180,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "色版の重なり・位置ずれ・粒",
+      "gap": "乗算合成、インクの質感",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49101292185,
+        "sourcePath": "vendor/openvideo/styles/risograph/swatch.js",
+        "sourceBlob": "e99be4811c4dbfa1b9dea6865d508cce949fda06"
+      }
+    },
+    {
+      "slug": "dunhuang-mural",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/dunhuang-mural",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp008/S038-mineral-mural",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 90,
+          "frames": 180,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "鉱物色風の配色、装飾帯と花。特定史料・宗教画の再現ではない",
+      "gap": "JP008実装と限界: 鉱物色風の配色、装飾帯と花。特定史料・宗教画の再現ではない",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/dunhuang-mural/swatch.js",
+        "sourceBlob": "a0cbbde90fb834a506f80e04cac2540cfe5aaece"
+      }
+    },
+    {
+      "slug": "guochao-festive",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/guochao-festive",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp008/S039-festive-print",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 94,
+          "frames": 180,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "赤金・対称装飾・印章風図形。版材の質感なし",
+      "gap": "JP008実装と限界: 赤金・対称装飾・印章風図形。版材の質感なし",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/guochao-festive/swatch.js",
+        "sourceBlob": "3d12f28aa046d0cbb645d930c5c2c317d997bdca"
+      }
+    },
+    {
+      "slug": "ink-wash",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/ink-wash",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/S033-ink-wash",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 95,
+          "frames": 180,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "山の重なり・余白・印",
+      "gap": "墨の毛細管拡散、筆触、紙質",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49101292185,
+        "sourcePath": "vendor/openvideo/styles/ink-wash/swatch.js",
+        "sourceBlob": "19d769ea3252a916289f3eb930aa7cf8fcf84dff"
+      }
+    },
+    {
+      "slug": "lacquer-screen",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/lacquer-screen",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp008/S040-lacquer-screen",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 98,
+          "frames": 210,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "6面の暗色屏風風図形と金線、螺鈿風の色。動的折面・反射なし",
+      "gap": "JP008実装と限界: 6面の暗色屏風風図形と金線、螺鈿風の色。動的折面・反射なし",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/lacquer-screen/swatch.js",
+        "sourceBlob": "e2905e2ebed5980aec80abc9ac2729fb70e66cc3"
+      }
+    },
+    {
+      "slug": "shadow-puppet",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/shadow-puppet",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/S030-shadow-puppet",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 111,
+          "frames": 180,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "関節腕・幕・棒",
+      "gap": "実際の透過、透かし、棒と関節の連動",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/shadow-puppet/swatch.js",
+        "sourceBlob": "447b81fc23d7b9be4150f304a32064be4a705d56"
+      }
+    },
+    {
+      "slug": "silhouette-papercut",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/silhouette-papercut",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/S018-papercut",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 108,
+          "frames": 180,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "シルエット・多層風景・段階移動",
+      "gap": "層間視差、12fps統一、切り紙の質感",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/silhouette-papercut/swatch.js",
+        "sourceBlob": "64fb9711656e5466a994c1ae7358d2075483ff62"
+      }
+    },
+    {
+      "slug": "tabletop-miniature",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/tabletop-miniature",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/S026-tabletop-miniature",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 94,
+          "frames": 180,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "机・小キャラ・段差の跳躍",
+      "gap": "Blenderの実物照明・被写界深度・材料",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "deferred",
+        "reason": "Blender/Cycles and GPL source integration deferred"
+      }
+    },
+    {
+      "slug": "archival-pan-zoom",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/archival-pan-zoom",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/S027-archival",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 99,
+          "frames": 180,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "架空資料と連続パン・ズーム",
+      "gap": "実資料による検証、紙・写真粒状感、叙事",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/archival-pan-zoom/swatch.js",
+        "sourceBlob": "c2b1b9dd0c8d3cd97f4cc974199737170ac0b68b"
+      }
+    },
+    {
+      "slug": "visual-investigation",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/visual-investigation",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/S022-investigation",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 92,
+          "frames": 240,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "架空平面図・経路・番号",
+      "gap": "同期する時刻・出典・3D線画",
+      "priority": "P1",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/visual-investigation/swatch.js",
+        "sourceBlob": "9ec5f3a965bd433293d8f122b15147e65a1c5818"
+      }
+    },
+    {
+      "slug": "crt-terminal",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/crt-terminal",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/S006-crt-terminal",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 102,
+          "frames": 180,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "単色・走査線・逐字表示",
+      "gap": "残光・画面曲率・発光",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/crt-terminal/swatch.js",
+        "sourceBlob": "6abe0d09de69c7a00f8cf59caee0a0c5e2c7d5b2"
+      }
+    },
+    {
+      "slug": "fui-hud",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/fui-hud",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/S023-fui-hud",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 96,
+          "frames": 180,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "格子・フレーム読数・経路",
+      "gap": "読数・機構・信号の拡張と連動",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/fui-hud/swatch.js",
+        "sourceBlob": "1ab8302fbe6e7df6c2b91fd64c6e3568e8a44bff"
+      }
+    },
+    {
+      "slug": "pastel-ui",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/pastel-ui",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/S013-pastel-ui",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 109,
+          "frames": 180,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "淡色・角丸・カード移動",
+      "gap": "一貫した意味色、UI内部の操作・柔らかい材質",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/pastel-ui/swatch.js",
+        "sourceBlob": "e9cc045d5b40cb2645d29ba37ee752db6116de61"
+      }
+    },
+    {
+      "slug": "neon-step-print",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/neon-step-print",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/S032-neon-step",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 90,
+          "frames": 180,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "夜街・光帯・階段状移動",
+      "gap": "時間方向の残像合成と人物演技",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49103428895,
+        "sourcePath": "vendor/openvideo/styles/neon-step-print/swatch.js",
+        "sourceBlob": "d34cf9263f24858e4ec0062050781f0748247d27"
+      }
+    },
+    {
+      "slug": "scratched-type",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/scratched-type",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/S025-scratched-title",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 102,
+          "frames": 150,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "線傷と文字揺れ",
+      "gap": "文字骨格を刮く描画、粒状・音響",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/scratched-type/swatch.js",
+        "sourceBlob": "ab923736828c208c8af9b46c5a31b3f0fd9d1d18"
+      }
+    },
+    {
+      "slug": "symmetry-pastel",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/symmetry-pastel",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/S019-symmetry-pastel",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 112,
+          "frames": 180,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "左右対称・章題・幕",
+      "gap": "複数章の配色変化、甩鏡との接続",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/symmetry-pastel/swatch.js",
+        "sourceBlob": "0fe179230e90460ac16ca742bac5beae2157320a"
+      }
+    },
+    {
+      "slug": "synthwave-outrun",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/synthwave-outrun",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/S015-synthwave",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 118,
+          "frames": 180,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "縞夕日・透視格子風",
+      "gap": "動く格子、クローム文字、VHS・曲",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/synthwave-outrun/swatch.js",
+        "sourceBlob": "a9971f2a425cd4a2fec1295d624557db7580e2fd"
+      }
+    },
+    {
+      "slug": "bouncy-flat-2d",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/bouncy-flat-2d",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/S021-bouncy-flat",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 89,
+          "frames": 180,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "平面色、予備動作、伸縮・着地",
+      "gap": "キャラの感情・道具との連動・演技",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/bouncy-flat-2d/swatch.js",
+        "sourceBlob": "9e59ce64d20f96708cd8b572de80b72b53588e4a"
+      }
+    },
+    {
+      "slug": "pixel-16bit",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/pixel-16bit",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/S005-pixel-16bit",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 169,
+          "frames": 150,
+          "runId": 49079980344,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/S005-retro-game-jp",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 102,
+          "frames": 180,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "ドットキャラ・段階移動・UI",
+      "gap": "全画面の低解像度レンダー、色数制限、転換",
+      "priority": "P1",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49102443410,
+        "sourcePath": "vendor/openvideo/styles/pixel-16bit/swatch.js",
+        "sourceBlob": "136e7f61c935877322a0fbcca26c9e207d170fd2"
+      }
+    },
+    {
+      "slug": "dark-studio-3d",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/dark-studio-3d",
+      "status": "extension_required",
+      "confidence": "high",
+      "fixtures": [],
+      "implemented": "専用試作なし",
+      "gap": "実3D材質・反射・接触影・焦点。Blender等の別レンダー経路",
+      "priority": "P0",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "deferred",
+        "reason": "Blender/Cycles and GPL source integration deferred"
+      }
+    },
+    {
+      "slug": "deep-space-explainer",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/deep-space-explainer",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/S031-deep-space",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 85,
+          "frames": 180,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "意味色・星空・光と観測の概念図",
+      "gap": "物理モデル、連続視点、物理的な光線経路",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/deep-space-explainer/swatch.js",
+        "sourceBlob": "679e4420df3b7e5274a2107e33e8949427edf84f"
+      }
+    },
+    {
+      "slug": "monumental-scifi",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/monumental-scifi",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/S020-monumental-scifi",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 116,
+          "frames": 210,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "巨大構造・人との尺度差・光",
+      "gap": "奥行き霧・実照明・実3D",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/monumental-scifi/swatch.js",
+        "sourceBlob": "6c466ead898ba4fb89f50046b724ed8e58c47c24"
+      }
+    },
+    {
+      "slug": "product-keynote",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/product-keynote",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/S029-product-keynote",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 108,
+          "frames": 180,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "無地背景・製品風図形・タイトル",
+      "gap": "実製品素材・光沢・被写界深度",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/product-keynote/swatch.js",
+        "sourceBlob": "5805af5f6176f5edf7143433daf747de0112b8fc"
+      }
+    },
+    {
+      "slug": "walk-in-world",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/walk-in-world",
+      "status": "extension_required",
+      "confidence": "high",
+      "fixtures": [],
+      "implemented": "専用試作なし",
+      "gap": "連続3D視点・同一投影・世界内の転換。シェーダ等の別経路",
+      "priority": "P0",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49106679101,
+        "sourcePath": "vendor/openvideo/styles/walk-in-world/swatch.js",
+        "sourceBlob": "3fb25eaf0c1a9ffbf76fe328acbc9f4865ba9263"
+      }
+    },
+    {
+      "slug": "bubble-chart-story",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/bubble-chart-story",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/S024-bubble-chart",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 99,
+          "frames": 210,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "合成データのバブル・時間の逆行",
+      "gap": "実データ駆動・軸の定量整合・注釈",
+      "priority": "P1",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/bubble-chart-story/swatch.js",
+        "sourceBlob": "94d81d4c7c3f7078374954559dbfade6153b19ff"
+      }
+    },
+    {
+      "slug": "clockwork-map",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/clockwork-map",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/S034-clockwork",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 99,
+          "frames": 180,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "歯車・古地図・描線",
+      "gap": "組み上げ機構と機械の連動・立体地図",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49105602258,
+        "sourcePath": "vendor/openvideo/styles/clockwork-map/swatch.js",
+        "sourceBlob": "925447fd6db6292cdc7f6e4219762c79baeb9b7a"
+      }
+    },
+    {
+      "slug": "editorial-data",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/editorial-data",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/S004-editorial-data",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 164,
+          "frames": 180,
+          "runId": 49079980344,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/S001-security-editorial",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 87,
+          "frames": 180,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "結論型見出し、合成件数グラフ、強調色",
+      "gap": "実測データ・編集レビュー",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49106679101,
+        "sourcePath": "vendor/openvideo/styles/editorial-data/swatch.js",
+        "sourceBlob": "bcb8fc6c39758dc0024f579128489ca1cb38b3f7"
+      }
+    },
+    {
+      "slug": "isotype",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/isotype",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/S011-isotype",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 101,
+          "frames": 180,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "固定数量とアイコン・順次表示",
+      "gap": "別の数量・比較条件・凡例の検証",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49106679101,
+        "sourcePath": "vendor/openvideo/styles/isotype/swatch.js",
+        "sourceBlob": "5f4bbb54473d3ef3a74407768c219ec55dae4038"
+      }
+    },
+    {
+      "slug": "map-explainer",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/map-explainer",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/S028-map-explainer",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 102,
+          "frames": 240,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "架空地形と経路描画・番号",
+      "gap": "標高・縮尺・地形データ・地形照明",
+      "priority": "P1",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49106679101,
+        "sourcePath": "vendor/openvideo/styles/map-explainer/swatch.js",
+        "sourceBlob": "361a5aa3b306b8c25284f70074d996228fbfdf10"
+      }
+    },
+    {
+      "slug": "brutalist-meme",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/brutalist-meme",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/S014-brutalist-meme",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 114,
+          "frames": 150,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "巨大字・裸グリッド・硬いカット",
+      "gap": "素材文脈・音楽全体との同期",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "deferred",
+        "reason": "Original gallery-crop.jpg binary dependency not imported"
+      }
+    },
+    {
+      "slug": "swiss-grid-type",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/swiss-grid-type",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/S008-swiss-grid",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 113,
+          "frames": 180,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "グリッド・赤黒白・段階文字",
+      "gap": "組版精度・書体・文字の動的関係",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49106679101,
+        "sourcePath": "vendor/openvideo/styles/swiss-grid-type/swatch.js",
+        "sourceBlob": "b834ed76028c457acf1e5f9fd4ff3a3db7984e20"
+      }
+    },
+    {
+      "slug": "y2k-chrome",
+      "source": "https://github.com/ZLHad/OpenVideoHarness/tree/main/styles/y2k-chrome",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/S035-y2k-chrome",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 103,
+          "frames": 150,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "酸性黄・金属風円・伸縮",
+      "gap": "反射・液体変形・実質感",
+      "priority": "P2",
+      "visualComparison": "not_performed",
+      "nativeIntegration": {
+        "status": "render_pass",
+        "runId": 49106679101,
+        "sourcePath": "vendor/openvideo/styles/y2k-chrome/swatch.js",
+        "sourceBlob": "8084eab346298b9ea9bf3841f34cfb1128d8e478"
+      }
+    }
+  ],
+  "originalExtras": [
+    {
+      "id": "jp001/S002-documentary-clean",
+      "source": "scripts/ascension_jp001.mjs",
+      "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+      "line": 91,
+      "frames": 180,
+      "runId": 49081546663,
+      "render": "pass"
+    },
+    {
+      "id": "jp001/S004-horror-lowkey",
+      "source": "scripts/ascension_jp001.mjs",
+      "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+      "line": 99,
+      "frames": 180,
+      "runId": 49081546663,
+      "render": "pass"
+    }
+  ],
+  "nativeIntegration": {
+    "statusIndex": "research/ascension/openvideo-status.v1.json",
+    "integrated": 39,
+    "renderPass": 39,
+    "deferred": 4,
+    "notes": "Approximation status is historical and independent of native original-source render support."
+  }
+}

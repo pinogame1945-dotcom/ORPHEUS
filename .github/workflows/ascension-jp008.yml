@@ -1,0 +1,87 @@
+name: ASCENSION Japanese production 008
+on:
+  push:
+    branches: [research/ascension-phase2]
+    paths:
+      - '.github/workflows/ascension-jp008.yml'
+      - 'scripts/ascension_jp008.mjs'
+      - 'scripts/ascension_pictograms.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ascension-jp008-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reels:
+    if: github.ref == 'refs/heads/research/ascension-phase2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Japanese fonts and media dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 libasound2t64
+          python3 scripts/install_caption_font.py keifont roundedBlack
+          fc-match 'Noto Sans CJK JP'
+      - name: Existing regression tests
+        run: npm test
+      - run: node scripts/ascension_jp008.mjs
+      - name: Render Japanese and art reels
+        run: |
+          set -uo pipefail
+          failed=0
+          for id in A098-aurora-bloom A099-avatar-bracket A100-beat-theme A101-soft-word-reveal A102-brand-ink A103-data-landscape A104-doc-park A105-glass-input A106-lead-word A107-neon-marquee S036-era-media S037-watercolor-field S038-mineral-mural S039-festive-print S040-lacquer-screen; do
+            npx --no-install remotion render src/stage.jsx ORPHEUSStage "out/ascension-jp-008/$id.mp4" --props="out/ascension-jp-008/$id.json" --scale=0.5 --concurrency=2 --codec=h264 --crf=20 --overwrite || failed=1
+          done
+          exit "$failed"
+      - name: Check video and combine by category
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          p=Path('out/ascension-jp-008')
+          report=json.loads((p/'report.json').read_text())
+          assert len(report)==15
+          results=[]
+          norm=p/'normalized';norm.mkdir(exist_ok=True)
+          for item in report:
+              id=item['id'];f=p/(id+'.mp4')
+              meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(f)]))
+              v=next(s for s in meta['streams'] if s['codec_type']=='video')
+              assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_read_frames']))==(960,540,'30/1',item['frames']),item
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(f),'-f','null','-'],check=True)
+              a=any(s['codec_type']=='audio' for s in meta['streams'])
+              if item['audio']: assert a,item
+              cmd=['ffmpeg','-v','error','-y','-i',str(f)]
+              cmd+=['-map','0:v:0','-map','0:a:0'] if a else ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0']
+              cmd+=['-c:v','copy','-af','apad','-ar','48000','-ac','2','-c:a','aac','-t',str(item['frames']/30),str(norm/(id+'.mp4'))]
+              subprocess.run(cmd,check=True)
+              results.append({'id':id,'frames':item['frames'],'decode':'PASS','audio':a})
+          for prefix,name in [('A','JAPANESE-REEL-008'),('S','STYLE-REEL-008')]:
+              selected=[x for x in report if x['id'].startswith(prefix)]
+              assert len(selected)==(10 if prefix=='A' else 5)
+              l=norm/(prefix+'.txt');l.write_text(''.join("file '"+x['id']+".mp4'\n" for x in selected))
+              dest=p/(name+'.mp4')
+              subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(l),'-c','copy',str(dest)],check=True)
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+          (p/'render-verification.json').write_text(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ascension-japanese-style-008
+          path: |
+            out/ascension-jp-008/*.mp4
+            out/ascension-jp-008/report.json
+            out/ascension-jp-008/render-verification.json
+          if-no-files-found: warn
+          retention-days: 14

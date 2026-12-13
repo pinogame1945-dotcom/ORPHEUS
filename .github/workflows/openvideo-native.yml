@@ -1,0 +1,82 @@
+name: OpenVideo internal integration proof
+on:
+  push:
+    branches: [feature/openvideo-native]
+    paths:
+      - '.github/workflows/openvideo-native.yml'
+      - 'vendor/openvideo/**'
+      - 'src/openvideo.jsx'
+      - 'scripts/openvideo_proof.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: openvideo-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  proof:
+    if: github.ref == 'refs/heads/feature/openvideo-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify vendored source blobs
+        run: |
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const m=JSON.parse(fs.readFileSync('vendor/openvideo/UPSTREAM.json','utf8'));
+          for(const [path,sha] of Object.entries(m.blobs)){
+            const got=execFileSync('git',['hash-object','vendor/openvideo/'+path],{encoding:'utf8'}).trim();
+            if(got!==sha)throw Error(path+' '+got+' != '+sha);
+          }
+          console.log('All '+Object.keys(m.blobs).length+' source blobs match pinned upstream.');
+          JS
+      - name: Install fonts and media dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk fonts-liberation libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 libasound2t64
+      - run: npm test
+      - name: Render actual upstream watercolor source
+        run: |
+          mkdir -p public/openvideo-proof out/openvideo-proof
+          npx --no-install remotion render src/openvideo.jsx OpenVideoWatercolor public/openvideo-proof/watercolor.mp4 --concurrency=1 --codec=h264 --crf=18 --overwrite
+          cp public/openvideo-proof/watercolor.mp4 out/openvideo-proof/ORIGINAL-WATERCOLOR.mp4
+      - name: Composite through existing ORPHEUS stage
+        run: |
+          node scripts/openvideo_proof.mjs
+          npx --no-install remotion render src/stage.jsx ORPHEUSStage out/openvideo-proof/COMPOSITE.mp4 --props=out/openvideo-proof/stage.json --concurrency=2 --codec=h264 --crf=20 --overwrite
+      - name: Verify both outputs
+        run: |
+          python3 - <<'PY'
+          import subprocess,json
+          from pathlib import Path
+          p=Path('out/openvideo-proof')
+          results=[]
+          for n in ['ORIGINAL-WATERCOLOR','COMPOSITE']:
+              f=p/(n+'.mp4')
+              m=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(f)]))
+              v=next(s for s in m['streams'] if s['codec_type']=='video')
+              assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_read_frames']))==(1920,1080,'30/1',150),v
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(f),'-f','null','-'],check=True)
+              checks=subprocess.check_output(['ffmpeg','-v','error','-i',str(f),'-map','0:v','-f','framemd5','-']).decode()
+              unique=len(set(line.rsplit(',',1)[-1].strip() for line in checks.splitlines() if not line.startswith('#')))
+              assert unique>20,(n,unique)
+              results.append({'name':n,'frames':150,'uniqueFrameHashes':unique,'decode':'PASS'})
+              subprocess.run(['ffmpeg','-v','error','-y','-ss','2.5','-i',str(f),'-frames:v','1',str(p/(n+'.png'))],check=True)
+          (p/'verification.json').write_text(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openvideo-native-proof
+          path: out/openvideo-proof/
+          if-no-files-found: warn
+          retention-days: 14

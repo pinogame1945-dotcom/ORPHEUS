@@ -4,7 +4,11 @@ AIと人間が脚本・演出を設計し、登録済みの素材を組み合わ
 
 ## ASCENSION — 映像演出研究
 
-[制作・独立レビュー入口](docs/ASCENSION.md) / [全104試作の索引](research/ascension/fixture-index.v1.json) / [再利用可能なFLOW部品](research/ascension/flow-templates.v0.1.json)。演出78試作、美術25試作、SF短編1本、音声付きパイロット2版、独自SVG48素材。試作には同一技法の別版を含む。既存のエンジン機能と固定試作・未実装の汎用化を区別する。最新の検証状況は索引・Actionsを参照。
+[制作・独立レビュー入口](docs/ASCENSION.md) / [全166試作の索引](research/ascension/fixture-index.v1.json) / [再利用可能なFLOW部品](research/ascension/flow-templates.v0.1.json)。演出117試作、美術45試作、短編4本、音声付きパイロット2版、独自SVG48素材。試作には同一技法の別版を含む。既存のエンジン機能と固定試作・未実装の汎用化を区別する。最新の検証状況は索引・Actionsを参照。
+
+## OpenVideo — 内蔵美術レンダラー
+
+[利用ガイド・39スタイル一覧](docs/OPENVIDEO.md) / [検証台帳](research/ascension/openvideo-status.v1.json)。原典のCanvas 2D・WebGL描画コードをMITライセンス付きで内蔵し、39/43スタイルの映像生成をCI検証済み。`node scripts/render_openvideo.mjs watercolor-pastoral` で素材生成、既存stageへ取り込む。残4件は保留。旧S系試作とは別集計。原典音響・日本語化・任意脚本の自動適用は未完。
 
 ## 現在の機能
 
