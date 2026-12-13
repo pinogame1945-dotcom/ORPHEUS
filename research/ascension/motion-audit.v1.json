@@ -1,0 +1,2764 @@
+{
+  "version": 1,
+  "asOf": "2026-12-13",
+  "scope": "Video Shotcraft 124 source cards; ORPHEUS 107 motion fixtures through JP007",
+  "sourceCatalog": {
+    "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/gallery/api/library.json",
+    "blob": "16aeea65f9708c1d12835b7f3a6f206ac89555d1"
+  },
+  "method": "Source card catalog and actual fixture declarations, selected fixture bodies and existing research notes. Conservative preliminary coverage; no complete claim without full visual/semantic comparison. Each source card counts once even if multiple variants. A mapped card means at least one dedicated approximation, not every sub-technique. Missing means no dedicated mapped fixture; related primitives may exist. Extension_required means core needs new capabilities for high fidelity, not proof of impossibility via external footage. Source card summaries are checked, individual original docs not all reread this turn.",
+  "counts": {
+    "complete": 0,
+    "approximate": 90,
+    "not_started": 24,
+    "extension_required": 10
+  },
+  "coverage": {
+    "mapped": 90,
+    "total": 124,
+    "percent": 72.58064516129032,
+    "motionFixtures": 107,
+    "mappedFixtures": 107,
+    "unmappedFixtures": 0
+  },
+  "categories": {
+    "effects": {
+      "total": 15,
+      "approximate": 12,
+      "not_started": 3,
+      "extension_required": 0,
+      "complete": 0
+    },
+    "interaction": {
+      "total": 11,
+      "approximate": 9,
+      "not_started": 2,
+      "extension_required": 0,
+      "complete": 0
+    },
+    "ui-entrance": {
+      "total": 21,
+      "approximate": 15,
+      "not_started": 4,
+      "extension_required": 2,
+      "complete": 0
+    },
+    "camera": {
+      "total": 10,
+      "approximate": 6,
+      "not_started": 0,
+      "extension_required": 4,
+      "complete": 0
+    },
+    "rhythm": {
+      "total": 8,
+      "approximate": 6,
+      "not_started": 2,
+      "extension_required": 0,
+      "complete": 0
+    },
+    "data": {
+      "total": 5,
+      "approximate": 4,
+      "not_started": 1,
+      "extension_required": 0,
+      "complete": 0
+    },
+    "typography": {
+      "total": 22,
+      "approximate": 17,
+      "not_started": 5,
+      "extension_required": 0,
+      "complete": 0
+    },
+    "transition": {
+      "total": 15,
+      "approximate": 11,
+      "not_started": 1,
+      "extension_required": 3,
+      "complete": 0
+    },
+    "opening": {
+      "total": 11,
+      "approximate": 8,
+      "not_started": 2,
+      "extension_required": 1,
+      "complete": 0
+    },
+    "outro": {
+      "total": 6,
+      "approximate": 2,
+      "not_started": 4,
+      "extension_required": 0,
+      "complete": 0
+    }
+  },
+  "entries": [
+    {
+      "slug": "assemble-then-type-flyin",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/assemble-then-type-flyin.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/assemble-then-type-flyin.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A078-assemble-type",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 47,
+          "frames": 168,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "骨格と文字の段階構築",
+      "gap": "真の3D文字飛来、速度ブラー",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "aurora-bloom-bg-flip",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/aurora-bloom-bg-flip.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/aurora-bloom-bg-flip.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "柔光ブロブ、暗転、文章切替の同期",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "autolayout-gap-dial",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/autolayout-gap-dial.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/autolayout-gap-dial.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A040-gap-dial",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 52,
+          "frames": 150,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "間隔の段階変化",
+      "gap": "実UIの再レイアウト",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "avatar-bracket-carousel",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/avatar-bracket-carousel.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/avatar-bracket-carousel.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "固定照準内のアバター交代・距離依存の姿勢",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "basic-3d-scene",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/basic-3d-scene.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/basic-3d-scene.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "3Dワールドとカメラ姿勢の逆変換",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "beat-cut-moves",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/beat-cut-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/beat-cut-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "proof/beat-cut",
+          "source": "scripts/ascension_proof.mjs",
+          "blob": "34ef1198e5a3b17c1ec71661d19e08b2268308fe",
+          "line": 60,
+          "frames": 140,
+          "runId": 49077736313,
+          "render": "pass"
+        }
+      ],
+      "implemented": "カットと効果音の同期",
+      "gap": "原典との映像・拍比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "beat-step-list-theme-cycle",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/beat-step-list-theme-cycle.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/beat-step-list-theme-cycle.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "固定スロット、リスト、背景色の同拍連動",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "before-after-slider-scrub",
+      "category": "data",
+      "sourcePath": "references/shots/data/before-after-slider-scrub.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/data/before-after-slider-scrub.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp001/J007-comparison",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 60,
+          "frames": 150,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "図形による境界移動",
+      "gap": "任意画像・動画への動的マスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "bezier-source-converge-merge",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/bezier-source-converge-merge.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/bezier-source-converge-merge.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "proof/bezier-converge",
+          "source": "scripts/ascension_proof.mjs",
+          "blob": "34ef1198e5a3b17c1ec71661d19e08b2268308fe",
+          "line": 36,
+          "frames": 168,
+          "runId": 49077736313,
+          "render": "pass"
+        }
+      ],
+      "implemented": "曲線経路の集合",
+      "gap": "原典との動き比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "blur-slide",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/blur-slide.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/blur-slide.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "単語単位の移動・透過・動的ブラー",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "bottom-push-stack-wipe",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/bottom-push-stack-wipe.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/bottom-push-stack-wipe.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A021-bottom-push",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 41,
+          "frames": 170,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "下からの押し出し",
+      "gap": "素材差替え・カット境界検証",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "brace-expand",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/brace-expand.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/brace-expand.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A048-brace-expand",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 39,
+          "frames": 120,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "文字と括弧の展開",
+      "gap": "連続クリップ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "brand-frame-snap",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/brand-frame-snap.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/brand-frame-snap.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A022-brand-frame",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 46,
+          "frames": 140,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "フレームの急速形成",
+      "gap": "原典の質感・音響",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "brand-ink-open",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/brand-ink-open.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/brand-ink-open.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "十字線描画、字標圧印、逐字副題",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "canvas-materialize-moves",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/canvas-materialize-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/canvas-materialize-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A023-diagram-cascade",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 50,
+          "frames": 180,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "diagram-cascade（階層図生成）",
+      "gap": "panel-to-canvas：表の行をカードへ変形",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "card-flip-reveal",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/card-flip-reveal.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/card-flip-reveal.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A025-card-flip",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 65,
+          "frames": 150,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "横幅縮小による反転",
+      "gap": "3D回転と裏面",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "card-flock-tumble",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/card-flock-tumble.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/card-flock-tumble.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "3Dカード群、連続軌道・煙リング",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "card-stack",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/card-stack.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/card-stack.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "proof/card-stack",
+          "source": "scripts/ascension_proof.mjs",
+          "blob": "34ef1198e5a3b17c1ec71661d19e08b2268308fe",
+          "line": 25,
+          "frames": 150,
+          "runId": 49077736313,
+          "render": "pass"
+        }
+      ],
+      "implemented": "カードの積層",
+      "gap": "原典との映像比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "carousel-3d",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/carousel-3d.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/carousel-3d.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "環状公転、前後遮蔽、正立面",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "chart-live-moves",
+      "category": "data",
+      "sourcePath": "references/shots/data/chart-live-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/data/chart-live-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A009-unit-dot-swarm",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 71,
+          "frames": 180,
+          "runId": 49079281755,
+          "render": "pass"
+        },
+        {
+          "id": "jp002/A047-oscilloscope",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 91,
+          "frames": 168,
+          "runId": 49082516440,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J008-unit-dots",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 74,
+          "frames": 150,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "点群再編、示波流線",
+      "gap": "axis-rescale-shock：軸再スケール、実データ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "chip-grid-single-select-blackout",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/chip-grid-single-select-blackout.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/chip-grid-single-select-blackout.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A024-chip-select",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 56,
+          "frames": 165,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "選択項目以外の暗転",
+      "gap": "選択の文脈と視覚比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "circle-match-iris",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/circle-match-iris.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/circle-match-iris.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A054-circle-match",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 76,
+          "frames": 165,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "円の拡張による切替",
+      "gap": "動的アイリスマスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "cloner-depth-echo",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/cloner-depth-echo.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/cloner-depth-echo.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A014-cloner-depth",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 38,
+          "frames": 138,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "複製カードの奥行き風移動",
+      "gap": "真の3D・遮蔽",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "collab-cursor-moves",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/collab-cursor-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/collab-cursor-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A053-collab-cursors",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 70,
+          "frames": 156,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "複数カーソルの移動",
+      "gap": "タイピングと群演の完全同期",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "countdown-arc-scatter",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/countdown-arc-scatter.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/countdown-arc-scatter.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A057-countdown-arc",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 89,
+          "frames": 150,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "カウントと弧の展開",
+      "gap": "文字の連続マスク・原典比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "crane-rise-reveal",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/crane-rise-reveal.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/crane-rise-reveal.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A079-crane-rise",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 53,
+          "frames": 165,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "単一行から全体へのカメラ",
+      "gap": "各行の見切れ連動・実3D",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "crash-zoom-punch",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/crash-zoom-punch.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/crash-zoom-punch.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "proof/crash-rebound",
+          "source": "scripts/ascension_proof.mjs",
+          "blob": "34ef1198e5a3b17c1ec71661d19e08b2268308fe",
+          "line": 47,
+          "frames": 132,
+          "runId": 49077736313,
+          "render": "pass"
+        },
+        {
+          "id": "proof/crash-impact",
+          "source": "scripts/ascension_proof.mjs",
+          "blob": "34ef1198e5a3b17c1ec71661d19e08b2268308fe",
+          "line": 47,
+          "frames": 126,
+          "runId": 49077736313,
+          "render": "pass"
+        }
+      ],
+      "implemented": "リバウンド／衝撃の急速ズーム",
+      "gap": "モーションブラー、視覚比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "cursor-flyover",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/cursor-flyover.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/cursor-flyover.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A075-cursor-flyover",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 76,
+          "frames": 240,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "カード巡回とカーソル",
+      "gap": "原典カメラの軌道比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "dataviz-landscape-open",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/dataviz-landscape-open.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/dataviz-landscape-open.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "流線の地景、識別ラベル、連続カメラ",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "deck-deal-flyin",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/deck-deal-flyin.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/deck-deal-flyin.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A058-deck-deal",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 93,
+          "frames": 150,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "カードの順次飛来",
+      "gap": "3D姿勢・影の調整",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "depth-layer-moves",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/depth-layer-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/depth-layer-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "proof/multiplane",
+          "source": "scripts/ascension_proof.mjs",
+          "blob": "34ef1198e5a3b17c1ec71661d19e08b2268308fe",
+          "line": 53,
+          "frames": 165,
+          "runId": 49077736313,
+          "render": "pass"
+        }
+      ],
+      "implemented": "多層視差",
+      "gap": "奥行き・素材差替え検証",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "doc-park-left-pill-deal",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/doc-park-left-pill-deal.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/doc-park-left-pill-deal.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "文書左寄せ、右側のピル、字幕連動",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "document-typewriter-reveal",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/document-typewriter-reveal.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/document-typewriter-reveal.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A080-document-write",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 57,
+          "frames": 150,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "逐字文書と履歴",
+      "gap": "単一カーソル、実文字幅、マスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "draw-svg-trace",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/draw-svg-trace.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/draw-svg-trace.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A019-svg-trace",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 139,
+          "frames": 132,
+          "runId": 49079281755,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J009-trace",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 77,
+          "frames": 132,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "パスの逐次描画",
+      "gap": "任意SVG曲線・筆圧",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "element-body-moves",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/element-body-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/element-body-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A031-contact-shadow",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 102,
+          "frames": 150,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "浮上と接触影",
+      "gap": "実照明とソフトシャドウ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "flying-words",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/flying-words.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/flying-words.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A049-flying-words",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 46,
+          "frames": 180,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "飛ぶ単語の配置",
+      "gap": "完全ループ・深度",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "fracture",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/fracture.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/fracture.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/A063-fracture",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 72,
+          "frames": 156,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "25個の図形破片",
+      "gap": "実画像の分割・動的マスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "fui-hud-moves",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/fui-hud-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/fui-hud-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A029-reticle-lock",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 91,
+          "frames": 90,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "四隅の照準",
+      "gap": "実対象との接続・音響",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "gauge-readout-moves",
+      "category": "data",
+      "sourcePath": "references/shots/data/gauge-readout-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/data/gauge-readout-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A026-gauge-selftest",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 71,
+          "frames": 140,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "needle-sweep-selftest",
+      "gap": "tape-scroll-fixed-pointer：定針・流れる目盛",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "glass-pill-dictation-typing",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/glass-pill-dictation-typing.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/glass-pill-dictation-typing.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "固定入力欄、光退色、逐字表示",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "glitch-cycle",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/glitch-cycle.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/glitch-cycle.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A030-glitch-cycle",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 98,
+          "frames": 168,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "グリッチ風切替",
+      "gap": "実画像変位・原典比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "glow-flyline-moves",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/glow-flyline-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/glow-flyline-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A046-flyline",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 86,
+          "frames": 140,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "flyline-arc：経路の光",
+      "gap": "glow-orb-ambient、orb-flyline-relay",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "gradient-transition",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/gradient-transition.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/gradient-transition.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/A092-color-atmosphere",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 63,
+          "frames": 200,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "多層円の移動・色彩変化",
+      "gap": "線形／放射／円錐グラデーション補間",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "gradient-word-sweep",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/gradient-word-sweep.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/gradient-word-sweep.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A081-gradient-charge",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 63,
+          "frames": 105,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "逐字の彩色と光線",
+      "gap": "連続マスク・グロー",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "grain-dissolve",
+      "category": "outro",
+      "sourcePath": "references/shots/outro/grain-dissolve.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/outro/grain-dissolve.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/A093-grain-dissolve",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 67,
+          "frames": 120,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "粒子拡散・収束",
+      "gap": "文字画素のノイズ変位",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "graze-face-tour",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/graze-face-tour.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/graze-face-tour.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "3D面上の低空カメラと文字落下",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "hashtag-to-pill-materialize",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/hashtag-to-pill-materialize.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/hashtag-to-pill-materialize.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A043-tag-materialize",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 71,
+          "frames": 120,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "タグのカプセル化",
+      "gap": "実文字幅連動",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "icon-field-colorize",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/icon-field-colorize.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/icon-field-colorize.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A008-icon-field-colorize",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 57,
+          "frames": 170,
+          "runId": 49079281755,
+          "render": "pass"
+        }
+      ],
+      "implemented": "アイコン群の配色",
+      "gap": "素材差替えと意味色",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "icon-performance-moves",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/icon-performance-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/icon-performance-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A027-attention-bounce",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 78,
+          "frames": 156,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "attention-bounce",
+      "gap": "カメラ・影の厳密な同期",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "impact-feedback",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/impact-feedback.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/impact-feedback.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/A015-anime-impact",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 45,
+          "frames": 120,
+          "runId": 49085603370,
+          "render": "pass"
+        },
+        {
+          "id": "jp004/A060-hit-counter",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 57,
+          "frames": 145,
+          "runId": 49085603370,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J010-comic-impact",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 80,
+          "frames": 120,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "反転色・連続ヒット・漫画衝撃",
+      "gap": "画面フィルタ、原典のヒット停止",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "integration-hub-map",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/integration-hub-map.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/integration-hub-map.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A059-integration-hub",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 97,
+          "frames": 150,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "中心と周辺カードの接続",
+      "gap": "3D反転・実データ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "lead-word-zoom-assemble",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/lead-word-zoom-assemble.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/lead-word-zoom-assemble.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "先頭語の拡大・基線固定・語の組立",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "letterspace-materialize",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/letterspace-materialize.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/letterspace-materialize.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A082-letterspace-draw",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 67,
+          "frames": 120,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "単線字形の同時描画",
+      "gap": "任意文字骨格抽出",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "light-play-moves",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/light-play-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/light-play-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/A065-spotlight-title",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 83,
+          "frames": 170,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "spotlight-sweep：文字の点灯",
+      "gap": "sheen：表面を走る光沢",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "line-carry-transition",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/line-carry-transition.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/line-carry-transition.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A007-line-carry",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 42,
+          "frames": 190,
+          "runId": 49079281755,
+          "render": "pass"
+        }
+      ],
+      "implemented": "線を引き継ぐ転換",
+      "gap": "別場面での再利用",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "list-reveal",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/list-reveal.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/list-reveal.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A013-list-reveal",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 109,
+          "frames": 120,
+          "runId": 49079281755,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J002-list",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 39,
+          "frames": 150,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "リスト段階出現",
+      "gap": "任意項目・尺への適応",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "list-stack-press",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/list-stack-press.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/list-stack-press.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A028-list-stack-press",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 85,
+          "frames": 100,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "積み上げと圧縮",
+      "gap": "実テキスト寸法",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "logo-shrink-wordmark-lockup",
+      "category": "outro",
+      "sourcePath": "references/shots/outro/logo-shrink-wordmark-lockup.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/outro/logo-shrink-wordmark-lockup.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A073-logo-lockup",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 67,
+          "frames": 132,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "記号の収束と文字組み",
+      "gap": "ロゴ素材差替え",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "magician-card-flourish",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/magician-card-flourish.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/magician-card-flourish.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/A096-magician-card",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 78,
+          "frames": 156,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "光からカード回転飛来",
+      "gap": "3D回転・光沢",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "marker-underline-title",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/marker-underline-title.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/marker-underline-title.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A006-marker-underline",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 30,
+          "frames": 72,
+          "runId": 49079281755,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J001-marker",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 36,
+          "frames": 90,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "マーカー下線",
+      "gap": "文字幅連動・質感",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "mosaic-reframe",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/mosaic-reframe.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/mosaic-reframe.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A032-mosaic-reframe",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 107,
+          "frames": 214,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "分割画面の再配置",
+      "gap": "実映像のマスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "neon-frame-forerun",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/neon-frame-forerun.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/neon-frame-forerun.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A083-neon-frame",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 72,
+          "frames": 140,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "両方向の枠描画と内容入場",
+      "gap": "3D落下・照明",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "neon-frame-orbit-drop",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/neon-frame-orbit-drop.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/neon-frame-orbit-drop.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "枠描画・カメラ周回・同時3D落下",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "neon-triple-marquee",
+      "category": "outro",
+      "sourcePath": "references/shots/outro/neon-triple-marquee.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/outro/neon-triple-marquee.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "三行反向ループ・順次点灯",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "orbit-ring-title-open",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/orbit-ring-title-open.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/orbit-ring-title-open.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A042-orbit-ring",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 65,
+          "frames": 150,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "円軌道と題字",
+      "gap": "可変Z順・奥行き",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "outline-word-fill",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/outline-word-fill.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/outline-word-fill.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "輪郭文字から塗り文字への切替",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "outro-group-photo-launch",
+      "category": "outro",
+      "sourcePath": "references/shots/outro/outro-group-photo-launch.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/outro/outro-group-photo-launch.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "素材群の集合・字標・カメラ",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "overhead-camera-moves",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/overhead-camera-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/overhead-camera-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A084-tabletop-tilt",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 78,
+          "frames": 120,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "tilt-revealの縦圧縮近似",
+      "gap": "overhead-tabletop-drop、真の俯仰投影",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "page-turn-transitions",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/page-turn-transitions.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/page-turn-transitions.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A041-barn-door",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 60,
+          "frames": 150,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "barn-doorの図形近似",
+      "gap": "原典全形式・折面投影",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "page-waterfall-wall",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/page-waterfall-wall.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/page-waterfall-wall.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A085-waterfall-wall",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 82,
+          "frames": 180,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "3列差速移動",
+      "gap": "無限ループ、3D、実画面素材",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "panel-grid-moves",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/panel-grid-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/panel-grid-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A016-comic-panels",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 45,
+          "frames": 156,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "漫画3コマ",
+      "gap": "斜めマスク・異なる机位・全画面化",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "paper-title-card",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/paper-title-card.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/paper-title-card.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A033-paper-title",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 112,
+          "frames": 60,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "紙面の題字",
+      "gap": "紙の物性・原典比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "picker-carousel-feature-cycle",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/picker-carousel-feature-cycle.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/picker-carousel-feature-cycle.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "中央固定の選択枠、距離依存表現",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "pill-chip-slot-cycle-handled",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/pill-chip-slot-cycle-handled.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/pill-chip-slot-cycle-handled.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "文字実測でピル幅と前後の語が連動",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "pill-slot-cycle",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/pill-slot-cycle.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/pill-slot-cycle.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/A094-pill-slot",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 72,
+          "frames": 180,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "固定句と語句切替",
+      "gap": "動的クリップと実測幅",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "print-texture-transitions",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/print-texture-transitions.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/print-texture-transitions.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "ink-bleed-reveal：墨の浸透境界",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "product-card-progressive-assemble",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/product-card-progressive-assemble.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/product-card-progressive-assemble.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "商品欄を段階構築・価格訂正・強調",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "quad-split-parallel-scenes",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/quad-split-parallel-scenes.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/quad-split-parallel-scenes.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A056-quad-split",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 85,
+          "frames": 156,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "四分割・段階提示",
+      "gap": "各区画の独立シーン演技",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "radial-ripple-phone-chips",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/radial-ripple-phone-chips.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/radial-ripple-phone-chips.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A070-radial-phone",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 51,
+          "frames": 168,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "同心円、端末、チップ",
+      "gap": "画面スクロール・材質",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "radial-wave",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/radial-wave.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/radial-wave.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A012-radial-wave",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 101,
+          "frames": 114,
+          "runId": 49079281755,
+          "render": "pass"
+        }
+      ],
+      "implemented": "放射状の段階展開",
+      "gap": "原典比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "research-card-stack-scroll",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/research-card-stack-scroll.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/research-card-stack-scroll.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "論文カードの連続積層・奥行きブラー",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "rhythm-interrupt-moves",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/rhythm-interrupt-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/rhythm-interrupt-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A020-jump-cut",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 36,
+          "frames": 135,
+          "runId": 49079980344,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J003-jump-cut",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 42,
+          "frames": 135,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "段階的ジャンプカット",
+      "gap": "実映像での読みやすさ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "riso-print-hits",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/riso-print-hits.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/riso-print-hits.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/A066-riso-impact",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 87,
+          "frames": 120,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "版ずれ衝撃",
+      "gap": "乗算合成とインク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "row-embed",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/row-embed.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/row-embed.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A086-row-embed",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 86,
+          "frames": 120,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "行落下、接合線",
+      "gap": "3D傾き・実画面の切片",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "sakuga-timing-shift",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/sakuga-timing-shift.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/sakuga-timing-shift.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A017-sakuga-timing",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 116,
+          "frames": 150,
+          "runId": 49079281755,
+          "render": "pass"
+        }
+      ],
+      "implemented": "コマ間引きと速度切替",
+      "gap": "実アニメ作画との接続",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "scan-bracket-sweep",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/scan-bracket-sweep.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/scan-bracket-sweep.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "静止資料上の反復走査と照準",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "scanline-annotate-focus",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/scanline-annotate-focus.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/scanline-annotate-focus.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A011-scanline-annotate",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 87,
+          "frames": 150,
+          "runId": 49079281755,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J006-scan",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 55,
+          "frames": 150,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "走査と注釈",
+      "gap": "走査光と実素材の連動",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "scanline-assemble-flyin",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/scanline-assemble-flyin.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/scanline-assemble-flyin.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/A068-scanline-assemble",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 96,
+          "frames": 156,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "走査に連動した構築",
+      "gap": "完全な走査位置一致",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "scroll-brake-moves",
+      "category": "data",
+      "sourcePath": "references/shots/data/scroll-brake-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/data/scroll-brake-moves.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "長いスクロールの減速と照準ロック",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "segmented-thumb-hero",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/segmented-thumb-hero.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/segmented-thumb-hero.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A069-segmented-thumb",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 48,
+          "frames": 120,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "タブ切替とクリック",
+      "gap": "実UIの状態連動",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "shot-transitions",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/shot-transitions.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/shot-transitions.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A039-flash-cut",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 144,
+          "frames": 100,
+          "runId": 49079980344,
+          "render": "pass"
+        },
+        {
+          "id": "jp007/A088-whip-pan",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 48,
+          "frames": 150,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "flash-cut、whip-pan",
+      "gap": "mask-wipe：画面内窓への移行、実モーションブラー",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "slam-entrance-moves",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/slam-entrance-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/slam-entrance-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A036-score-slam",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 127,
+          "frames": 135,
+          "runId": 49079980344,
+          "render": "pass"
+        },
+        {
+          "id": "jp004/A061-perspective-snap",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 61,
+          "frames": 120,
+          "runId": 49085603370,
+          "render": "pass"
+        },
+        {
+          "id": "jp004/A062-impact-propagation",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 67,
+          "frames": 140,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "score-slam、perspective-snap、impact-burst",
+      "gap": "真の3D姿勢・動的ブラー",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "space-camera-moves",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/space-camera-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/space-camera-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp006/A087-exploded-view",
+          "source": "scripts/ascension_jp006.mjs",
+          "blob": "c577c2dc501f4edc7c8ee2af8c18e821f6e7f172",
+          "line": 89,
+          "frames": 170,
+          "runId": 49088106213,
+          "render": "pass"
+        }
+      ],
+      "implemented": "exploded-viewの2D近似",
+      "gap": "drone-dive-landing、実3D",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "speed-ramp-freeze",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/speed-ramp-freeze.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/speed-ramp-freeze.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/A064-speed-ramp-freeze",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 77,
+          "frames": 158,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "静止区間と再始動",
+      "gap": "動画自体の時間リマップ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "spotlight-hero-card",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/spotlight-hero-card.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/spotlight-hero-card.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A076-spotlight-card",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 81,
+          "frames": 172,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "カードと照明風円",
+      "gap": "実照明・影",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "spotlight-sweep-moves",
+      "category": "effects",
+      "sourcePath": "references/shots/effects/spotlight-sweep-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/spotlight-sweep-moves.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "3種類の移動光・局所点灯",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "steep-tilt-glide",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/steep-tilt-glide.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/steep-tilt-glide.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "大角度の3Dページ・文字落下・速度残像",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "stroke-segment-build",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/stroke-segment-build.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/stroke-segment-build.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A038-stroke-build",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 138,
+          "frames": 165,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "線分の構築",
+      "gap": "任意パス・原典比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "tear-streak-transitions",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/tear-streak-transitions.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/tear-streak-transitions.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp004/A067-tear-streak",
+          "source": "scripts/ascension_jp004.mjs",
+          "blob": "7beff65fdca3200a2d36e286c3eadffa37c149a7",
+          "line": 92,
+          "frames": 135,
+          "runId": 49085603370,
+          "render": "pass"
+        }
+      ],
+      "implemented": "横帯の破断風切替",
+      "gap": "実画面のスライス",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "tension-camera-moves",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/tension-camera-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/tension-camera-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A035-pull-back",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 121,
+          "frames": 165,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "pull-back：孤立の引き",
+      "gap": "bullet-time：停止中の周回",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "terminal-3d",
+      "category": "camera",
+      "sourcePath": "references/shots/camera/terminal-3d.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/terminal-3d.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "空間に配置した端末間を飛ぶカメラ",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "text-as-mask",
+      "category": "opening",
+      "sourcePath": "references/shots/opening/text-as-mask.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/text-as-mask.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "文字形状による映像クリップ・巨大ズーム",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "text-column-converge",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/text-column-converge.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/text-column-converge.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A050-text-converge",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 51,
+          "frames": 180,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "文字列の収束",
+      "gap": "文字実測とマスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "theme-switch-moves",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/theme-switch-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/theme-switch-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A072-theme-sweep",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 62,
+          "frames": 140,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "列単位のテーマ切替",
+      "gap": "palette-ripple、連続斜めマスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "timeline-travel",
+      "category": "data",
+      "sourcePath": "references/shots/data/timeline-travel.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/data/timeline-travel.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A037-timeline-travel",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 133,
+          "frames": 150,
+          "runId": 49079980344,
+          "render": "pass"
+        }
+      ],
+      "implemented": "時間軸に沿う移動",
+      "gap": "実日付・尺連動",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "title-demote-to-label",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/title-demote-to-label.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/title-demote-to-label.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel003/A034-title-demote",
+          "source": "scripts/ascension_reel003.mjs",
+          "blob": "7e1c9515897ff8426e51e8bdb567c49de55790f9",
+          "line": 116,
+          "frames": 112,
+          "runId": 49079980344,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J004-title-demote",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 45,
+          "frames": 125,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "見出しのラベル化",
+      "gap": "実文字レイアウト",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "trailer-grammar-moves",
+      "category": "rhythm",
+      "sourcePath": "references/shots/rhythm/trailer-grammar-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/trailer-grammar-moves.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "9f×3の前置速剪＋暗転の専用試作",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "transition-hidden-cut",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/transition-hidden-cut.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/transition-hidden-cut.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/A089-occlusion-cut",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 52,
+          "frames": 150,
+          "runId": 49088896106,
+          "render": "pass"
+        },
+        {
+          "id": "jp007/A090-versus-slam",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 55,
+          "frames": 140,
+          "runId": 49088896106,
+          "render": "pass"
+        },
+        {
+          "id": "jp007/A091-light-leak",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 59,
+          "frames": 150,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "遮蔽・対撞・漏光",
+      "gap": "実ブラー・ソフトエッジ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "transition-travel",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/transition-travel.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/transition-travel.md",
+      "status": "extension_required",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "文字内部を通る映像転換",
+      "priority": "P0-engine",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "type-and-filter",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/type-and-filter.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/type-and-filter.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A052-type-filter",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 62,
+          "frames": 156,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "入力と絞り込み",
+      "gap": "実検索状態と入力内容",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "type-assembly-moves",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/type-assembly-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/type-assembly-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A077-text-on-path",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 85,
+          "frames": 160,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "text-on-path",
+      "gap": "split-text-stagger、letterform-drift-assembly（専用検証）",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "type-entrance-moves",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/type-entrance-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/type-entrance-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/A097-letter-drop",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 82,
+          "frames": 150,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "文字落下・跳ね・整列",
+      "gap": "原典の重力感・着地比較",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "type-rhythm-sync",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/type-rhythm-sync.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/type-rhythm-sync.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp007/A095-beat-type",
+          "source": "scripts/ascension_jp007.mjs",
+          "blob": "de091682fa9d476539068afadfc55858679c3e96",
+          "line": 75,
+          "frames": 180,
+          "runId": 49088896106,
+          "render": "pass"
+        }
+      ],
+      "implemented": "font-weight-pumpの拡縮近似",
+      "gap": "karaoke-fill-sync、可変字重、音声単語時刻",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "typewriter-moves",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/typewriter-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/typewriter-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "reel002/A018-error-retype",
+          "source": "scripts/ascension_reel002.mjs",
+          "blob": "06bb6092f868bc2e1dd1b8f4f702add773ba9f7c",
+          "line": 127,
+          "frames": 160,
+          "runId": 49079281755,
+          "render": "pass"
+        },
+        {
+          "id": "jp001/J005-retype",
+          "source": "scripts/ascension_jp001.mjs",
+          "blob": "b7e4a0f2a0c519b72002fd03a82092c0ee70f3fd",
+          "line": 49,
+          "frames": 150,
+          "runId": 49081546663,
+          "render": "pass"
+        }
+      ],
+      "implemented": "誤入力→削除→再入力",
+      "gap": "実測文字幅",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "ui-strip-away-outro",
+      "category": "outro",
+      "sourcePath": "references/shots/outro/ui-strip-away-outro.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/outro/ui-strip-away-outro.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "周辺UIから中心ボタンへ収束・字標化",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "ui-to-brand-morph",
+      "category": "outro",
+      "sourcePath": "references/shots/outro/ui-to-brand-morph.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/outro/ui-to-brand-morph.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "図形反転、入力欄からロゴへの変形",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "value-stagger-gradient",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/value-stagger-gradient.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/value-stagger-gradient.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A044-value-stagger",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 77,
+          "frames": 150,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "値の段階表示",
+      "gap": "連続グラデーション",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "vertical-word-roll-blur-cycle",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/vertical-word-roll-blur-cycle.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/vertical-word-roll-blur-cycle.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A051-word-roll",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 57,
+          "frames": 150,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "縦方向の語句交代",
+      "gap": "動的ブラーとクリップ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "voice-waveform-live",
+      "category": "interaction",
+      "sourcePath": "references/shots/interaction/voice-waveform-live.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/voice-waveform-live.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A074-voice-waveform",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 72,
+          "frames": 172,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "合成音と共通包絡",
+      "gap": "実録音解析・波形同期",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "wall-reveal-moves",
+      "category": "ui-entrance",
+      "sourcePath": "references/shots/ui-entrance/wall-reveal-moves.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/wall-reveal-moves.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp002/A045-bento-light-up",
+          "source": "scripts/ascension_jp002.mjs",
+          "blob": "def1cd212a9cd9e83e0019249c76728f43f77a9f",
+          "line": 82,
+          "frames": 150,
+          "runId": 49082516440,
+          "render": "pass"
+        }
+      ],
+      "implemented": "bento逐格点灯",
+      "gap": "wireframe-draw-on",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "white-flash-logo-simplify-cut",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/white-flash-logo-simplify-cut.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/white-flash-logo-simplify-cut.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "金属風ロゴから平面版への白閃",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "wipe-transitions",
+      "category": "transition",
+      "sourcePath": "references/shots/transition/wipe-transitions.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/wipe-transitions.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp003/A055-blinds-slice",
+          "source": "scripts/ascension_jp003.mjs",
+          "blob": "fb0b73392fd2af3f6b15bce9841a2bcd92b08f3c",
+          "line": 81,
+          "frames": 132,
+          "runId": 49085161864,
+          "render": "pass"
+        }
+      ],
+      "implemented": "blinds-sliceの2D近似",
+      "gap": "原典全形式、真の折面・マスク",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "word-relay-filmstrip",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/word-relay-filmstrip.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/word-relay-filmstrip.md",
+      "status": "approximate",
+      "confidence": "medium",
+      "fixtures": [
+        {
+          "id": "jp005/A071-word-relay",
+          "source": "scripts/ascension_jp005.mjs",
+          "blob": "5ffb5c3800e77a4b190dd92a9d1245148dffb5a5",
+          "line": 56,
+          "frames": 180,
+          "runId": 49086952254,
+          "render": "pass"
+        }
+      ],
+      "implemented": "縦フィルムと語句の同期",
+      "gap": "実素材と連続ループ",
+      "priority": "P2",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "word-relay-geometry",
+      "category": "typography",
+      "sourcePath": "references/shots/typography/word-relay-geometry.md",
+      "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/word-relay-geometry.md",
+      "status": "not_started",
+      "confidence": "medium",
+      "fixtures": [],
+      "implemented": "専用試作未確認",
+      "gap": "3語それぞれの幾何演出を引き継ぐ",
+      "priority": "P0-fixture",
+      "visualComparison": "not_performed"
+    }
+  ],
+  "unmappedFixtures": []
+}
