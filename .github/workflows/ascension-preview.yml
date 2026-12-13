@@ -1,0 +1,78 @@
+name: ASCENSION research previews
+on:
+  push:
+    branches: [research/ascension-proof-v01]
+    paths:
+      - '.github/workflows/ascension-preview.yml'
+      - 'scripts/ascension_proof.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ascension-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    if: github.ref == 'refs/heads/research/ascension-proof-v01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci
+      - name: Install browser dependencies, fonts and media verification tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 libasound2t64
+      - name: Compile native fixtures
+        run: node scripts/ascension_proof.mjs
+      - name: Render six independent shots
+        shell: bash
+        run: |
+          set -uo pipefail
+          failed=0
+          for shot in card-stack bezier-converge crash-rebound crash-impact multiplane beat-cut; do
+            echo "::group::$shot"
+            if ! npx --no-install remotion render src/stage.jsx ORPHEUSStage "out/ascension/$shot.mp4" --props="out/ascension/$shot.json" --scale=0.5 --concurrency=2 --codec=h264 --crf=20 --overwrite; then
+              failed=1
+              echo "::error::Render failed for $shot"
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Verify each clip and build review reel
+        if: success()
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          p=Path('out/ascension')
+          report=json.loads((p/'report.json').read_text())
+          results=[]
+          for item in report:
+              f=p/(item['id']+'.mp4')
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(f)]))
+              v=next(s for s in probe['streams'] if s['codec_type']=='video')
+              assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_read_frames']))==(960,540,'30/1',item['frames']), (item,v)
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(f),'-f','null','-'],check=True)
+              results.append({'id':item['id'],'frames':int(v['nb_read_frames']),'width':v['width'],'height':v['height'],'audio_stream':any(s['codec_type']=='audio' for s in probe['streams']),'decode':'PASS'})
+          (p/'render-verification.json').write_text(json.dumps(results,indent=2))
+          (p/'concat.txt').write_text(''.join("file '"+x['id']+".mp4'\n" for x in report))
+          print(json.dumps(results,indent=2))
+          PY
+          ffmpeg -v error -y -f concat -safe 0 -i out/ascension/concat.txt -c copy out/ascension/ASCENSION-review.mp4
+      - name: Upload review videos and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ascension-preview
+          path: |
+            out/ascension/*.mp4
+            out/ascension/report.json
+            out/ascension/render-verification.json
+          if-no-files-found: warn
+          retention-days: 14
