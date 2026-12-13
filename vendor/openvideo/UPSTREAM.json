@@ -68,6 +68,8 @@
     "styles/fui-hud/swatch.js": "1ab8302fbe6e7df6c2b91fd64c6e3568e8a44bff",
     "styles/fui-hud/tokens.json": "4f9e17698eb119ac4fbf92c02b2a35a520404a6e",
     "styles/pastel-ui/swatch.js": "e9cc045d5b40cb2645d29ba37ee752db6116de61",
-    "styles/pastel-ui/tokens.json": "392a5c205f88e51581e0cd8b3c4fa34d95959655"
+    "styles/pastel-ui/tokens.json": "392a5c205f88e51581e0cd8b3c4fa34d95959655",
+    "styles/neon-step-print/swatch.js": "d34cf9263f24858e4ec0062050781f0748247d27",
+    "styles/neon-step-print/tokens.json": "65d761002c9bba517d6162d7ed9d3d36b77c6aac"
   }
 }
