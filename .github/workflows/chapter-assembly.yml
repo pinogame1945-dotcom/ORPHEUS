@@ -1,0 +1,44 @@
+name: ORPHEUS Chapter assembly
+on:
+  push:
+    branches: ['feature/chapter-assembly']
+  workflow_dispatch:
+    inputs:
+      chapters_json:
+        description: 'Ordered chapter artifact manifest JSON'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Test actual video assembly
+        run: |
+          ffmpeg -version
+          python3 -m unittest discover -s test -p 'test_assembly.py'
+      - name: Download chapter artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAPTERS_JSON: ${{ inputs.chapters_json }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            printf '%s' "$CHAPTERS_JSON" > /tmp/chapters.json
+          else
+            cp episodes/cyber-revolution-2026/assembly-artifacts.json /tmp/chapters.json
+          fi
+          python3 scripts/download_chapters.py /tmp/chapters.json
+      - name: Assemble
+        run: python3 scripts/assemble_chapters.py out/assembly-inputs/manifest.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ORPHEUS-assembled
+          path: out/assembly/
+          if-no-files-found: error
+          retention-days: 14

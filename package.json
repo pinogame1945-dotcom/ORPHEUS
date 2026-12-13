@@ -13,7 +13,8 @@
     "renderFinal": "node scripts/differential_preview.mjs --mode=final",
     "subtitles": "node scripts/export_subtitles.mjs",
     "review": "node scripts/review_video.mjs",
-    "pruneRenderCache": "node scripts/prune_render_cache.mjs"
+    "pruneRenderCache": "node scripts/prune_render_cache.mjs",
+    "assemble": "python3 scripts/assemble_chapters.py"
   },
   "dependencies": {
     "@remotion/cli": "4.0.549",
