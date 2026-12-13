@@ -77,6 +77,14 @@
     "styles/symmetry-pastel/tokens.json": "255b330ee463fe07249f3e905189365725d1bf9f",
     "styles/synthwave-outrun/swatch.js": "a9971f2a425cd4a2fec1295d624557db7580e2fd",
     "styles/synthwave-outrun/tokens.json": "d9572b42a775810821bbeb314e82b071956992ea",
-    "styles/synthwave-outrun/events.json": "bcb94d7399b50e0c9b6fff906744a27ae3ef8cee"
+    "styles/synthwave-outrun/events.json": "bcb94d7399b50e0c9b6fff906744a27ae3ef8cee",
+    "styles/bouncy-flat-2d/swatch.js": "9e59ce64d20f96708cd8b572de80b72b53588e4a",
+    "styles/bouncy-flat-2d/tokens.json": "7c4e8278ea793528e65a30f693de0a00a2052997",
+    "styles/deep-space-explainer/swatch.js": "679e4420df3b7e5274a2107e33e8949427edf84f",
+    "styles/deep-space-explainer/tokens.json": "ef154c11badef7cfe00d2d0ee1e8394761ab2de2",
+    "styles/monumental-scifi/swatch.js": "6c466ead898ba4fb89f50046b724ed8e58c47c24",
+    "styles/monumental-scifi/tokens.json": "8e2a415a84d6e6f4b52223dec108701c290ccd99",
+    "styles/product-keynote/swatch.js": "5805af5f6176f5edf7143433daf747de0112b8fc",
+    "styles/product-keynote/tokens.json": "b7b88a7fb12fc76f4100238fc51f4f6f3e8170f2"
   }
 }
