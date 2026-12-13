@@ -58,6 +58,8 @@ npm run review -- out/stage.mp4
 
 ## ドキュメント
 
+- [DIRECTOR'S HANDBOOK v0.4 — 映像演出・制作研究台帳](docs/ORPHEUS_DIRECTORS_HANDBOOK_v0.4.md)（知見60件・レシピ35件・比較実験計画30件。研究仮説と制作標準を区別）
+
 - [画面設計・演出ルール](docs/visual-direction.md) / [実作品レビュー・反省点 2026-12-13](docs/production-review-20261213.md)
 
 - [安定化対応表](docs/STABILIZATION-v0.18.1.md) / [ロードマップ](docs/ROADMAP.md) / [v0.18統合記録・レビュー論点](docs/INTEGRATION-v0.18.md)
