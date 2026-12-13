@@ -85,6 +85,10 @@
     "styles/monumental-scifi/swatch.js": "6c466ead898ba4fb89f50046b724ed8e58c47c24",
     "styles/monumental-scifi/tokens.json": "8e2a415a84d6e6f4b52223dec108701c290ccd99",
     "styles/product-keynote/swatch.js": "5805af5f6176f5edf7143433daf747de0112b8fc",
-    "styles/product-keynote/tokens.json": "b7b88a7fb12fc76f4100238fc51f4f6f3e8170f2"
+    "styles/product-keynote/tokens.json": "b7b88a7fb12fc76f4100238fc51f4f6f3e8170f2",
+    "styles/bubble-chart-story/swatch.js": "94d81d4c7c3f7078374954559dbfade6153b19ff",
+    "styles/bubble-chart-story/tokens.json": "bbd34a7f5dcf53a723610f96e4f55131c5356455",
+    "styles/clockwork-map/swatch.js": "925447fd6db6292cdc7f6e4219762c79baeb9b7a",
+    "styles/clockwork-map/tokens.json": "b7e9d633ecb9648584f7615192a58d223fd02c11"
   }
 }
