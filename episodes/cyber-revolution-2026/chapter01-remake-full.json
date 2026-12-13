@@ -688,7 +688,7 @@
           ]
         }
       ],
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "monthly-counts",
@@ -876,7 +876,7 @@
           ]
         }
       ],
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "dates",
@@ -1413,29 +1413,6 @@
   ],
   "extraLayers": [
     {
-      "id": "fiction-label",
-      "type": "text",
-      "from": {
-        "speech": 1,
-        "edge": "start",
-        "offset": 0
-      },
-      "to": {
-        "speech": 5,
-        "edge": "start",
-        "offset": 0
-      },
-      "x": 760,
-      "y": 72,
-      "width": 670,
-      "height": 58,
-      "text": "架空の通知・イメージ",
-      "fontSize": 33,
-      "color": "#ffffff",
-      "background": "#283c50",
-      "z": 6
-    },
-    {
       "id": "phone-insert",
       "type": "image",
       "from": {
@@ -1661,10 +1638,10 @@
         "offset": 0
       },
       "asset": "prop-web-dashboard-20261213",
-      "x": 814,
-      "y": 157,
-      "width": 293,
-      "height": 382,
+      "x": 720,
+      "y": 110,
+      "width": 480,
+      "height": 415,
       "fit": "contain",
       "z": 4
     },
