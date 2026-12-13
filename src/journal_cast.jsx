@@ -16,15 +16,32 @@ function Feature({id,name,value}){
  const matrix='matrix(1,'+((1-scale)*slope)+',0,'+scale+',0,0)';
  return <><Part id={id} name={name} style={{opacity:visibility,transformOrigin:x+'px '+y+'px',transform:matrix}}/><Part id={id} name={name+'_closed'} style={{opacity:1-visibility}}/></>
 }
+
+function MetanMouth({value}){
+ const v=smooth(clamp(value)*1.1);
+ const x=391,y=371,half=8.8+2.1*v;
+ const top=y-1-4.5*v, bottom=y+3.2+11.5*v;
+ const d='M '+(x-half)+' '+(y-0.5)+' Q '+x+' '+top+' '+(x+half)+' '+(y-0.5)+' Q '+x+' '+bottom+' '+(x-half)+' '+(y-0.5)+' Z';
+ const smile='M '+(x-half)+' '+(y-0.5)+' Q '+x+' '+(y+5)+' '+(x+half)+' '+(y-0.5);
+ return <svg viewBox="0 0 768 702" style={{position:'absolute',inset:0,width:768,height:702,pointerEvents:'none'}}>
+  {v<.045?<path d={smile} stroke="#805053" strokeWidth="1.65" strokeLinecap="round" fill="none"/>:<path d={d} fill="#dc8c90" stroke="#805053" strokeWidth="1.45" strokeLinejoin="round"/>}
+ </svg>
+}
+function smoothMouth(scene,local,active){
+ if(!active)return 0;
+ const at=f=>mouthAt(scene?.mouth||[],f,true);
+ return .18*at(local-1)+.64*at(local)+.18*at(local+1);
+}
+
 function Rig({id,frame,scene}){
  const c=cast[id], active=scene?.speaker===id && frame-scene.start<scene.audioFrames;
- const local=scene?frame-scene.start:0, mouth=mouthAt(scene?.mouth||[],local,active);
+ const local=scene?frame-scene.start:0, mouth=id==='b'?smoothMouth(scene,local,active):mouthAt(scene?.mouth||[],local,active);
  const b=blinkAt(frame,id==='a'?22:57);
  const t=frame/FPS, amp=active?1:0.35, angle=(id==='a'?0.65:0.3)*Math.sin(t*2.6)*amp;
  const bob=(id==='a'?2.7:1.3)*Math.sin(t*3.2)*amp;
  return <div style={{position:'absolute',left:c.x,top:c.y+bob,width:c.w,height:c.h,transformOrigin:'50% 85%',transform:'scale('+c.scale+') rotate('+angle+'deg)',translate:((c.scale-1)*c.w/2)+'px '+((c.scale-1)*c.h*.85)+'px'}}>
   <Part id={id} name="face_base"/>
-  <Feature id={id} name="eye_L" value={b}/><Feature id={id} name="eye_R" value={b}/><Feature id={id} name="mouth" value={mouth}/>
+  <Feature id={id} name="eye_L" value={b}/><Feature id={id} name="eye_R" value={b}/>{id==='b'?<MetanMouth value={mouth}/>:<Feature id={id} name="mouth" value={mouth}/>}
  </div>
 }
 function Skyline(){
@@ -40,7 +57,7 @@ function Journal({timeline}){
    <div style={{fontSize:28,fontWeight:900}}>週刊</div><div style={{fontSize:39,fontWeight:900}}><span style={{color:'#b4f46c'}}>ずんだ</span>ジャーナル</div><div style={{fontSize:12,letterSpacing:3,color:'#bed1d6'}}>WEEKLY ZUNDA JOURNAL</div>
    <div style={{marginTop:16,borderTop:'1px solid #639f99',paddingTop:9,fontSize:16}}>今週のニュース、その裏側</div>
   </div>
-  <div style={{position:'absolute',top:0,left:0,width:W,height:50,background:'#07121eeb',borderBottom:'2px solid #6eadbf',display:'flex',alignItems:'center',padding:'0 24px',boxSizing:'border-box',gap:18}}><span style={{fontSize:17,fontWeight:900,color:'#a9f66b'}}>JOURNAL</span><span style={{fontSize:20,fontWeight:800}}>番組フォーマット試作</span><span style={{marginLeft:'auto',fontSize:14,color:'#a9bfcf'}}>CAST TEST / v0.3</span></div>
+  <div style={{position:'absolute',top:0,left:0,width:W,height:50,background:'#07121eeb',borderBottom:'2px solid #6eadbf',display:'flex',alignItems:'center',padding:'0 24px',boxSizing:'border-box',gap:18}}><span style={{fontSize:17,fontWeight:900,color:'#a9f66b'}}>JOURNAL</span><span style={{fontSize:20,fontWeight:800}}>番組フォーマット試作</span><span style={{marginLeft:'auto',fontSize:14,color:'#a9bfcf'}}>CAST TEST / v0.4</span></div>
   <Rig id="a" frame={frame} scene={scene}/><Rig id="b" frame={frame} scene={scene}/>
   <div style={{position:'absolute',left:0,top:544,width:W,height:176,background:'linear-gradient(180deg,#52697d 0%,#25384a 9%,#102030 12%,#0b1520 100%)',borderTop:'5px solid #9db0bb',boxShadow:'0 -7px 16px #0003'}}/>
   <Nameplate id="a"/><Nameplate id="b"/>
@@ -50,5 +67,5 @@ function Journal({timeline}){
  </AbsoluteFill>
 }
 const fallback={scenes:[],durationInFrames:1};
-function Root(){return <Composition id="JournalCastV03" component={Journal} width={W} height={H} fps={FPS} durationInFrames={1} defaultProps={{timeline:fallback}} calculateMetadata={({props})=>({durationInFrames:Math.max(1,props.timeline.durationInFrames)})}/>}
+function Root(){return <Composition id="JournalCastV04" component={Journal} width={W} height={H} fps={FPS} durationInFrames={1} defaultProps={{timeline:fallback}} calculateMetadata={({props})=>({durationInFrames:Math.max(1,props.timeline.durationInFrames)})}/>}
 registerRoot(Root);

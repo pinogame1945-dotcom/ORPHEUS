@@ -10,3 +10,6 @@ Run from engine root after acquiring the two authorized research files:
     npx remotion render src/journal_cast.jsx JournalCastV03 out/journal-cast-v03.mp4 --props=out/journal-props.json --concurrency=2
 
 Keep trial output in the private Actions repository. Validate before integration or publication. Character-specific masks and minor inpainting artifacts remain; background is a provisional vector studio, not final reference artwork.
+
+## v0.4
+Same artwork, layout and dialogue as v0.3. Soften Zundamon's eyebrow geometry on the original rig; use one parametric mouth shape for Metan with smoothed ORPHEUS speech envelope and reconstructed skin. Public ORPHEUS workflow reads pinned private rig sources with the existing read-only asset token and uploads only final video and quality metadata. Facial mask calibration remains character-specific. No change to main.

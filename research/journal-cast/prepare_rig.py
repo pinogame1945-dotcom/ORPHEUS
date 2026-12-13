@@ -7,6 +7,32 @@ FEATURES={
 'eye_L':{'poly':[(241,299),(252,292),(266,284),(265,280),(277,283),(293,279),(310,274),(325,271),(338,273),(345,276),(339,280),(348,288),(343,290),(346,303),(346,315),(341,322),(327,328),(309,334),(293,336),(282,335),(267,328),(260,318),(256,307),(249,309),(251,302)],'closed':[(258,297),(273,302),(291,302),(310,297),(329,287),(338,283)],'pivot':[298,302],'slope':-.24},
 'eye_R':{'poly':[(392,261),(407,252),(422,248),(440,244),(458,242),(463,239),(473,242),(484,246),(499,244),(494,251),(502,256),(492,258),(490,269),(487,281),(480,292),(466,300),(451,303),(437,305),(424,303),(411,298),(404,289),(403,279),(405,270),(393,273),(398,266)],'closed':[(405,263),(420,270),(437,271),(453,267),(471,257),(484,254)],'pivot':[446,273],'slope':-.14},
 'mouth':{'poly':[(384,362),(391,361),(398,367),(401,374),(397,380),(390,381),(383,378),(381,371)],'closed':[(383,371),(388,374),(394,374),(399,371)],'pivot':[391,371],'slope':0.0}}
+
+def soften_brows(path):
+ im=np.array(Image.open(path).convert('RGBA'));rgb=im[:,:,:3].copy();h,w=rgb.shape[:2]
+ assert (w,h)==(770,800)
+ mask=np.zeros((h,w),np.uint8)
+ paths=[[(329,252),(341,266),(359,280),(380,294),(397,304),(408,310),(414,307)],[(487,319),(501,314),(517,305),(535,292),(548,280)]]
+ for pts in paths: cv.polylines(mask,[np.array(pts,np.int32)],False,255,6,cv.LINE_8)
+ im[:,:,:3]=cv.inpaint(rgb,mask,3,cv.INPAINT_TELEA)
+ layer=np.zeros((h*3,w*3,4),np.uint8)
+ for pts in [[(346,279),(355,278),(366,279),(377,282),(387,287)],[(505,307),(514,301),(525,298),(534,298)]]:
+  cv.polylines(layer,[np.array(pts,np.int32)*3],False,(74,55,42,255),5,cv.LINE_AA)
+ result=Image.fromarray(im);result.alpha_composite(Image.fromarray(cv.resize(layer,(w,h),interpolation=cv.INTER_AREA)));result.save(path)
+
+def clean_metan_mouth(path):
+ im=np.array(Image.open(path).convert('RGBA'));rgb=im[:,:,:3].astype(np.float32)
+ h,w=rgb.shape[:2];assert (w,h)==(768,702)
+ yy,xx=np.mgrid[:h,:w];dx=xx-391;dy=yy-371
+ radius=np.sqrt((dx/23)**2+(dy/22)**2)
+ sample=(radius>=1.1)&(radius<=1.6)&(rgb[:,:,0]>220)&(rgb[:,:,1]>175)&(rgb[:,:,2]>145)
+ design=np.stack([np.ones_like(dx),dx,dy],axis=-1)
+ coef=np.linalg.lstsq(design[sample],rgb[sample],rcond=None)[0]
+ plane=np.clip(design@coef,0,255)
+ weight=np.clip((1-radius)/.35,0,1)[:,:,None]
+ im[:,:,:3]=np.uint8(np.round(rgb*(1-weight)+plane*weight))
+ Image.fromarray(im).save(path)
+
 def main(assets,out):
  out.mkdir(parents=True,exist_ok=True)
  zd=out/'a';zd.mkdir(exist_ok=True);md=out/'b';md.mkdir(exist_ok=True)
@@ -34,6 +60,8 @@ def main(assets,out):
   cv.polylines(curve,[p],False,(53,34,51,255) if name.startswith('eye') else (143,77,83,255),5 if name.startswith('eye') else 3,cv.LINE_AA)
   Image.fromarray(cv.resize(curve,(w,h),interpolation=cv.INTER_AREA)).save(md/(name+'_closed.png'))
  Image.fromarray(np.dstack([base,original[:,:,3]])).save(md/'face_base.png')
+ soften_brows(zd/'face_base.png')
+ clean_metan_mouth(md/'face_base.png')
  for s in ('a','b'):
   for n in (*NAMES,'original'):
    assert Image.open(out/s/(n+'.png')).mode=='RGBA'
