@@ -17,6 +17,12 @@
     "styles/watercolor-pastoral/swatch.js": "2ae5dedbc55361a68ec2394b842eac7b21bdbbe8",
     "styles/watercolor-pastoral/tokens.json": "9cdf84248cb789a40d53aa1ed70acb1c840e28a0",
     "styles/watercolor-pastoral/events.json": "4a09e2711c7d457e4b2c7411ad4ce60a33db5efb",
-    "styles/watercolor-pastoral/STYLE.md": "b21fe4a5ebaaad0e7d6e7bb10ff7d60e5d632047"
+    "styles/watercolor-pastoral/STYLE.md": "b21fe4a5ebaaad0e7d6e7bb10ff7d60e5d632047",
+    "styles/blueprint/swatch.js": "3701a8b542281adacbd0875a7deffd5bc2cfe110",
+    "styles/blueprint/tokens.json": "b65f1cbbf50cf0c749d37ed953e99058d0c5ef9c",
+    "styles/dark-math/swatch.js": "4e138b96fa401298a7be8d7c719c7cd28a05a552",
+    "styles/dark-math/tokens.json": "9ae93d8779839401805d74cfbe9795605f00a348",
+    "styles/cutout-jazz/swatch.js": "388b928eec95fa21b426f7a12a2f7e17daa75ced",
+    "styles/cutout-jazz/tokens.json": "980fd186551118ab19d3f8cf2236e191fb629ab2"
   }
 }
