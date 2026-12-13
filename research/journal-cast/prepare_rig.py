@@ -1,5 +1,5 @@
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw, ImageChops
 import numpy as np, cv2 as cv, zipfile, argparse, io
 cv.setNumThreads(2)
 NAMES=('face_base','eye_L','eye_R','mouth','eye_L_closed','eye_R_closed','mouth_closed')
@@ -46,6 +46,29 @@ def clean_metan_mouth(path):
  im[:,:,:3]=np.uint8(np.round(rgb*(1-weight)+plane*weight))
  Image.fromarray(im).save(path)
 
+
+def remove_head_ribbon(path):
+ # Keep the approved v0.5 facial artwork and rig coordinates. Only alpha
+ # changes, along the two exposed ribbon silhouettes behind the hair.
+ im=Image.open(path).convert('RGBA')
+ assert im.size==(770,800)
+ polys=[
+ [(75,169),(175,172),(190,178),(208,182),(230,184),(242,181),(227,194),(216,205),(204,219),(193,233),(183,247),(174,260),(167,276),(160,294),(154,310),(149,328),(147,345),(148,358),(152,373),(158,385),(166,392),(174,399),(154,440),(40,438),(40,170)],
+ [(587,193),(600,197),(618,197),(639,194),(660,187),(680,178),(731,180),(750,497),(620,501),(620,453),(628,437),(636,426),(645,411),(650,395),(652,377),(652,359),(650,343),(646,325),(642,310),(636,294),(631,280),(623,264),(616,250),(608,234),(600,218),(594,207)]
+ ]
+ scale=4;mask=Image.new('L',(im.width*scale,im.height*scale));draw=ImageDraw.Draw(mask)
+ for poly in polys: draw.polygon([(x*scale,y*scale) for x,y in poly],fill=255)
+ mask=mask.resize(im.size,Image.Resampling.LANCZOS)
+ before=np.array(im)
+ im.putalpha(ImageChops.multiply(im.getchannel('A'),ImageChops.invert(mask)))
+ after=np.array(im)
+ assert np.array_equal(before[:,:,:3],after[:,:,:3]),'RGB unexpectedly changed'
+ assert np.array_equal(before[:,285:580],after[:,285:580]),'Face or torso unexpectedly changed'
+ assert np.array_equal(before[510:],after[510:]),'Costume unexpectedly changed'
+ assert np.count_nonzero(before[:,:,3]!=after[:,:,3])>1000
+ im.save(path)
+
+
 def main(assets,out):
  out.mkdir(parents=True,exist_ok=True)
  zd=out/'a';zd.mkdir(exist_ok=True);md=out/'b';md.mkdir(exist_ok=True)
@@ -74,6 +97,7 @@ def main(assets,out):
   Image.fromarray(cv.resize(curve,(w,h),interpolation=cv.INTER_AREA)).save(md/(name+'_closed.png'))
  Image.fromarray(np.dstack([base,original[:,:,3]])).save(md/'face_base.png')
  soften_brows(zd/'face_base.png')
+ remove_head_ribbon(zd/'face_base.png')
  clean_metan_mouth(md/'face_base.png')
  for s in ('a','b'):
   for n in (*NAMES,'original'):

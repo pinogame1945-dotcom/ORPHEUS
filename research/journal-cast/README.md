@@ -16,3 +16,6 @@ Same artwork, layout and dialogue as v0.3. Soften Zundamon's eyebrow geometry on
 
 ## v0.5
 Fix visible eyebrow-removal scars at hair boundaries using locally directional interpolation from unmodified pixels. Same source art, new eyebrow geometry, Metan mouth, dialogue and studio as v0.4. Local enlarged still reviewed; final video requires CI and visual inspection.
+
+## v0.6
+Remove the exposed dark-green head ribbon from Zundamon by an antialiased silhouette alpha mask on the existing face_base layer. No redrawn artwork is used in the video. Preserve RGB, facial rig, approved brows, clothing, Metan, studio and dialogue; assertions protect the face/torso and lower costume. Hair edge remains manually calibrated and needs visual review in the final video. Public workflow, private source assets, main untouched.
