@@ -70,6 +70,13 @@
     "styles/pastel-ui/swatch.js": "e9cc045d5b40cb2645d29ba37ee752db6116de61",
     "styles/pastel-ui/tokens.json": "392a5c205f88e51581e0cd8b3c4fa34d95959655",
     "styles/neon-step-print/swatch.js": "d34cf9263f24858e4ec0062050781f0748247d27",
-    "styles/neon-step-print/tokens.json": "65d761002c9bba517d6162d7ed9d3d36b77c6aac"
+    "styles/neon-step-print/tokens.json": "65d761002c9bba517d6162d7ed9d3d36b77c6aac",
+    "styles/scratched-type/swatch.js": "ab923736828c208c8af9b46c5a31b3f0fd9d1d18",
+    "styles/scratched-type/tokens.json": "cb0949b27d81371faa802434e1b36cb4783c2dcb",
+    "styles/symmetry-pastel/swatch.js": "0fe179230e90460ac16ca742bac5beae2157320a",
+    "styles/symmetry-pastel/tokens.json": "255b330ee463fe07249f3e905189365725d1bf9f",
+    "styles/synthwave-outrun/swatch.js": "a9971f2a425cd4a2fec1295d624557db7580e2fd",
+    "styles/synthwave-outrun/tokens.json": "d9572b42a775810821bbeb314e82b071956992ea",
+    "styles/synthwave-outrun/events.json": "bcb94d7399b50e0c9b6fff906744a27ae3ef8cee"
   }
 }
