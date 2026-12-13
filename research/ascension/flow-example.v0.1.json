@@ -1,0 +1,86 @@
+{
+  "note": "Illustrative stage fragment; merge flowTemplates from flow-templates.v0.1.json; provide item1/item2 layers, registered click asset and prepared speech timeline of 121 frames or longer. Not standalone stage.",
+  "durationFrames": 121,
+  "flows": [
+    {
+      "from": 0,
+      "body": {
+        "op": "call",
+        "name": "ascension_list_item",
+        "args": {
+          "target": "item1",
+          "frames": 24,
+          "startY": 44,
+          "startScale": 0.82
+        }
+      }
+    },
+    {
+      "from": 10,
+      "body": {
+        "op": "call",
+        "name": "ascension_list_item",
+        "args": {
+          "target": "item2",
+          "frames": 24,
+          "startY": 44,
+          "startScale": 0.82
+        }
+      }
+    },
+    {
+      "from": 40,
+      "body": {
+        "op": "call",
+        "name": "ascension_jump_cut",
+        "args": {
+          "frames": 81,
+          "keyframes": [
+            {
+              "at": 0,
+              "x": 0,
+              "y": 0,
+              "scale": 1,
+              "ease": "hold"
+            },
+            {
+              "at": 0.25,
+              "x": -480,
+              "y": -270,
+              "scale": 1.5,
+              "ease": "hold"
+            },
+            {
+              "at": 0.5,
+              "x": -1248,
+              "y": -702,
+              "scale": 2.3,
+              "ease": "hold"
+            },
+            {
+              "at": 1,
+              "x": -1248,
+              "y": -702,
+              "scale": 2.3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "from": 60,
+      "body": {
+        "op": "call",
+        "name": "ascension_beat_hit",
+        "args": {
+          "flashFrames": 4,
+          "flashOpacity": 0.45,
+          "flashColor": "#ffffff",
+          "audioFrames": 5,
+          "sfxAsset": "click",
+          "gain": 0.3
+        }
+      }
+    }
+  ]
+}

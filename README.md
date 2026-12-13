@@ -1,6 +1,10 @@
-# ORPHEUS v0.18.1 — From Knowledge to Narrative
+# ORPHEUS v0.19.1 — From Knowledge to Narrative
 
 AIと人間が脚本・演出を設計し、登録済みの素材を組み合わせて解説動画を生成する制作エンジン。2026-12-13 (JST) に v0.17 基盤と Next Generation Phase 1〜8 の中核研究成果を統合。独立レビュー後の安定化開発版。旧来の固定デモも互換性維持のため残しています。
+
+## ASCENSION — 映像演出研究
+
+[制作・独立レビュー入口](docs/ASCENSION.md) / [全104試作の索引](research/ascension/fixture-index.v1.json) / [再利用可能なFLOW部品](research/ascension/flow-templates.v0.1.json)。演出78試作、美術25試作、SF短編1本、音声付きパイロット2版、独自SVG48素材。試作には同一技法の別版を含む。既存のエンジン機能と固定試作・未実装の汎用化を区別する。最新の検証状況は索引・Actionsを参照。
 
 ## 現在の機能
 

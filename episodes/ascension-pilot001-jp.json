@@ -1,0 +1,50 @@
+{
+  "title": "情報漏えいしたかも？最初にやること",
+  "scenes": [
+    {
+      "speaker": "a",
+      "visual": "intro",
+      "text": "あっ！取引先に別のお客さんの資料を送ったのだ！"
+    },
+    {
+      "speaker": "a",
+      "visual": "intro",
+      "text": "送信履歴を消せば、なんとかなるのだ？"
+    },
+    {
+      "speaker": "b",
+      "visual": "rules",
+      "text": "だめ。社内の連絡ルールに従って、すぐに報告して。"
+    },
+    {
+      "speaker": "b",
+      "visual": "rules",
+      "text": "送信先、内容、送信時刻を、わかる範囲で伝えるのよ。"
+    },
+    {
+      "speaker": "a",
+      "visual": "limits",
+      "text": "でも、漏えいしたかまだわからないのだ。"
+    },
+    {
+      "speaker": "b",
+      "visual": "limits",
+      "text": "疑いの段階でも報告して。確証を待つ必要はないわ。"
+    },
+    {
+      "speaker": "b",
+      "visual": "rules",
+      "text": "履歴や証拠を勝手に消さず、追加対応は担当者の指示に従って。"
+    },
+    {
+      "speaker": "a",
+      "visual": "summary",
+      "text": "隠すんじゃなくて、すぐ伝えるのだ！"
+    },
+    {
+      "speaker": "b",
+      "visual": "summary",
+      "text": "会社の手順に従うこと。それが被害を小さくする第一歩よ。"
+    }
+  ]
+}

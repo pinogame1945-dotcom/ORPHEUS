@@ -1,0 +1,140 @@
+name: ASCENSION Japanese production 002
+on:
+  push:
+    branches: [research/ascension-proof-v01]
+    paths:
+      - '.github/workflows/ascension-jp002.yml'
+      - 'scripts/ascension_jp002.mjs'
+      - 'scripts/ascension_pilot001_v2.mjs'
+      - 'episodes/ascension-pilot001-jp.json'
+      - 'scripts/ascension_pictograms.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ascension-jp002-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reels:
+    if: github.ref == 'refs/heads/research/ascension-proof-v01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Japanese fonts and media dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 libasound2t64
+          python3 scripts/install_caption_font.py keifont roundedBlack
+          fc-match 'Noto Sans CJK JP'
+      - run: node scripts/ascension_jp002.mjs
+      - name: Render Japanese and art reels
+        run: |
+          set -uo pipefail
+          failed=0
+          for id in A014-cloner-depth A016-comic-panels A040-gap-dial A041-barn-door A042-orbit-ring A043-tag-materialize A044-value-stagger A045-bento-light-up A046-flyline A047-oscilloscope S006-crt-terminal S007-chalkboard S008-swiss-grid S009-whiteboard S010-cutout-jazz; do
+            npx --no-install remotion render src/stage.jsx ORPHEUSStage "out/ascension-jp-002/$id.mp4" --props="out/ascension-jp-002/$id.json" --scale=0.5 --concurrency=2 --codec=h264 --crf=20 --overwrite || failed=1
+          done
+          exit "$failed"
+      - name: Check video and combine by category
+        run: |
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          p=Path('out/ascension-jp-002')
+          report=json.loads((p/'report.json').read_text())
+          assert len(report)==15
+          results=[]
+          norm=p/'normalized';norm.mkdir(exist_ok=True)
+          for item in report:
+              id=item['id'];f=p/(id+'.mp4')
+              meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(f)]))
+              v=next(s for s in meta['streams'] if s['codec_type']=='video')
+              assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_read_frames']))==(960,540,'30/1',item['frames']),item
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(f),'-f','null','-'],check=True)
+              a=any(s['codec_type']=='audio' for s in meta['streams'])
+              if item['audio']: assert a,item
+              cmd=['ffmpeg','-v','error','-y','-i',str(f)]
+              cmd+=['-map','0:v:0','-map','0:a:0'] if a else ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0']
+              cmd+=['-c:v','copy','-af','apad','-ar','48000','-ac','2','-c:a','aac','-t',str(item['frames']/30),str(norm/(id+'.mp4'))]
+              subprocess.run(cmd,check=True)
+              results.append({'id':id,'frames':item['frames'],'decode':'PASS','audio':a})
+          for prefix,name in [('A','JAPANESE-REEL-002'),('S','STYLE-REEL-002')]:
+              selected=[x for x in report if x['id'].startswith(prefix)]
+              assert len(selected)==(10 if prefix=='A' else 5)
+              l=norm/(prefix+'.txt');l.write_text(''.join("file '"+x['id']+".mp4'\n" for x in selected))
+              dest=p/(name+'.mp4')
+              subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(l),'-c','copy',str(dest)],check=True)
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+          (p/'render-verification.json').write_text(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ascension-japanese-style-002
+          path: |
+            out/ascension-jp-002/*.mp4
+            out/ascension-jp-002/report.json
+            out/ascension-jp-002/render-verification.json
+          if-no-files-found: warn
+          retention-days: 14
+  pilot:
+    if: github.ref == 'refs/heads/research/ascension-proof-v01'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Existing production dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk python3-pil libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 libasound2t64
+          python3 scripts/install_caption_font.py keifont roundedBlack
+      - name: Start existing pinned VOICEVOX
+        run: |
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine@sha256:5bab72a79a45f2ad899a531200042800e149670d3b2ad7a5a1d66e5671ddfd3b
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 3
+          done
+          docker logs voicevox
+          exit 1
+      - name: Synthesize and compile with existing production pipeline
+        run: |
+          npm run prepareVideo -- episodes/ascension-pilot001-jp.json
+          node scripts/ascension_pilot001_v2.mjs
+          node scripts/prepare_stage.mjs out/pilot001-stage.json out/pilot001-manifest.json
+      - name: Render and verify production pilot at native resolution
+        run: |
+          npx --no-install remotion render src/stage.jsx ORPHEUSStage out/stage.mp4 --props=out/stage-timeline.json --concurrency=2 --codec=h264 --crf=20 --overwrite
+          node scripts/verify_stage.mjs
+          cp out/stage.mp4 out/PRODUCTION-PILOT-001-v2.mp4
+          npm run subtitles
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ascension-production-pilot-001-v2
+          path: |
+            out/PRODUCTION-PILOT-001-v2.mp4
+            out/stage-quality.json
+            out/stage-preflight.json
+            out/stage-credits.json
+            out/prepare-metrics.json
+            out/caption-font-report.json
+            out/*.srt
+            out/*.vtt
+          if-no-files-found: warn
+          retention-days: 14
