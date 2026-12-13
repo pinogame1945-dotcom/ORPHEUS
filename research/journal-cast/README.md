@@ -19,3 +19,6 @@ Fix visible eyebrow-removal scars at hair boundaries using locally directional i
 
 ## v0.6
 Remove the exposed dark-green head ribbon from Zundamon by an antialiased silhouette alpha mask on the existing face_base layer. No redrawn artwork is used in the video. Preserve RGB, facial rig, approved brows, clothing, Metan, studio and dialogue; assertions protect the face/torso and lower costume. Hair edge remains manually calibrated and needs visual review in the final video. Public workflow, private source assets, main untouched.
+
+## v0.7
+Preserve v0.6 source art and facial repair. Stage role cues control modest iris-region gaze warps, eyelid openness, separately rendered Zundamon eyebrows, Metan mouth mood, listener nods and localized ear/hand deformation. Gaze and limb positions are precomputed bounded states, not native Live2D or a new pose system; no independent Metan hair, large arm pose change or automatic rigging. Original neutral limb composite and stationary pixels are checked in Python. Same studio and dialogue; only stage directions change. Public render with private assets, main untouched.

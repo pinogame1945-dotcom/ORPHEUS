@@ -1,6 +1,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageChops
 import numpy as np, cv2 as cv, zipfile, argparse, io
+from acting_layers import gaze_layers, limb_layers
 cv.setNumThreads(2)
 NAMES=('face_base','eye_L','eye_R','mouth','eye_L_closed','eye_R_closed','mouth_closed')
 FEATURES={
@@ -31,7 +32,11 @@ def soften_brows(path):
  layer=np.zeros((h*3,w*3,4),np.uint8)
  for pts in [[(346,279),(355,278),(366,279),(377,282),(387,287)],[(505,307),(514,301),(525,298),(534,298)]]:
   cv.polylines(layer,[np.array(pts,np.int32)*3],False,(74,55,42,255),5,cv.LINE_AA)
- result=Image.fromarray(im);result.alpha_composite(Image.fromarray(cv.resize(layer,(w,h),interpolation=cv.INTER_AREA)));result.save(path)
+ result=Image.fromarray(im)
+ brows=cv.resize(layer,(w,h),interpolation=cv.INTER_AREA)
+ for name,sl in [('brow_L',slice(0,450)),('brow_R',slice(450,w))]:
+  q=np.zeros_like(brows);q[:,sl]=brows[:,sl];Image.fromarray(q).save(path.parent/(name+'.png'))
+ result.save(path)
 
 def clean_metan_mouth(path):
  im=np.array(Image.open(path).convert('RGBA'));rgb=im[:,:,:3].astype(np.float32)
@@ -99,6 +104,8 @@ def main(assets,out):
  soften_brows(zd/'face_base.png')
  remove_head_ribbon(zd/'face_base.png')
  clean_metan_mouth(md/'face_base.png')
+ gaze_layers(out)
+ limb_layers(out)
  for s in ('a','b'):
   for n in (*NAMES,'original'):
    assert Image.open(out/s/(n+'.png')).mode=='RGBA'
