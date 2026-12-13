@@ -60,6 +60,14 @@
     "styles/shadow-puppet/events.json": "6c1543ebf289d349f30d42546de75e9e228c1584",
     "styles/silhouette-papercut/swatch.js": "64fb9711656e5466a994c1ae7358d2075483ff62",
     "styles/silhouette-papercut/tokens.json": "1b481439360bd9fe1782c23913b41749bec1e3f8",
-    "styles/silhouette-papercut/events.json": "f853ebd208ffc9d28e8beff16d9ac7a41b401988"
+    "styles/silhouette-papercut/events.json": "f853ebd208ffc9d28e8beff16d9ac7a41b401988",
+    "styles/archival-pan-zoom/swatch.js": "c2b1b9dd0c8d3cd97f4cc974199737170ac0b68b",
+    "styles/archival-pan-zoom/tokens.json": "1de1801e8cad4ee6a0d659b77203a5d275e3f24e",
+    "styles/visual-investigation/swatch.js": "9ec5f3a965bd433293d8f122b15147e65a1c5818",
+    "styles/visual-investigation/tokens.json": "cc8292fd846bfee5027eea3921cf113092e8e530",
+    "styles/fui-hud/swatch.js": "1ab8302fbe6e7df6c2b91fd64c6e3568e8a44bff",
+    "styles/fui-hud/tokens.json": "4f9e17698eb119ac4fbf92c02b2a35a520404a6e",
+    "styles/pastel-ui/swatch.js": "e9cc045d5b40cb2645d29ba37ee752db6116de61",
+    "styles/pastel-ui/tokens.json": "392a5c205f88e51581e0cd8b3c4fa34d95959655"
   }
 }
