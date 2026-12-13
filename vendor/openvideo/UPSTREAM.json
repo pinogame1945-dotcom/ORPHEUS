@@ -3,7 +3,8 @@
   "revision": "2f27ff28897ed1be7f2c7578f64f20c2599082ce",
   "license": "MIT",
   "pathMapping": {
-    "lib.js": "styles/_swatch/lib.js"
+    "lib.js": "styles/_swatch/lib.js",
+    "vendor/hand.js": "styles/_swatch/vendor/hand.js"
   },
   "blobs": {
     "LICENSE": "b06bc9279a8b5b72909e624814d90891ecdf6d55",
@@ -30,6 +31,15 @@
     "styles/ink-wash/tokens.json": "add3052e4dd15d18ff2001bac8f7f619dcbf9d6f",
     "styles/ink-wash/events.json": "c8c79961d483a59b14b6e96adb4e0823499fa3c0",
     "styles/risograph/swatch.js": "e99be4811c4dbfa1b9dea6865d508cce949fda06",
-    "styles/risograph/tokens.json": "4519b6f2d3e1c657bcc399a5ea0b24e2b5fa5025"
+    "styles/risograph/tokens.json": "4519b6f2d3e1c657bcc399a5ea0b24e2b5fa5025",
+    "vendor/hand.js": "58d216aacc732b443dc82dab83d2989ea2e3a127",
+    "styles/chalkboard/swatch.js": "fa94cb1ff6fa90b07db9f472daaab76e4ec757e7",
+    "styles/chalkboard/tokens.json": "e7048672fd69e667f85de425a3285088a7b631ec",
+    "styles/gold-line-dark/swatch.js": "768eaec12f18151130ccd7951e4b530dc104c135",
+    "styles/gold-line-dark/tokens.json": "a203de5f1f822e809e57405e42f3dedfc6b0e019",
+    "styles/whiteboard/swatch.js": "a678623bcf8182651ecf39c9f036bc4fa0f6c286",
+    "styles/whiteboard/tokens.json": "e16876a3b6e1c468f3e6b0a90fff2783fa91f4a1",
+    "styles/era-media-relay/swatch.js": "9be7dad0c8a906c4595782dd3d4b4c2e9222c31d",
+    "styles/era-media-relay/tokens.json": "9d535ab548e68cc948576ee6b505885b13d59c68"
   }
 }
