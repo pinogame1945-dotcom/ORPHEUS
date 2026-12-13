@@ -89,6 +89,14 @@
     "styles/bubble-chart-story/swatch.js": "94d81d4c7c3f7078374954559dbfade6153b19ff",
     "styles/bubble-chart-story/tokens.json": "bbd34a7f5dcf53a723610f96e4f55131c5356455",
     "styles/clockwork-map/swatch.js": "925447fd6db6292cdc7f6e4219762c79baeb9b7a",
-    "styles/clockwork-map/tokens.json": "b7e9d633ecb9648584f7615192a58d223fd02c11"
+    "styles/clockwork-map/tokens.json": "b7e9d633ecb9648584f7615192a58d223fd02c11",
+    "styles/editorial-data/swatch.js": "bcb8fc6c39758dc0024f579128489ca1cb38b3f7",
+    "styles/editorial-data/tokens.json": "64ef1dbab199d9287575d4b578e32b3405e46e01",
+    "styles/isotype/swatch.js": "5f4bbb54473d3ef3a74407768c219ec55dae4038",
+    "styles/isotype/tokens.json": "e841a331e801ff562d3c89f8d8b479065ea683e2",
+    "styles/map-explainer/swatch.js": "361a5aa3b306b8c25284f70074d996228fbfdf10",
+    "styles/map-explainer/tokens.json": "2fd6ab27f4900a2ae1a01ead083cdd4af1b59c15",
+    "styles/swiss-grid-type/swatch.js": "b834ed76028c457acf1e5f9fd4ff3a3db7984e20",
+    "styles/swiss-grid-type/tokens.json": "93941842ceac67da5a6649aaa13dd5157f5ecb33"
   }
 }
