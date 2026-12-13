@@ -23,6 +23,13 @@
     "styles/dark-math/swatch.js": "4e138b96fa401298a7be8d7c719c7cd28a05a552",
     "styles/dark-math/tokens.json": "9ae93d8779839401805d74cfbe9795605f00a348",
     "styles/cutout-jazz/swatch.js": "388b928eec95fa21b426f7a12a2f7e17daa75ced",
-    "styles/cutout-jazz/tokens.json": "980fd186551118ab19d3f8cf2236e191fb629ab2"
+    "styles/cutout-jazz/tokens.json": "980fd186551118ab19d3f8cf2236e191fb629ab2",
+    "styles/halftone-comic/swatch.js": "2c91204382b1835be90b7256202c6a5707108110",
+    "styles/halftone-comic/tokens.json": "599867f570bccceeb01618484a4354365c7425a3",
+    "styles/ink-wash/swatch.js": "19d769ea3252a916289f3eb930aa7cf8fcf84dff",
+    "styles/ink-wash/tokens.json": "add3052e4dd15d18ff2001bac8f7f619dcbf9d6f",
+    "styles/ink-wash/events.json": "c8c79961d483a59b14b6e96adb4e0823499fa3c0",
+    "styles/risograph/swatch.js": "e99be4811c4dbfa1b9dea6865d508cce949fda06",
+    "styles/risograph/tokens.json": "4519b6f2d3e1c657bcc399a5ea0b24e2b5fa5025"
   }
 }
