@@ -57,7 +57,7 @@ function Journal({timeline}){
    <div style={{fontSize:28,fontWeight:900}}>週刊</div><div style={{fontSize:39,fontWeight:900}}><span style={{color:'#b4f46c'}}>ずんだ</span>ジャーナル</div><div style={{fontSize:12,letterSpacing:3,color:'#bed1d6'}}>WEEKLY ZUNDA JOURNAL</div>
    <div style={{marginTop:16,borderTop:'1px solid #639f99',paddingTop:9,fontSize:16}}>今週のニュース、その裏側</div>
   </div>
-  <div style={{position:'absolute',top:0,left:0,width:W,height:50,background:'#07121eeb',borderBottom:'2px solid #6eadbf',display:'flex',alignItems:'center',padding:'0 24px',boxSizing:'border-box',gap:18}}><span style={{fontSize:17,fontWeight:900,color:'#a9f66b'}}>JOURNAL</span><span style={{fontSize:20,fontWeight:800}}>番組フォーマット試作</span><span style={{marginLeft:'auto',fontSize:14,color:'#a9bfcf'}}>CAST TEST / v0.4</span></div>
+  <div style={{position:'absolute',top:0,left:0,width:W,height:50,background:'#07121eeb',borderBottom:'2px solid #6eadbf',display:'flex',alignItems:'center',padding:'0 24px',boxSizing:'border-box',gap:18}}><span style={{fontSize:17,fontWeight:900,color:'#a9f66b'}}>JOURNAL</span><span style={{fontSize:20,fontWeight:800}}>番組フォーマット試作</span><span style={{marginLeft:'auto',fontSize:14,color:'#a9bfcf'}}>CAST TEST / v0.5</span></div>
   <Rig id="a" frame={frame} scene={scene}/><Rig id="b" frame={frame} scene={scene}/>
   <div style={{position:'absolute',left:0,top:544,width:W,height:176,background:'linear-gradient(180deg,#52697d 0%,#25384a 9%,#102030 12%,#0b1520 100%)',borderTop:'5px solid #9db0bb',boxShadow:'0 -7px 16px #0003'}}/>
   <Nameplate id="a"/><Nameplate id="b"/>
@@ -67,5 +67,5 @@ function Journal({timeline}){
  </AbsoluteFill>
 }
 const fallback={scenes:[],durationInFrames:1};
-function Root(){return <Composition id="JournalCastV04" component={Journal} width={W} height={H} fps={FPS} durationInFrames={1} defaultProps={{timeline:fallback}} calculateMetadata={({props})=>({durationInFrames:Math.max(1,props.timeline.durationInFrames)})}/>}
+function Root(){return <Composition id="JournalCastV05" component={Journal} width={W} height={H} fps={FPS} durationInFrames={1} defaultProps={{timeline:fallback}} calculateMetadata={({props})=>({durationInFrames:Math.max(1,props.timeline.durationInFrames)})}/>}
 registerRoot(Root);

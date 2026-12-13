@@ -13,3 +13,6 @@ Keep trial output in the private Actions repository. Validate before integration
 
 ## v0.4
 Same artwork, layout and dialogue as v0.3. Soften Zundamon's eyebrow geometry on the original rig; use one parametric mouth shape for Metan with smoothed ORPHEUS speech envelope and reconstructed skin. Public ORPHEUS workflow reads pinned private rig sources with the existing read-only asset token and uploads only final video and quality metadata. Facial mask calibration remains character-specific. No change to main.
+
+## v0.5
+Fix visible eyebrow-removal scars at hair boundaries using locally directional interpolation from unmodified pixels. Same source art, new eyebrow geometry, Metan mouth, dialogue and studio as v0.4. Local enlarged still reviewed; final video requires CI and visual inspection.

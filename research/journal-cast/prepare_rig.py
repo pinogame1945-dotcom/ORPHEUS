@@ -11,10 +11,23 @@ FEATURES={
 def soften_brows(path):
  im=np.array(Image.open(path).convert('RGBA'));rgb=im[:,:,:3].copy();h,w=rgb.shape[:2]
  assert (w,h)==(770,800)
- mask=np.zeros((h,w),np.uint8)
  paths=[[(329,252),(341,266),(359,280),(380,294),(397,304),(408,310),(414,307)],[(487,319),(501,314),(517,305),(535,292),(548,280)]]
- for pts in paths: cv.polylines(mask,[np.array(pts,np.int32)],False,255,6,cv.LINE_8)
- im[:,:,:3]=cv.inpaint(rgb,mask,3,cv.INPAINT_TELEA)
+ mask=np.zeros((h,w),np.uint8)
+ for pts in paths: cv.polylines(mask,[np.array(pts,np.int32)],False,255,7,cv.LINE_8)
+ # Interpolate along the local hair contour instead of across it.
+ yy,xx=np.where(mask>0)
+ for y,x in zip(yy,xx):
+  if x<450: slope=-.64 if x<366 else .37
+  else: slope=-.32 if x<512 else .48
+  values=[]
+  for sign in (-1,1):
+   for step in range(1,32):
+    sy=y+sign*step;sx=x+sign*step*slope
+    ix=int(np.floor(sx));frac=sx-ix
+    if not(mask[sy,ix] or mask[sy,ix+1]):
+     values.append((step,rgb[sy,ix].astype(float)*(1-frac)+rgb[sy,ix+1]*frac));break
+  if len(values)==2:
+   a,b=values;im[y,x,:3]=np.round((a[1]*b[0]+b[1]*a[0])/(a[0]+b[0])).astype(np.uint8)
  layer=np.zeros((h*3,w*3,4),np.uint8)
  for pts in [[(346,279),(355,278),(366,279),(377,282),(387,287)],[(505,307),(514,301),(525,298),(534,298)]]:
   cv.polylines(layer,[np.array(pts,np.int32)*3],False,(74,55,42,255),5,cv.LINE_AA)
