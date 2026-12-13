@@ -1,0 +1,22 @@
+{
+  "upstream": "https://github.com/ZLHad/OpenVideoHarness",
+  "revision": "2f27ff28897ed1be7f2c7578f64f20c2599082ce",
+  "license": "MIT",
+  "pathMapping": {
+    "lib.js": "styles/_swatch/lib.js"
+  },
+  "blobs": {
+    "LICENSE": "b06bc9279a8b5b72909e624814d90891ecdf6d55",
+    "lib.js": "1913219e5411720e1d38a9500496b21fe5a4ba27",
+    "components/lib/index.js": "83421e6ea4173c1ac31cc5c1456cc6f2607974fc",
+    "components/lib/core.js": "ecaa7fd1cdfe19e0780666beb1920cc1aeb25cde",
+    "components/lib/motion.js": "777c020e6a22340586e5bb49a1514c7d76998ef3",
+    "components/lib/text.js": "0d0bbb34ce12968a5ee9f0fb48ee3ae03a21d9dc",
+    "components/lib/paint.js": "a96f161e057268ae0d8769f3d83d98cda164dfde",
+    "components/lib/gl.js": "ef81f5ae1676d52fbfc7640357410e1f220c331b",
+    "styles/watercolor-pastoral/swatch.js": "2ae5dedbc55361a68ec2394b842eac7b21bdbbe8",
+    "styles/watercolor-pastoral/tokens.json": "9cdf84248cb789a40d53aa1ed70acb1c840e28a0",
+    "styles/watercolor-pastoral/events.json": "4a09e2711c7d457e4b2c7411ad4ce60a33db5efb",
+    "styles/watercolor-pastoral/STYLE.md": "b21fe4a5ebaaad0e7d6e7bb10ff7d60e5d632047"
+  }
+}
