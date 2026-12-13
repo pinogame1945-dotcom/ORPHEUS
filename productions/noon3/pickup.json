@@ -1,0 +1,145 @@
+{
+  "title": "正午までに、餅を届けろ！",
+  "scenes": [
+    {
+      "text": "……は？",
+      "reading": "……ハ？",
+      "visual": "intro",
+      "speaker": "a",
+      "part": "threat",
+      "gap": 18,
+      "prosody": {
+        "speedScale": 1.05,
+        "prePhonemeLength": 0.055,
+        "postPhonemeLength": 0.075,
+        "intonationScale": 1.15,
+        "pitchScale": -0.018
+      },
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "raise",
+          "motion": "bounce"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "think",
+          "motion": "none"
+        }
+      },
+      "original": 19
+    },
+    {
+      "text": "ええ。ワイファイも使っていたら切ってね。",
+      "reading": "ええ。ワイファイも使っていたら、きってね。",
+      "visual": "intro",
+      "speaker": "b",
+      "part": "disconnect",
+      "gap": 3,
+      "prosody": {
+        "speedScale": 1.05,
+        "prePhonemeLength": 0.055,
+        "postPhonemeLength": 0.075,
+        "intonationScale": 1.05,
+        "pitchScale": 0
+      },
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      },
+      "original": 32
+    },
+    {
+      "text": "なるほど。2回届けたら大赤字なのだ。",
+      "reading": "なるほど。二回届けたら、おおあかじなのだ。",
+      "visual": "intro",
+      "speaker": "a",
+      "part": "confirm",
+      "gap": 9,
+      "prosody": {
+        "speedScale": 1.05,
+        "prePhonemeLength": 0.055,
+        "postPhonemeLength": 0.075,
+        "intonationScale": 1.15,
+        "pitchScale": 0
+      },
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      },
+      "original": 78
+    },
+    {
+      "text": "ネットで最強のセキュリティ製品を探してるのだ！",
+      "reading": "ネットで最強のセキュリティー製品を探してるのだ！",
+      "visual": "intro",
+      "speaker": "a",
+      "part": "patch",
+      "gap": 3,
+      "prosody": {
+        "speedScale": 1.13,
+        "prePhonemeLength": 0.055,
+        "postPhonemeLength": 0.075,
+        "intonationScale": 1.15,
+        "pitchScale": 0.015
+      },
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "angry",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      },
+      "original": 140
+    },
+    {
+      "text": "パスワードが漏れても、それだけでは入れないようにするんだ。",
+      "reading": "パスワードが漏れても、それだけでは、はいれないようにするんだ。",
+      "visual": "intro",
+      "speaker": "a",
+      "part": "mfa",
+      "gap": 3,
+      "prosody": {
+        "speedScale": 1.05,
+        "prePhonemeLength": 0.055,
+        "postPhonemeLength": 0.075,
+        "intonationScale": 1.15,
+        "pitchScale": 0
+      },
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "think",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      },
+      "original": 155
+    }
+  ]
+}
