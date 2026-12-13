@@ -1,0 +1,39 @@
+正午までに、餅を届けろ！｜ずんだもんと四国めたんのランサムウェア事件簿
+
+開店初日。ずんだ餅は200個そろった。なのに、届け先が分からない。
+「昨夜のバックアップがあるから大丈夫」と胸を張るずんだもん。四国めたんが気にしていたのは、レジ横に残った一枚のメモだった。
+
+00:00 正午まで、あと一時間
+00:46 二通目の脅迫状と二重恐喝
+02:13 止まったのは何か　国内の被害と実例
+03:19 メールを開いていないのに　侵入経路
+04:47 その予備、戻せますか　予防と復元テスト
+06:45 午前十一時の選択　被害に気づいたら
+08:33 黄色いメモ
+
+餅屋のエピソードは創作です。会社の端末では所属先の緊急時の手順を優先してください。
+警察庁が案内する被害時の対応・相談先
+https://www.npa.go.jp/bureau/cyber/countermeasures/ransom.html
+
+出演
+VOICEVOX:ずんだもん
+VOICEVOX:四国めたん
+立ち絵　坂本アヒル
+https://tachie.net/w/42HbZ2d4sf
+https://tachie.net/w/4R0KurbGBy
+映像制作　ORPHEUS
+背景　ChatGPT 画像生成
+図解・音楽・効果音　ORPHEUS 本作オリジナル
+書体　Noto Sans CJK JP、Noto Serif CJK JP、DejaVu Sans
+
+参考資料
+警察庁『令和8年版 警察白書』第3章 第1節 第4項 ランサムウェアの情勢（2025年の国内報告）
+https://www.npa.go.jp/hakusyo/r08/honbun/html/cc3314000.html
+アサヒグループホールディングス　2025年10月14日発表（受注・出荷への影響）
+https://www.asahigroup-holdings.com/newsroom/detail/20251014-0101.html
+IPA『中小企業の情報セキュリティ対策ガイドライン 第4.0版』
+https://www.ipa.go.jp/security/guide/sme/ug65p90000019cbk-att/sme_guideline_v4.0.pdf
+米国CISAほか『#StopRansomware Guide』
+https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf
+Microsoft サポート『OneDrive を復元する』（履歴と復元条件の一例）
+https://support.microsoft.com/ja-jp/onedrive/restore-your-onedrive

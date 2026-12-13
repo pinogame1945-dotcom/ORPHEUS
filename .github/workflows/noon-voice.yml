@@ -2,12 +2,15 @@ name: Noon / dialogue master
 on:
   push:
     branches: [production/ransom-1200-1213]
-    paths: ['productions/noon/dialogue.txt','productions/noon/book.mjs','productions/noon/retakes.json','.github/workflows/noon-voice.yml']
+    paths: ['productions/noon/dialogue.txt','productions/noon/book.mjs','productions/noon/retakes.json']
 permissions:
   contents: read
 jobs:
   dialogue:
     runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        pass: [original, retakes]
     timeout-minutes: 24
     steps:
       - uses: actions/checkout@v4
@@ -16,11 +19,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: |
+      - env:
+          TAKE: ${{ matrix.pass }}
+        run: |
           node productions/noon/book.mjs
           python3 - <<'PY'
           import json,os
-          if not any(os.environ.get(k) for k in ['FULL_MASTER']):
+          if os.environ['TAKE'] == 'retakes':
               data=json.load(open('out/noon.json'))
               fixes=json.load(open('productions/noon/retakes.json'))
               data['scenes']=[dict(data['scenes'][int(k)],reading=v,original=int(k)) for k,v in fixes.items()]
@@ -50,7 +55,7 @@ jobs:
           cat out/prepare-metrics.json
       - uses: actions/upload-artifact@v4
         with:
-          name: noon-retakes
+          name: noon-${{ matrix.pass }}
           path: |
             out/noon-dialogue.flac
             out/timeline.json
