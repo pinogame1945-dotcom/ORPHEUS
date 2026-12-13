@@ -140,7 +140,7 @@
           "release": 8
         }
       },
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "market-price",
@@ -297,7 +297,7 @@
           "release": 8
         }
       },
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "big-company",
@@ -431,7 +431,7 @@
           "release": 8
         }
       },
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "table-tennis",
@@ -635,7 +635,7 @@
           "pose": "raise"
         }
       ],
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "library",
@@ -844,7 +844,7 @@
           }
         }
       ],
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "all-cases",
@@ -965,7 +965,7 @@
           "release": 8
         }
       },
-      "backgroundColor": "#eef3f8"
+      "background": "bg-chapter-card-ivory-wave-20261213"
     },
     {
       "id": "common",
@@ -1074,7 +1074,7 @@
           "release": 8
         }
       },
-      "backgroundColor": "#eef3f8"
+      "background": "bg-chapter-card-ivory-wave-20261213"
     },
     {
       "id": "search",
@@ -1287,7 +1287,7 @@
           "pose": "think"
         }
       ],
-      "backgroundColor": "#eef3f8"
+      "background": "bg-chapter-card-teal-abstract-20261213"
     },
     {
       "id": "world",
@@ -1420,7 +1420,7 @@
           "release": 8
         }
       },
-      "backgroundColor": "#eef3f8"
+      "background": "bg-blue-analysis-studio-20261213"
     },
     {
       "id": "next-chapter",
@@ -1748,10 +1748,10 @@
         "edge": "start",
         "offset": 0
       },
-      "x": 430,
-      "y": 240,
-      "width": 1060,
-      "height": 460,
+      "x": 550,
+      "y": 260,
+      "width": 820,
+      "height": 350,
       "z": 4,
       "fit": "contain"
     },
@@ -1769,10 +1769,10 @@
         "edge": "start",
         "offset": 0
       },
-      "x": 590,
-      "y": 90,
-      "width": 740,
-      "height": 700,
+      "x": 650,
+      "y": 125,
+      "width": 620,
+      "height": 650,
       "z": 4,
       "fit": "contain"
     },
@@ -1812,9 +1812,9 @@
         "offset": 0
       },
       "x": 35,
-      "y": 100,
+      "y": 145,
       "width": 420,
-      "height": 430,
+      "height": 385,
       "z": 4,
       "fit": "contain"
     },
@@ -1859,9 +1859,9 @@
         "offset": 0
       },
       "x": 500,
-      "y": 100,
+      "y": 145,
       "width": 420,
-      "height": 430,
+      "height": 385,
       "z": 4,
       "fit": "contain"
     },
@@ -1906,9 +1906,9 @@
         "offset": 0
       },
       "x": 965,
-      "y": 100,
+      "y": 145,
       "width": 420,
-      "height": 430,
+      "height": 385,
       "z": 4,
       "fit": "contain"
     },
@@ -1953,9 +1953,9 @@
         "offset": 0
       },
       "x": 1430,
-      "y": 100,
+      "y": 145,
       "width": 420,
-      "height": 430,
+      "height": 385,
       "z": 4,
       "fit": "contain"
     },
@@ -2352,10 +2352,10 @@
         "edge": "start",
         "offset": 0
       },
-      "x": 120,
-      "y": 70,
-      "width": 1680,
-      "height": 750,
+      "x": 160,
+      "y": 80,
+      "width": 1600,
+      "height": 710,
       "z": 4,
       "fit": "contain"
     },
@@ -2778,6 +2778,240 @@
       "height": 205,
       "fit": "contain",
       "z": 4
+    },
+    {
+      "id": "all-cases-tile-0",
+      "type": "shape",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 35,
+      "y": 102,
+      "width": 420,
+      "height": 570,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "all-cases-tile-1",
+      "type": "shape",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 500,
+      "y": 102,
+      "width": 420,
+      "height": 570,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "all-cases-tile-2",
+      "type": "shape",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 965,
+      "y": 102,
+      "width": 420,
+      "height": 570,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "all-cases-tile-3",
+      "type": "shape",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1430,
+      "y": 102,
+      "width": 420,
+      "height": 570,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "common-tile-0",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 35,
+      "y": 45,
+      "width": 420,
+      "height": 415,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "common-tile-1",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 500,
+      "y": 45,
+      "width": 420,
+      "height": 415,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "common-tile-2",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 965,
+      "y": 45,
+      "width": 420,
+      "height": 415,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "common-tile-3",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1430,
+      "y": 45,
+      "width": 420,
+      "height": 415,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#ffffff",
+        "stroke": "#cad6df",
+        "strokeWidth": 3,
+        "radius": 0.045
+      }
+    },
+    {
+      "id": "world-map-card",
+      "type": "shape",
+      "from": {
+        "speech": 32,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 34,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 76,
+      "y": 44,
+      "width": 1768,
+      "height": 792,
+      "z": 3,
+      "shape": {
+        "kind": "rect",
+        "fill": "#eef3f8",
+        "stroke": "#688ca9",
+        "strokeWidth": 4,
+        "radius": 0.04
+      }
     }
   ],
   "extraMotions": [
