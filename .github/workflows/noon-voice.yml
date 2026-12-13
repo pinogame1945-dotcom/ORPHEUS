@@ -2,7 +2,7 @@ name: Noon / dialogue master
 on:
   push:
     branches: [production/ransom-1200-1213]
-    paths: ['productions/noon/dialogue.txt','productions/noon/book.mjs','.github/workflows/noon-voice.yml']
+    paths: ['productions/noon/dialogue.txt','productions/noon/book.mjs','productions/noon/retakes.json','.github/workflows/noon-voice.yml']
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,14 @@ jobs:
           node-version: '22'
       - run: |
           node productions/noon/book.mjs
+          python3 - <<'PY'
+          import json,os
+          if not any(os.environ.get(k) for k in ['FULL_MASTER']):
+              data=json.load(open('out/noon.json'))
+              fixes=json.load(open('productions/noon/retakes.json'))
+              data['scenes']=[dict(data['scenes'][int(k)],reading=v,original=int(k)) for k,v in fixes.items()]
+              json.dump(data,open('out/noon.json','w'))
+          PY
           docker pull ghcr.io/voicevox/voicevox_engine@sha256:5bab72a79a45f2ad899a531200042800e149670d3b2ad7a5a1d66e5671ddfd3b &
           pull=$!
           which ffmpeg || (sudo apt-get -o Acquire::Retries=3 update && sudo apt-get install -y ffmpeg)
@@ -42,7 +50,7 @@ jobs:
           cat out/prepare-metrics.json
       - uses: actions/upload-artifact@v4
         with:
-          name: noon-dialogue
+          name: noon-retakes
           path: |
             out/noon-dialogue.flac
             out/timeline.json
