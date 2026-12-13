@@ -1,0 +1,18 @@
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+const registry=JSON.parse(await readFile(new URL('../src/openvideo_registry.json',import.meta.url),'utf8'));
+const upstream=JSON.parse(await readFile(new URL('../vendor/openvideo/UPSTREAM.json',import.meta.url),'utf8'));
+const slug=process.argv[2],s=registry.styles.find(x=>x.slug===slug);
+if(!s)throw Error('Choose a registered OpenVideo style: '+registry.styles.map(x=>x.slug).join(', '));
+await mkdir('public/openvideo',{recursive:true});await mkdir('out/openvideo',{recursive:true});
+const path='openvideo/'+slug+'.mp4';
+execFileSync('npx',['--no-install','remotion','render','src/openvideo.jsx',s.composition,'public/'+path,'--concurrency=1','--codec=h264','--crf=18','--overwrite',...(s.renderer==='webgl'?['--gl=swangle']:[])],{stdio:'inherit',timeout:1800000});
+const p=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json','public/'+path],{encoding:'utf8'}));
+const v=p.streams.find(x=>x.codec_type==='video');
+if(!v||v.width!==s.width||v.height!==s.height||v.avg_frame_rate!==s.fps+'/1'||Number(v.nb_read_frames)!==s.frames)throw Error('Invalid rendered format '+slug);
+execFileSync('ffmpeg',['-v','error','-xerror','-i','public/'+path,'-f','null','-'],{stdio:'inherit'});
+const hashes=execFileSync('ffmpeg',['-v','error','-i','public/'+path,'-map','0:v','-f','framemd5','-'],{encoding:'utf8'}).split('\n').filter(l=>l&&!l.startsWith('#')).map(l=>l.split(',').at(-1).trim());
+if(new Set(hashes).size<=20)throw Error('Unexpected static scene '+slug);
+const asset={id:'ovh-'+slug,kind:'video',path,duration:s.frames/s.fps,hasAudio:p.streams.some(x=>x.codec_type==='audio'),source:upstream.upstream+'/tree/'+upstream.revision+'/styles/'+slug,license:'MIT (source); upstream credits retained',credit:'ZLHad and OpenVideoHarness contributors'};
+await writeFile('out/openvideo/'+slug+'-manifest.json',JSON.stringify({version:1,actors:[],assets:[asset]},null,2)+'\n');
+console.log(JSON.stringify({slug,frames:s.frames,uniqueFrames:new Set(hashes).size,asset}));
