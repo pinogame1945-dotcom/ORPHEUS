@@ -97,6 +97,10 @@
     "styles/map-explainer/swatch.js": "361a5aa3b306b8c25284f70074d996228fbfdf10",
     "styles/map-explainer/tokens.json": "2fd6ab27f4900a2ae1a01ead083cdd4af1b59c15",
     "styles/swiss-grid-type/swatch.js": "b834ed76028c457acf1e5f9fd4ff3a3db7984e20",
-    "styles/swiss-grid-type/tokens.json": "93941842ceac67da5a6649aaa13dd5157f5ecb33"
+    "styles/swiss-grid-type/tokens.json": "93941842ceac67da5a6649aaa13dd5157f5ecb33",
+    "styles/y2k-chrome/swatch.js": "8084eab346298b9ea9bf3841f34cfb1128d8e478",
+    "styles/y2k-chrome/tokens.json": "91107974757527c923a183ec99d6b7ebcf652411",
+    "styles/walk-in-world/swatch.js": "3fb25eaf0c1a9ffbf76fe328acbc9f4865ba9263",
+    "styles/walk-in-world/tokens.json": "8b884e7b0c1a9654f639f3809074b398e9edaf68"
   }
 }
