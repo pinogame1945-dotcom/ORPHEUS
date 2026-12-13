@@ -272,6 +272,127 @@
       "spec": 1,
       "poster": 3,
       "beats": null
+    },
+    {
+      "slug": "iso-anatomy",
+      "composition": "OpenVideoIsoAnatomy",
+      "renderer": "canvas2d",
+      "name": "等軸投影・機構分解",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "shadow-puppet",
+      "composition": "OpenVideoShadowPuppet",
+      "renderer": "canvas2d",
+      "name": "影絵人形",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "silhouette-papercut",
+      "composition": "OpenVideoPapercut",
+      "renderer": "canvas2d",
+      "name": "切り絵",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "archival-pan-zoom",
+      "composition": "OpenVideoArchival",
+      "renderer": "canvas2d",
+      "name": "資料写真・パンとズーム",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "visual-investigation",
+      "composition": "OpenVideoInvestigation",
+      "renderer": "canvas2d",
+      "name": "調査・証拠の可視化",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.9,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "slug": "fui-hud",
+      "composition": "OpenVideoFuiHud",
+      "renderer": "canvas2d",
+      "name": "未来型HUD",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "pastel-ui",
+      "composition": "OpenVideoPastelUI",
+      "renderer": "canvas2d",
+      "name": "パステルUI",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "neon-step-print",
+      "composition": "OpenVideoNeonStep",
+      "renderer": "canvas2d",
+      "name": "ネオン・残像印刷",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
     }
   ]
 }
