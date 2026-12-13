@@ -3,9 +3,19 @@
     {
       "id": "ch01",
       "title": "第一章　何かがおかしい",
-      "runId": "49039619875",
+      "runId": "49060951414",
+      "headSha": "c9eff8a0c9b8c60ab0c0e8e8196b392d19486c71",
       "artifact": "ORPHEUS-cyber-revolution-ch01-concise-remake",
       "video": "cyber-revolution-ch01-remake-full.mp4",
+      "srt": "stage.srt"
+    },
+    {
+      "id": "ch02",
+      "title": "第二章　変わり始めた攻撃の形",
+      "runId": "49060962693",
+      "headSha": "cf1f629b75a059a9b104180a6015ab8daae6ca96",
+      "artifact": "ORPHEUS-cyber-revolution-ch02",
+      "video": "cyber-revolution-ch02.mp4",
       "srt": "stage.srt"
     }
   ]
