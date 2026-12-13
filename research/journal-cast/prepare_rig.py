@@ -1,0 +1,42 @@
+from pathlib import Path
+from PIL import Image
+import numpy as np, cv2 as cv, zipfile, argparse, io
+cv.setNumThreads(2)
+NAMES=('face_base','eye_L','eye_R','mouth','eye_L_closed','eye_R_closed','mouth_closed')
+FEATURES={
+'eye_L':{'poly':[(241,299),(252,292),(266,284),(265,280),(277,283),(293,279),(310,274),(325,271),(338,273),(345,276),(339,280),(348,288),(343,290),(346,303),(346,315),(341,322),(327,328),(309,334),(293,336),(282,335),(267,328),(260,318),(256,307),(249,309),(251,302)],'closed':[(258,297),(273,302),(291,302),(310,297),(329,287),(338,283)],'pivot':[298,302],'slope':-.24},
+'eye_R':{'poly':[(392,261),(407,252),(422,248),(440,244),(458,242),(463,239),(473,242),(484,246),(499,244),(494,251),(502,256),(492,258),(490,269),(487,281),(480,292),(466,300),(451,303),(437,305),(424,303),(411,298),(404,289),(403,279),(405,270),(393,273),(398,266)],'closed':[(405,263),(420,270),(437,271),(453,267),(471,257),(484,254)],'pivot':[446,273],'slope':-.14},
+'mouth':{'poly':[(384,362),(391,361),(398,367),(401,374),(397,380),(390,381),(383,378),(381,371)],'closed':[(383,371),(388,374),(394,374),(399,371)],'pivot':[391,371],'slope':0.0}}
+def main(assets,out):
+ out.mkdir(parents=True,exist_ok=True)
+ zd=out/'a';zd.mkdir(exist_ok=True);md=out/'b';md.mkdir(exist_ok=True)
+ with zipfile.ZipFile(assets/'journal-rig-v02.zip') as z:
+  for name in NAMES:
+   (zd/(name+'.png')).write_bytes(z.read('journal_rig_v02/'+name+'.png'))
+  source=Image.open(io.BytesIO(z.read('journal_rig_v02/original.png'))).convert('RGBA');source.thumbnail((800,800),Image.Resampling.LANCZOS);source.save(zd/'original.png')
+ im=Image.open(assets/'journal-metan-original.png').convert('RGBA');im.thumbnail((768,768),Image.Resampling.LANCZOS)
+ assert im.size==(768,702),im.size
+ im.save(md/'original.png');original=np.array(im);rgb=original[:,:,:3].copy();base=rgb.copy();h,w=rgb.shape[:2]
+ for name,f in FEATURES.items():
+  mask=np.zeros((h,w),np.uint8);cv.fillPoly(mask,[np.asarray(f['poly'],np.int32)],255)
+  expanded=cv.dilate(mask,np.ones((3,3),np.uint8));inp=cv.inpaint(base,expanded,5,cv.INPAINT_TELEA)
+  yy,xx=np.mgrid[:h,:w];x,y=f['pivot']
+  sample=(abs(xx-x)<70)&(abs(yy-y)<55)&(expanded==0)&(rgb[:,:,0]>220)&(rgb[:,:,1]>175)&(rgb[:,:,2]>145)&(rgb[:,:,0]>rgb[:,:,1])&(rgb[:,:,1]>rgb[:,:,2]-5)
+  coords=np.column_stack([np.ones(sample.sum()),xx[sample]-x,yy[sample]-y]);colours=rgb[sample]
+  if len(colours)>30:
+   coef=np.linalg.lstsq(coords,colours,rcond=None)[0];plane=np.clip(coef[0]+(xx-x)[:,:,None]*coef[1]+(yy-y)[:,:,None]*coef[2],0,255)
+   weight=np.clip((cv.distanceTransform(mask,cv.DIST_L2,5)-1)/5,0,1)[:,:,None];inp=np.uint8(inp*(1-weight)+plane*weight)
+  alpha=cv.GaussianBlur(mask.astype(np.float32)/255,(3,3),.5)
+  rr,gg,bb=rgb.astype(np.float32).transpose(2,0,1);hair=(rr>gg*1.22)&(bb>gg*1.08)&(gg<185)&(rr>145);alpha[hair]=0
+  a=alpha[:,:,None];base=np.uint8(np.round(base*(1-a)+inp*a))
+  layer=np.dstack([rgb,np.uint8(alpha*original[:,:,3])]);Image.fromarray(layer).save(md/(name+'.png'))
+  curve=np.zeros((h*2,w*2,4),np.uint8);p=np.asarray(f['closed'],np.int32)*2
+  cv.polylines(curve,[p],False,(53,34,51,255) if name.startswith('eye') else (143,77,83,255),5 if name.startswith('eye') else 3,cv.LINE_AA)
+  Image.fromarray(cv.resize(curve,(w,h),interpolation=cv.INTER_AREA)).save(md/(name+'_closed.png'))
+ Image.fromarray(np.dstack([base,original[:,:,3]])).save(md/'face_base.png')
+ for s in ('a','b'):
+  for n in (*NAMES,'original'):
+   assert Image.open(out/s/(n+'.png')).mode=='RGBA'
+ print('Prepared journal rig layers',out)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('assets',type=Path);p.add_argument('out',type=Path);a=p.parse_args();main(a.assets,a.out)

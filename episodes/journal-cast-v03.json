@@ -1,0 +1,107 @@
+{
+  "title": "週刊ずんだジャーナル・試作",
+  "scenes": [
+    {
+      "speaker": "a",
+      "text": "ニュースの時間なのだ。今日のテーマは、お金の流れなのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "報道された事実と、私たちの推測は、きちんと分けて考えるわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "でも、ニュースだけでは見えてこないものもあるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "そうね。そこで制度の背景や、関係者の利害を調べていくの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "なるほど。表面だけじゃなく、裏側まで見るのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "それでは、週刊ずんだジャーナル。始めましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    }
+  ]
+}
