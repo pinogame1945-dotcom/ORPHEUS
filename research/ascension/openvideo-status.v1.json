@@ -1,0 +1,902 @@
+{
+  "version": 1,
+  "asOf": "2026-12-13",
+  "upstream": "https://github.com/ZLHad/OpenVideoHarness",
+  "revision": "2f27ff28897ed1be7f2c7578f64f20c2599082ce",
+  "sourceFiles": 95,
+  "counts": {
+    "total": 43,
+    "integrated": 39,
+    "renderPass": 39,
+    "deferred": 4
+  },
+  "frames": 6780,
+  "compositionProof": {
+    "runId": 49100099162,
+    "style": "watercolor-pastoral",
+    "result": "pass"
+  },
+  "entries": [
+    {
+      "slug": "watercolor-pastoral",
+      "composition": "OpenVideoWatercolor",
+      "renderer": "canvas2d",
+      "name": "水彩画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourcePath": "vendor/openvideo/styles/watercolor-pastoral/swatch.js",
+      "sourceBlob": "2ae5dedbc55361a68ec2394b842eac7b21bdbbe8",
+      "runId": 49101292185,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "blueprint",
+      "composition": "OpenVideoBlueprint",
+      "renderer": "canvas2d",
+      "name": "設計図",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourcePath": "vendor/openvideo/styles/blueprint/swatch.js",
+      "sourceBlob": "3701a8b542281adacbd0875a7deffd5bc2cfe110",
+      "runId": 49101292185,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "dark-math",
+      "composition": "OpenVideoDarkMath",
+      "renderer": "canvas2d",
+      "name": "数学解説",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourcePath": "vendor/openvideo/styles/dark-math/swatch.js",
+      "sourceBlob": "4e138b96fa401298a7be8d7c719c7cd28a05a552",
+      "runId": 49101292185,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "cutout-jazz",
+      "composition": "OpenVideoCutoutJazz",
+      "renderer": "canvas2d",
+      "name": "切り紙ジャズ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourcePath": "vendor/openvideo/styles/cutout-jazz/swatch.js",
+      "sourceBlob": "388b928eec95fa21b426f7a12a2f7e17daa75ced",
+      "runId": 49101292185,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "halftone-comic",
+      "composition": "OpenVideoHalftoneComic",
+      "renderer": "webgl",
+      "name": "網点漫画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourcePath": "vendor/openvideo/styles/halftone-comic/swatch.js",
+      "sourceBlob": "2c91204382b1835be90b7256202c6a5707108110",
+      "runId": 49101292185,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "ink-wash",
+      "composition": "OpenVideoInkWash",
+      "renderer": "webgl",
+      "name": "水墨画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourcePath": "vendor/openvideo/styles/ink-wash/swatch.js",
+      "sourceBlob": "19d769ea3252a916289f3eb930aa7cf8fcf84dff",
+      "runId": 49101292185,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "risograph",
+      "composition": "OpenVideoRisograph",
+      "renderer": "webgl",
+      "name": "リソグラフ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "sourcePath": "vendor/openvideo/styles/risograph/swatch.js",
+      "sourceBlob": "e99be4811c4dbfa1b9dea6865d508cce949fda06",
+      "runId": 49101292185,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "chalkboard",
+      "composition": "OpenVideoChalkboard",
+      "renderer": "canvas2d",
+      "name": "黒板手描き",
+      "frames": 300,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 8,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          9
+        ],
+        "close": [
+          9,
+          10
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/chalkboard/swatch.js",
+      "sourceBlob": "fa94cb1ff6fa90b07db9f472daaab76e4ec757e7",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "gold-line-dark",
+      "composition": "OpenVideoGoldLine",
+      "renderer": "canvas2d",
+      "name": "金線描画",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 6.4,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/gold-line-dark/swatch.js",
+      "sourceBlob": "768eaec12f18151130ccd7951e4b530dc104c135",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "whiteboard",
+      "composition": "OpenVideoWhiteboard",
+      "renderer": "canvas2d",
+      "name": "ホワイトボード",
+      "frames": 300,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 8,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          9
+        ],
+        "close": [
+          9,
+          10
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/whiteboard/swatch.js",
+      "sourceBlob": "a678623bcf8182651ecf39c9f036bc4fa0f6c286",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "era-media-relay",
+      "composition": "OpenVideoEraMedia",
+      "renderer": "canvas2d",
+      "name": "時代別画材",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.05,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/era-media-relay/swatch.js",
+      "sourceBlob": "9be7dad0c8a906c4595782dd3d4b4c2e9222c31d",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "guochao-festive",
+      "composition": "OpenVideoFestive",
+      "renderer": "canvas2d",
+      "name": "伝統版画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/guochao-festive/swatch.js",
+      "sourceBlob": "3d12f28aa046d0cbb645d930c5c2c317d997bdca",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "dunhuang-mural",
+      "composition": "OpenVideoMural",
+      "renderer": "canvas2d",
+      "name": "敦煌壁画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/dunhuang-mural/swatch.js",
+      "sourceBlob": "a0cbbde90fb834a506f80e04cac2540cfe5aaece",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "lacquer-screen",
+      "composition": "OpenVideoLacquer",
+      "renderer": "canvas2d",
+      "name": "漆金屏風",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.4,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/lacquer-screen/swatch.js",
+      "sourceBlob": "e2905e2ebed5980aec80abc9ac2729fb70e66cc3",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "pixel-16bit",
+      "composition": "OpenVideoPixel16",
+      "renderer": "canvas2d",
+      "name": "16bitゲーム",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/pixel-16bit/swatch.js",
+      "sourceBlob": "136e7f61c935877322a0fbcca26c9e207d170fd2",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "crt-terminal",
+      "composition": "OpenVideoCRT",
+      "renderer": "webgl",
+      "name": "CRT端末",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/crt-terminal/swatch.js",
+      "sourceBlob": "6abe0d09de69c7a00f8cf59caee0a0c5e2c7d5b2",
+      "runId": 49102443410,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "iso-anatomy",
+      "composition": "OpenVideoIsoAnatomy",
+      "renderer": "canvas2d",
+      "name": "等軸投影・機構分解",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/iso-anatomy/swatch.js",
+      "sourceBlob": "0459d65438fa494b12770a3b4e3dfb84c3fa0f60",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "shadow-puppet",
+      "composition": "OpenVideoShadowPuppet",
+      "renderer": "canvas2d",
+      "name": "影絵人形",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/shadow-puppet/swatch.js",
+      "sourceBlob": "447b81fc23d7b9be4150f304a32064be4a705d56",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "silhouette-papercut",
+      "composition": "OpenVideoPapercut",
+      "renderer": "canvas2d",
+      "name": "切り絵",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/silhouette-papercut/swatch.js",
+      "sourceBlob": "64fb9711656e5466a994c1ae7358d2075483ff62",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "archival-pan-zoom",
+      "composition": "OpenVideoArchival",
+      "renderer": "canvas2d",
+      "name": "資料写真・パンとズーム",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/archival-pan-zoom/swatch.js",
+      "sourceBlob": "c2b1b9dd0c8d3cd97f4cc974199737170ac0b68b",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "visual-investigation",
+      "composition": "OpenVideoInvestigation",
+      "renderer": "canvas2d",
+      "name": "調査・証拠の可視化",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.9,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/visual-investigation/swatch.js",
+      "sourceBlob": "9ec5f3a965bd433293d8f122b15147e65a1c5818",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "fui-hud",
+      "composition": "OpenVideoFuiHud",
+      "renderer": "canvas2d",
+      "name": "未来型HUD",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/fui-hud/swatch.js",
+      "sourceBlob": "1ab8302fbe6e7df6c2b91fd64c6e3568e8a44bff",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "pastel-ui",
+      "composition": "OpenVideoPastelUI",
+      "renderer": "canvas2d",
+      "name": "パステルUI",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/pastel-ui/swatch.js",
+      "sourceBlob": "e9cc045d5b40cb2645d29ba37ee752db6116de61",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "neon-step-print",
+      "composition": "OpenVideoNeonStep",
+      "renderer": "canvas2d",
+      "name": "ネオン・残像印刷",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/neon-step-print/swatch.js",
+      "sourceBlob": "d34cf9263f24858e4ec0062050781f0748247d27",
+      "runId": 49103428895,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "scratched-type",
+      "composition": "OpenVideoScratchedType",
+      "renderer": "canvas2d",
+      "name": "傷・削り文字",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/scratched-type/swatch.js",
+      "sourceBlob": "ab923736828c208c8af9b46c5a31b3f0fd9d1d18",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "symmetry-pastel",
+      "composition": "OpenVideoSymmetryPastel",
+      "renderer": "canvas2d",
+      "name": "対称構図・パステル",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/symmetry-pastel/swatch.js",
+      "sourceBlob": "0fe179230e90460ac16ca742bac5beae2157320a",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "synthwave-outrun",
+      "composition": "OpenVideoSynthwave",
+      "renderer": "webgl",
+      "name": "80年代風ネオン",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/synthwave-outrun/swatch.js",
+      "sourceBlob": "a9971f2a425cd4a2fec1295d624557db7580e2fd",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "bouncy-flat-2d",
+      "composition": "OpenVideoBouncyFlat",
+      "renderer": "canvas2d",
+      "name": "弾むフラットアニメ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/bouncy-flat-2d/swatch.js",
+      "sourceBlob": "9e59ce64d20f96708cd8b572de80b72b53588e4a",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "deep-space-explainer",
+      "composition": "OpenVideoDeepSpace",
+      "renderer": "webgl",
+      "name": "宇宙科学解説",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 6.2,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/deep-space-explainer/swatch.js",
+      "sourceBlob": "679e4420df3b7e5274a2107e33e8949427edf84f",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "monumental-scifi",
+      "composition": "OpenVideoMonumentalSciFi",
+      "renderer": "canvas2d",
+      "name": "巨大構造物SF",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/monumental-scifi/swatch.js",
+      "sourceBlob": "6c466ead898ba4fb89f50046b724ed8e58c47c24",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "product-keynote",
+      "composition": "OpenVideoProductKeynote",
+      "renderer": "webgl",
+      "name": "製品発表・立体描画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/product-keynote/swatch.js",
+      "sourceBlob": "5805af5f6176f5edf7143433daf747de0112b8fc",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "bubble-chart-story",
+      "composition": "OpenVideoBubbleChart",
+      "renderer": "canvas2d",
+      "name": "バブルチャート",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/bubble-chart-story/swatch.js",
+      "sourceBlob": "94d81d4c7c3f7078374954559dbfade6153b19ff",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "clockwork-map",
+      "composition": "OpenVideoClockworkMap",
+      "renderer": "canvas2d",
+      "name": "機械仕掛け地図",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/clockwork-map/swatch.js",
+      "sourceBlob": "925447fd6db6292cdc7f6e4219762c79baeb9b7a",
+      "runId": 49105602258,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "editorial-data",
+      "composition": "OpenVideoEditorialData",
+      "renderer": "canvas2d",
+      "name": "雑誌風データ解説",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/editorial-data/swatch.js",
+      "sourceBlob": "bcb8fc6c39758dc0024f579128489ca1cb38b3f7",
+      "runId": 49106679101,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "isotype",
+      "composition": "OpenVideoIsotype",
+      "renderer": "canvas2d",
+      "name": "ピクトグラム統計",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/isotype/swatch.js",
+      "sourceBlob": "5f4bbb54473d3ef3a74407768c219ec55dae4038",
+      "runId": 49106679101,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "map-explainer",
+      "composition": "OpenVideoMapExplainer",
+      "renderer": "canvas2d",
+      "name": "地形・地図解説",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 5.6,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      },
+      "sourcePath": "vendor/openvideo/styles/map-explainer/swatch.js",
+      "sourceBlob": "361a5aa3b306b8c25284f70074d996228fbfdf10",
+      "runId": 49106679101,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "swiss-grid-type",
+      "composition": "OpenVideoSwissGrid",
+      "renderer": "canvas2d",
+      "name": "スイス式組版",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/swiss-grid-type/swatch.js",
+      "sourceBlob": "b834ed76028c457acf1e5f9fd4ff3a3db7984e20",
+      "runId": 49106679101,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "y2k-chrome",
+      "composition": "OpenVideoY2KChrome",
+      "renderer": "webgl",
+      "name": "メタリック美術",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/y2k-chrome/swatch.js",
+      "sourceBlob": "8084eab346298b9ea9bf3841f34cfb1128d8e478",
+      "runId": 49106679101,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    },
+    {
+      "slug": "walk-in-world",
+      "composition": "OpenVideoWalkInWorld",
+      "renderer": "webgl",
+      "name": "3D空間移動",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null,
+      "sourcePath": "vendor/openvideo/styles/walk-in-world/swatch.js",
+      "sourceBlob": "3fb25eaf0c1a9ffbf76fe328acbc9f4865ba9263",
+      "runId": 49106679101,
+      "render": "pass",
+      "implementation": "vendored original sample scene; not arbitrary-script template",
+      "visualComparison": "not_performed"
+    }
+  ],
+  "deferred": [
+    {
+      "slug": "brutalist-meme",
+      "reason": "Original gallery-crop.jpg binary dependency not imported"
+    },
+    {
+      "slug": "paper-desk-dossier",
+      "reason": "Two original photographs not imported"
+    },
+    {
+      "slug": "tabletop-miniature",
+      "reason": "Blender/Cycles and GPL source integration deferred"
+    },
+    {
+      "slug": "dark-studio-3d",
+      "reason": "Blender/Cycles and GPL source integration deferred"
+    }
+  ],
+  "limitations": [
+    "Original sample content, not general parameterized scenes",
+    "Original audio not integrated",
+    "Font substitution, Japanese localization and side-by-side visual equivalence not verified",
+    "No automatic routing from ordinary production script",
+    "No Blender runtime"
+  ]
+}
