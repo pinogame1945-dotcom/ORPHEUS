@@ -120,7 +120,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -141,7 +141,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -272,7 +272,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -293,7 +293,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -432,7 +432,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -453,7 +453,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -595,7 +595,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -616,7 +616,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -799,7 +799,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -820,7 +820,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -951,7 +951,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -972,7 +972,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1092,7 +1092,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1113,7 +1113,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1199,7 +1199,7 @@
       "captionStyles": {
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1330,7 +1330,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1351,7 +1351,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1490,7 +1490,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1511,7 +1511,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1663,7 +1663,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1684,7 +1684,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1820,7 +1820,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1841,7 +1841,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -1994,7 +1994,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2015,7 +2015,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2181,7 +2181,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2202,7 +2202,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2316,7 +2316,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2337,7 +2337,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2457,7 +2457,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2478,7 +2478,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2683,7 +2683,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2704,7 +2704,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2835,7 +2835,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -2856,7 +2856,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3061,7 +3061,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3082,7 +3082,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3213,7 +3213,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3234,7 +3234,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3354,7 +3354,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3375,7 +3375,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3569,7 +3569,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3590,7 +3590,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3770,7 +3770,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3791,7 +3791,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3927,7 +3927,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -3948,7 +3948,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4079,7 +4079,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4100,7 +4100,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4269,7 +4269,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4290,7 +4290,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4511,7 +4511,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4532,7 +4532,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4663,7 +4663,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4684,7 +4684,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4815,7 +4815,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4836,7 +4836,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -4983,7 +4983,7 @@
       "captionStyles": {
         "left": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
@@ -5004,7 +5004,7 @@
         },
         "right": {
           "fontSize": 48,
-          "maxWidth": 850,
+          "maxWidth": 1280,
           "maxLines": 2,
           "maxStack": 1,
           "y": 820,
