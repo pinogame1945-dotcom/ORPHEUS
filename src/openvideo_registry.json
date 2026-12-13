@@ -527,6 +527,101 @@
       "spec": 1,
       "poster": 3,
       "beats": null
+    },
+    {
+      "slug": "editorial-data",
+      "composition": "OpenVideoEditorialData",
+      "renderer": "canvas2d",
+      "name": "雑誌風データ解説",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "isotype",
+      "composition": "OpenVideoIsotype",
+      "renderer": "canvas2d",
+      "name": "ピクトグラム統計",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "map-explainer",
+      "composition": "OpenVideoMapExplainer",
+      "renderer": "canvas2d",
+      "name": "地形・地図解説",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 5.6,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "slug": "swiss-grid-type",
+      "composition": "OpenVideoSwissGrid",
+      "renderer": "canvas2d",
+      "name": "スイス式組版",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "y2k-chrome",
+      "composition": "OpenVideoY2KChrome",
+      "renderer": "webgl",
+      "name": "メタリック美術",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "walk-in-world",
+      "composition": "OpenVideoWalkInWorld",
+      "renderer": "webgl",
+      "name": "3D空間移動",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
     }
   ]
 }
