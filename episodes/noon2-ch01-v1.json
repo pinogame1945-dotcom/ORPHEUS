@@ -881,7 +881,7 @@
           "prosody": {
             "speedScale": 1.08
           },
-          "text": "しかも参加者は結果的にエネルギー不足だったの。"
+          "text": "著者は参加者がエネルギー不足だったと解釈しているわ。"
         }
       ],
       "narrator": "metan",
@@ -1030,7 +1030,7 @@
           "prosody": {
             "speedScale": 1.08
           },
-          "text": "研究の確実性は低いの。"
+          "text": "ただし研究の確実性は低いか、非常に低いの。"
         }
       ],
       "narrator": "metan",
@@ -3825,7 +3825,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 4
       },
       "to": {
         "speech": 21,
@@ -3943,7 +3943,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 8
       },
       "to": {
         "speech": 21,
@@ -4061,7 +4061,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 12
       },
       "to": {
         "speech": 21,
@@ -4179,7 +4179,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 16
       },
       "to": {
         "speech": 21,
@@ -4297,7 +4297,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 20
       },
       "to": {
         "speech": 21,
@@ -4415,7 +4415,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 24
       },
       "to": {
         "speech": 21,
@@ -4533,7 +4533,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 28
       },
       "to": {
         "speech": 21,
@@ -4651,7 +4651,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 32
       },
       "to": {
         "speech": 21,
@@ -4769,7 +4769,7 @@
       "from": {
         "speech": 20,
         "edge": "start",
-        "offset": 0
+        "offset": 36
       },
       "to": {
         "speech": 21,
@@ -6413,7 +6413,7 @@
       "from": {
         "speech": 28,
         "edge": "start",
-        "offset": 0
+        "offset": 7
       },
       "to": {
         "speech": 30,
@@ -6434,7 +6434,7 @@
       "from": {
         "speech": 28,
         "edge": "start",
-        "offset": 0
+        "offset": 14
       },
       "to": {
         "speech": 30,
@@ -6455,7 +6455,7 @@
       "from": {
         "speech": 28,
         "edge": "start",
-        "offset": 0
+        "offset": 21
       },
       "to": {
         "speech": 30,
@@ -6476,7 +6476,7 @@
       "from": {
         "speech": 28,
         "edge": "start",
-        "offset": 0
+        "offset": 28
       },
       "to": {
         "speech": 30,
@@ -6613,7 +6613,7 @@
       "id": "c01-14-row0",
       "type": "text",
       "x": 150,
-      "y": 265,
+      "y": 249,
       "width": 430,
       "height": 80,
       "z": 4,
@@ -6733,7 +6733,7 @@
       "id": "c01-14-row1",
       "type": "text",
       "x": 150,
-      "y": 410,
+      "y": 394,
       "width": 430,
       "height": 80,
       "z": 4,
@@ -6853,7 +6853,7 @@
       "id": "c01-14-row2",
       "type": "text",
       "x": 150,
-      "y": 555,
+      "y": 539,
       "width": 430,
       "height": 80,
       "z": 4,
@@ -7197,7 +7197,7 @@
       "from": {
         "speech": 33,
         "edge": "start",
-        "offset": 0
+        "offset": 5
       },
       "to": {
         "speech": 35,
@@ -7218,7 +7218,7 @@
       "from": {
         "speech": 33,
         "edge": "start",
-        "offset": 0
+        "offset": 10
       },
       "to": {
         "speech": 35,
@@ -7239,7 +7239,7 @@
       "from": {
         "speech": 33,
         "edge": "start",
-        "offset": 0
+        "offset": 15
       },
       "to": {
         "speech": 35,
@@ -7260,7 +7260,7 @@
       "from": {
         "speech": 33,
         "edge": "start",
-        "offset": 0
+        "offset": 20
       },
       "to": {
         "speech": 35,
@@ -7403,6 +7403,75 @@
       "to": "end",
       "asset": "prop-fitness-scoop-20261213",
       "fit": "contain"
+    },
+    {
+      "id": "c01-14-value0",
+      "type": "text",
+      "text": "0.07［−0.248, 0.395］",
+      "x": 125,
+      "y": 350,
+      "width": 460,
+      "height": 48,
+      "fontSize": 28,
+      "color": "#52687e",
+      "background": "transparent",
+      "align": "center",
+      "padding": 0,
+      "z": 4,
+      "from": {
+        "speech": 30,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 33,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "c01-14-value1",
+      "type": "text",
+      "text": "−0.08［−0.398, 0.244］",
+      "x": 125,
+      "y": 495,
+      "width": 460,
+      "height": 48,
+      "fontSize": 28,
+      "color": "#52687e",
+      "background": "transparent",
+      "align": "center",
+      "padding": 0,
+      "z": 4,
+      "from": {
+        "speech": 30,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 33,
+        "edge": "start"
+      }
+    },
+    {
+      "id": "c01-14-value2",
+      "type": "text",
+      "text": "0.70［0.005, 1.388］",
+      "x": 125,
+      "y": 640,
+      "width": 460,
+      "height": 48,
+      "fontSize": 28,
+      "color": "#52687e",
+      "background": "transparent",
+      "align": "center",
+      "padding": 0,
+      "z": 4,
+      "from": {
+        "speech": 30,
+        "edge": "start"
+      },
+      "to": {
+        "speech": 33,
+        "edge": "start"
+      }
     }
   ],
   "extraMotions": [
