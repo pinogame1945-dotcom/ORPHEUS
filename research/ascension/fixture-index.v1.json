@@ -1432,7 +1432,7 @@
       "video": "out/ascension-jp-004/A015-anime-impact.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1448,7 +1448,7 @@
       "video": "out/ascension-jp-004/A060-hit-counter.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1464,7 +1464,7 @@
       "video": "out/ascension-jp-004/A061-perspective-snap.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1480,7 +1480,7 @@
       "video": "out/ascension-jp-004/A062-impact-propagation.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1496,7 +1496,7 @@
       "video": "out/ascension-jp-004/A063-fracture.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1512,7 +1512,7 @@
       "video": "out/ascension-jp-004/A064-speed-ramp-freeze.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1528,7 +1528,7 @@
       "video": "out/ascension-jp-004/A065-spotlight-title.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1544,7 +1544,7 @@
       "video": "out/ascension-jp-004/A066-riso-impact.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1560,7 +1560,7 @@
       "video": "out/ascension-jp-004/A067-tear-streak.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1576,7 +1576,7 @@
       "video": "out/ascension-jp-004/A068-scanline-assemble.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1592,7 +1592,7 @@
       "video": "out/ascension-jp-004/S016-dark-math.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1608,7 +1608,7 @@
       "video": "out/ascension-jp-004/S017-risograph.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1624,7 +1624,7 @@
       "video": "out/ascension-jp-004/S018-papercut.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1640,7 +1640,7 @@
       "video": "out/ascension-jp-004/S019-symmetry-pastel.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1656,7 +1656,7 @@
       "video": "out/ascension-jp-004/S020-monumental-scifi.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     },
     {
@@ -1672,7 +1672,7 @@
       "video": "out/ascension-jp-004/P001-last-signal.mp4",
       "runId": 49085603370,
       "compile": "pass",
-      "render": "pending",
+      "render": "pass",
       "implementation": "fixed research fixture; adapt native scene/layers, not a callable parameterized recipe"
     }
   ],
