@@ -1,0 +1,3722 @@
+{
+  "version": 1,
+  "title": "変わり始めた攻撃の形",
+  "typography": {
+    "fontPreset": "keifont"
+  },
+  "scenes": [
+    {
+      "id": "motive",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-blue-analysis-studio-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "ランサムウェアじゃないなら、何が目的なのだ？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        },
+        {
+          "actor": "metan",
+          "text": "例えば、個人情報を盗むことね。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "データを人質に取るんじゃなくて？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ]
+        },
+        {
+          "actor": "metan",
+          "text": "データそのものがお金になるのよ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "se": {
+            "asset": "se-price",
+            "frames": 20,
+            "gain": 0.18
+          }
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-nandeshou",
+        "gain": 0.085,
+        "fadeIn": 12,
+        "fadeOut": 12,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "market-price",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-blue-analysis-studio-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "日本人のものとみられる個人情報、420万件。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "captionText": "日本人のものとみられる個人情報、\n420万件。"
+        },
+        {
+          "actor": "metan",
+          "text": "約4万円で売りに出されていたそうよ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "se": {
+            "asset": "se-dodon",
+            "frames": 20,
+            "gain": 0.18
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "420万件で4万円！？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "surprised",
+          "pose": "raise"
+        },
+        {
+          "actor": "zundamon",
+          "text": "僕の個人情報、1円の価値すらないのだ！？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "surprised",
+          "pose": "raise",
+          "se": {
+            "asset": "se-chiin",
+            "frames": 24,
+            "gain": 0.18
+          }
+        },
+        {
+          "actor": "metan",
+          "text": "大量に集めるから商売になるのよ。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ]
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-nandeshou",
+        "gain": 0.085,
+        "fadeIn": 12,
+        "fadeOut": 12,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "big-company",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-office-day-01",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "でも、狙うなら大企業なのだ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "happy"
+        },
+        {
+          "actor": "zundamon",
+          "text": "その方が儲かりそうなのだ！",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "happy"
+        },
+        {
+          "actor": "metan",
+          "text": "そう思うでしょ？",
+          "gain": 0.88,
+          "gapFrames": 15,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "違うのだ？",
+          "gain": 0.88,
+          "gapFrames": 15,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-kaeru",
+        "gain": 0.085,
+        "fadeIn": 12,
+        "fadeOut": 12,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "table-tennis",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-gymnasium-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "卓球大会の参加申込サイト。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "se": {
+            "asset": "se-pa",
+            "frames": 10,
+            "gain": 0.18
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "え？",
+          "gain": 0.88,
+          "gapFrames": 7,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-railway-landscape-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "観光列車の予約サイト。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "se": {
+            "asset": "se-pa",
+            "frames": 10,
+            "gain": 0.18
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "ええ？",
+          "gain": 0.88,
+          "gapFrames": 7,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "surprised",
+          "pose": "raise"
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-library-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "図書室の蔵書検索システム。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "se": {
+            "asset": "se-pa",
+            "frames": 10,
+            "gain": 0.18
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "図書室まで！？",
+          "gain": 0.88,
+          "gapFrames": 8,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "surprised",
+          "pose": "raise"
+        }
+      ]
+    },
+    {
+      "id": "flowers",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-office-day-01",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "葬儀会社の供花注文サイト。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "se": {
+            "asset": "se-pa",
+            "frames": 10,
+            "gain": 0.18
+          }
+        },
+        {
+          "actor": "zundamon",
+          "text": "もう何でもありなのだ！！",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "prosody": {
+            "speedScale": 1.2
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "surprised",
+          "pose": "raise",
+          "se": {
+            "asset": "se-tsukkomi",
+            "frames": 12,
+            "gain": 0.18
+          }
+        }
+      ]
+    },
+    {
+      "id": "all-cases",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-blue-analysis-studio-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "こうしたサービスでも、情報漏洩の可能性が報告されているのよ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "captionText": "こうしたサービスでも、情報漏洩の可能性が\n報告されているのよ。"
+        },
+        {
+          "actor": "zundamon",
+          "text": "卓球と電車と図書室……。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "何の共通点があるのだ？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-kaeru",
+        "gain": 0.085,
+        "fadeIn": 12,
+        "fadeOut": 12,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "common",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-security-room-01",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "業種はバラバラ。でも、全部Webシステムなのよ。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "captionText": "業種はバラバラ。\nでも、全部Webシステムなのよ。"
+        },
+        {
+          "actor": "zundamon",
+          "text": "あっ……。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-kamikakushi",
+        "gain": 0.085,
+        "fadeIn": 12,
+        "fadeOut": 12,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "search",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-hacker-room-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "卓球大会のサイトまで探し出すなんて……。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "犯人は相当暇なのだ？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think"
+        },
+        {
+          "actor": "metan",
+          "text": "人間が一つずつ探しているとしたら、大変な作業よね。",
+          "gain": 0.88,
+          "gapFrames": 12,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ],
+          "captionText": "人間が一つずつ探しているとしたら、\n大変な作業よね。"
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-kamikakushi",
+        "gain": 0.085,
+        "fadeIn": 12,
+        "fadeOut": 12,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "realization",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-blue-analysis-studio-20261213",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "zundamon",
+          "text": "……人間が？",
+          "gain": 0.88,
+          "gapFrames": 24,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "confused",
+          "pose": "think",
+          "camera": {
+            "shot": "BUST",
+            "target": "right",
+            "focus": {
+              "x": 0.5,
+              "y": 0.25
+            },
+            "scale": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "world",
+      "layout": "DIALOGUE_WAIST",
+      "background": "bg-security-room-01",
+      "actors": {
+        "left": {
+          "actor": "metan",
+          "emotion": "normal",
+          "pose": "neutral"
+        },
+        "right": {
+          "actor": "zundamon",
+          "emotion": "normal",
+          "pose": "neutral"
+        }
+      },
+      "captionStyles": {
+        "left": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#e45c94",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        },
+        "right": {
+          "fontSize": 56,
+          "maxWidth": 1740,
+          "maxLines": 2,
+          "maxStack": 1,
+          "y": 875,
+          "padding": 12,
+          "lineHeight": 64,
+          "borderColor": "#72b74d",
+          "background": "#ffffff",
+          "radius": 24,
+          "x": 960,
+          "anchorX": "center",
+          "presentation": "popBox",
+          "color": "#111111",
+          "fontPreset": "keifont",
+          "borderWidth": 7,
+          "gap": 12,
+          "align": "center",
+          "fitWidth": "auto",
+          "paddingLeft": 16,
+          "paddingRight": 16,
+          "paddingTop": 10,
+          "paddingBottom": 10
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "もう一つ、気になることがあるの。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "まだあるのだ！？",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "surprised",
+          "pose": "raise"
+        },
+        {
+          "actor": "metan",
+          "text": "この異変、本当に日本だけなのかしら。",
+          "gain": 0.88,
+          "gapFrames": 6,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "zundamon"
+          ]
+        },
+        {
+          "actor": "zundamon",
+          "text": "世界の動きも調べるのだ！",
+          "gain": 0.88,
+          "gapFrames": 15,
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "clear": [
+            "metan"
+          ],
+          "emotion": "happy"
+        }
+      ],
+      "bgm": {
+        "asset": "bgm-kamikakushi",
+        "gain": 0.085,
+        "fadeIn": 12,
+        "fadeOut": 12,
+        "duck": {
+          "gain": 0.45,
+          "attack": 3,
+          "release": 8
+        }
+      }
+    },
+    {
+      "id": "next-chapter",
+      "layout": "NARRATION",
+      "background": "bg-chapter-card-blue-wave-20261213",
+      "narrator": "metan",
+      "media": {
+        "center": {
+          "text": "世界で起きている異変",
+          "box": {
+            "x": 120,
+            "y": 430,
+            "width": 1680,
+            "height": 180
+          },
+          "fontSize": 112,
+          "color": "#ffffff",
+          "background": "transparent"
+        }
+      },
+      "dialogue": [
+        {
+          "actor": "metan",
+          "text": "第三章、世界で起きている異変。",
+          "caption": "CLEAR_ALL",
+          "prosody": {
+            "speedScale": 1.15
+          },
+          "gapFrames": 9,
+          "gain": 0.88
+        }
+      ]
+    }
+  ],
+  "extraLayers": [
+    {
+      "id": "locked",
+      "type": "image",
+      "asset": "prop-locked-folder-20261213",
+      "from": {
+        "speech": 0,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 2,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 650,
+      "y": 130,
+      "width": 620,
+      "height": 640,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "data-single",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 620,
+      "y": 125,
+      "width": 680,
+      "height": 590,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "gold",
+      "type": "image",
+      "asset": "prop-gold-coins-20261213",
+      "from": {
+        "speech": 3,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 920,
+      "y": 510,
+      "width": 430,
+      "height": 280,
+      "z": 5,
+      "fit": "contain"
+    },
+    {
+      "id": "stack-0",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 640,
+      "y": 220,
+      "width": 520,
+      "height": 380,
+      "z": 3,
+      "fit": "contain"
+    },
+    {
+      "id": "stack-1",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 4
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 675,
+      "y": 204,
+      "width": 520,
+      "height": 380,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "stack-2",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 8
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 710,
+      "y": 188,
+      "width": 520,
+      "height": 380,
+      "z": 3,
+      "fit": "contain"
+    },
+    {
+      "id": "stack-3",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 12
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 745,
+      "y": 172,
+      "width": 520,
+      "height": 380,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "stack-4",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 16
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 780,
+      "y": 156,
+      "width": 520,
+      "height": 380,
+      "z": 3,
+      "fit": "contain"
+    },
+    {
+      "id": "stack-5",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 20
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 815,
+      "y": 140,
+      "width": 520,
+      "height": 380,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "stack-6",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 24
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 850,
+      "y": 124,
+      "width": 520,
+      "height": 380,
+      "z": 3,
+      "fit": "contain"
+    },
+    {
+      "id": "count",
+      "type": "text",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 570,
+      "y": 75,
+      "width": 780,
+      "height": 150,
+      "fontSize": 116,
+      "text": "420万件",
+      "color": "#fff",
+      "background": "#133e70",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "price",
+      "type": "text",
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 620,
+      "y": 610,
+      "width": 680,
+      "height": 165,
+      "fontSize": 124,
+      "text": "約4万円",
+      "color": "#ffffff",
+      "background": "#b52c39",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "cheap-card",
+      "type": "image",
+      "asset": "prop-personal-info-card-20261213",
+      "from": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 655,
+      "y": 140,
+      "width": 610,
+      "height": 450,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "unit-price",
+      "type": "text",
+      "from": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 455,
+      "y": 640,
+      "width": 1010,
+      "height": 150,
+      "fontSize": 78,
+      "text": "1件あたり 約0.01円",
+      "color": "#ffffff",
+      "background": "#b52c39",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "price-source",
+      "type": "text",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 470,
+      "y": 800,
+      "width": 980,
+      "height": 55,
+      "fontSize": 33,
+      "text": "出典：テレビ朝日 2026年11月3日",
+      "color": "#ffffff",
+      "background": "#17293d",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "company",
+      "type": "image",
+      "asset": "prop-corporate-building-20261213",
+      "from": {
+        "speech": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 650,
+      "y": 80,
+      "width": 620,
+      "height": 740,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "table-tennis-prop",
+      "type": "image",
+      "asset": "prop-table-tennis-20261213",
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 600,
+      "y": 200,
+      "width": 720,
+      "height": 510,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "table-tennis-title",
+      "type": "text",
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 590,
+      "y": 55,
+      "width": 740,
+      "height": 100,
+      "fontSize": 65,
+      "text": "卓球大会",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "train-prop",
+      "type": "image",
+      "asset": "prop-sightseeing-train-20261213",
+      "from": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 17,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 600,
+      "y": 200,
+      "width": 720,
+      "height": 510,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "train-title",
+      "type": "text",
+      "from": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 17,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 590,
+      "y": 55,
+      "width": 740,
+      "height": 100,
+      "fontSize": 65,
+      "text": "観光列車",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "library-prop",
+      "type": "image",
+      "asset": "prop-bookshelf-20261213",
+      "from": {
+        "speech": 17,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 600,
+      "y": 200,
+      "width": 720,
+      "height": 510,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "library-title",
+      "type": "text",
+      "from": {
+        "speech": 17,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 590,
+      "y": 55,
+      "width": 740,
+      "height": 100,
+      "fontSize": 65,
+      "text": "図書室",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "flowers-prop",
+      "type": "image",
+      "asset": "prop-funeral-flowers-20261213",
+      "from": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 600,
+      "y": 200,
+      "width": 720,
+      "height": 510,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "flowers-title",
+      "type": "text",
+      "from": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 590,
+      "y": 55,
+      "width": 740,
+      "height": 100,
+      "fontSize": 65,
+      "text": "供花注文",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "shock-sweat",
+      "type": "image",
+      "asset": "fx-sweat-01",
+      "from": {
+        "speech": 20,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1710,
+      "y": 130,
+      "width": 130,
+      "height": 170,
+      "z": 8,
+      "fit": "contain"
+    },
+    {
+      "id": "all-cases-case-0",
+      "type": "image",
+      "asset": "prop-table-tennis-20261213",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 105,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "all-cases-label-0",
+      "type": "text",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 105,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "卓球大会",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "all-cases-case-1",
+      "type": "image",
+      "asset": "prop-sightseeing-train-20261213",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 565,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "all-cases-label-1",
+      "type": "text",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 565,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "観光列車",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "all-cases-case-2",
+      "type": "image",
+      "asset": "prop-bookshelf-20261213",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1025,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "all-cases-label-2",
+      "type": "text",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1025,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "図書室",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "all-cases-case-3",
+      "type": "image",
+      "asset": "prop-funeral-flowers-20261213",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1485,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "all-cases-label-3",
+      "type": "text",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1485,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "供花注文",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "case-source",
+      "type": "text",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 500,
+      "y": 720,
+      "width": 920,
+      "height": 68,
+      "fontSize": 37,
+      "text": "出典：マクニカ 2026年11月3日 第2報",
+      "color": "#ffffff",
+      "background": "#17293d",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "common-case-0",
+      "type": "image",
+      "asset": "prop-table-tennis-20261213",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 105,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "common-label-0",
+      "type": "text",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 105,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "卓球大会",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "connector-0",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 266,
+      "y": 490,
+      "width": 8,
+      "height": 90,
+      "shape": {
+        "kind": "rect",
+        "fill": "#54c9ef",
+        "radius": 0.03
+      },
+      "z": 4
+    },
+    {
+      "id": "common-case-1",
+      "type": "image",
+      "asset": "prop-sightseeing-train-20261213",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 565,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "common-label-1",
+      "type": "text",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 565,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "観光列車",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "connector-1",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 726,
+      "y": 490,
+      "width": 8,
+      "height": 90,
+      "shape": {
+        "kind": "rect",
+        "fill": "#54c9ef",
+        "radius": 0.03
+      },
+      "z": 4
+    },
+    {
+      "id": "common-case-2",
+      "type": "image",
+      "asset": "prop-bookshelf-20261213",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1025,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "common-label-2",
+      "type": "text",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1025,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "図書室",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "connector-2",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1186,
+      "y": 490,
+      "width": 8,
+      "height": 90,
+      "shape": {
+        "kind": "rect",
+        "fill": "#54c9ef",
+        "radius": 0.03
+      },
+      "z": 4
+    },
+    {
+      "id": "common-case-3",
+      "type": "image",
+      "asset": "prop-funeral-flowers-20261213",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1485,
+      "y": 105,
+      "width": 330,
+      "height": 285,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "common-label-3",
+      "type": "text",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1485,
+      "y": 405,
+      "width": 330,
+      "height": 82,
+      "fontSize": 48,
+      "text": "供花注文",
+      "color": "#ffffff",
+      "background": "#142c46",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "connector-3",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1646,
+      "y": 490,
+      "width": 8,
+      "height": 90,
+      "shape": {
+        "kind": "rect",
+        "fill": "#54c9ef",
+        "radius": 0.03
+      },
+      "z": 4
+    },
+    {
+      "id": "connector-bar",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 266,
+      "y": 575,
+      "width": 1388,
+      "height": 8,
+      "shape": {
+        "kind": "rect",
+        "fill": "#54c9ef",
+        "radius": 0.03
+      },
+      "z": 4
+    },
+    {
+      "id": "connector-center",
+      "type": "shape",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 956,
+      "y": 580,
+      "width": 8,
+      "height": 75,
+      "shape": {
+        "kind": "rect",
+        "fill": "#54c9ef",
+        "radius": 0.03
+      },
+      "z": 4
+    },
+    {
+      "id": "common-feature",
+      "type": "text",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 420,
+      "y": 665,
+      "width": 1080,
+      "height": 135,
+      "fontSize": 84,
+      "text": "共通点：Webシステム",
+      "color": "#ffffff",
+      "background": "#123b62",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 6
+    },
+    {
+      "id": "web-0",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 120,
+      "y": 100,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "web-1",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 5
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 575,
+      "y": 100,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "web-2",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 10
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1030,
+      "y": 100,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "web-3",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 15
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1485,
+      "y": 100,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "web-4",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 20
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 120,
+      "y": 450,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "web-5",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 25
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 575,
+      "y": 450,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "web-6",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 30
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1030,
+      "y": 450,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "web-7",
+      "type": "image",
+      "asset": "prop-web-dashboard-20261213",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 35
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 1485,
+      "y": 450,
+      "width": 370,
+      "height": 280,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "japan-map",
+      "type": "image",
+      "asset": "prop-japan-map-20261213",
+      "from": {
+        "speech": 30,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 32,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 590,
+      "y": 70,
+      "width": 740,
+      "height": 740,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "world-map",
+      "type": "image",
+      "asset": "prop-world-map-20261213",
+      "from": {
+        "speech": 32,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 34,
+        "edge": "start",
+        "offset": 0
+      },
+      "x": 380,
+      "y": 120,
+      "width": 1160,
+      "height": 650,
+      "z": 4,
+      "fit": "contain"
+    },
+    {
+      "id": "chapter-three-number",
+      "type": "text",
+      "from": {
+        "speech": 34,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": "end",
+      "x": 160,
+      "y": 270,
+      "width": 1600,
+      "height": 130,
+      "fontSize": 80,
+      "text": "第三章",
+      "color": "#f4f6fa",
+      "background": "transparent",
+      "align": "center",
+      "radius": 18,
+      "padding": 8,
+      "z": 4
+    }
+  ],
+  "extraMotions": [
+    {
+      "target": "locked",
+      "from": {
+        "speech": 0,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 0,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "data-single",
+      "from": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 1,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "gold",
+      "from": {
+        "speech": 3,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 3,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "stack-0",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 8
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "y": -90,
+          "scale": 0.85,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "stack-1",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 4
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 12
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "y": -90,
+          "scale": 0.85,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "stack-2",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 8
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 16
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "y": -90,
+          "scale": 0.85,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "stack-3",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 12
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 20
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "y": -90,
+          "scale": 0.85,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "stack-4",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 16
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 24
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "y": -90,
+          "scale": 0.85,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "stack-5",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 20
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 28
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "y": -90,
+          "scale": 0.85,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "stack-6",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 24
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 32
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "y": -90,
+          "scale": 0.85,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "y": 0,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "count",
+      "from": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 4,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "price",
+      "from": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 5,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "unit-price",
+      "from": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 7,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "company",
+      "from": {
+        "speech": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 9,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "table-tennis-prop",
+      "from": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 13,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "train-prop",
+      "from": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 15,
+        "edge": "start",
+        "offset": 24
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "x": -320,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "x": 0,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "library-prop",
+      "from": {
+        "speech": 17,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 17,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "flowers-prop",
+      "from": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 19,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "common-feature",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-0",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 8
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-1",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 5
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 13
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-2",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 10
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 18
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-3",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 15
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 23
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-4",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 20
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 28
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-5",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 25
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 33
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-6",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 30
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 38
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "web-7",
+      "from": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 35
+      },
+      "to": {
+        "speech": 28,
+        "edge": "start",
+        "offset": 43
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.65,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "japan-map",
+      "from": {
+        "speech": 30,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 30,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "target": "world-map",
+      "from": {
+        "speech": 32,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 32,
+        "edge": "start",
+        "offset": 10
+      },
+      "keyframes": [
+        {
+          "at": 0,
+          "scale": 0.75,
+          "opacity": 0,
+          "ease": "easeOut"
+        },
+        {
+          "at": 1,
+          "scale": 1,
+          "opacity": 1
+        }
+      ]
+    }
+  ],
+  "extraEffects": [
+    {
+      "id": "hide-all-cases-left",
+      "type": "fade",
+      "target": "layout-all-cases-left",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "start": 0,
+      "end": 0
+    },
+    {
+      "id": "hide-all-cases-right",
+      "type": "fade",
+      "target": "layout-all-cases-right",
+      "from": {
+        "speech": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "start": 0,
+      "end": 0
+    },
+    {
+      "id": "hide-common-left",
+      "type": "fade",
+      "target": "layout-common-left",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "start": 0,
+      "end": 0
+    },
+    {
+      "id": "hide-common-right",
+      "type": "fade",
+      "target": "layout-common-right",
+      "from": {
+        "speech": 24,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "start": 0,
+      "end": 0
+    },
+    {
+      "id": "hide-search-left",
+      "type": "fade",
+      "target": "layout-search-left",
+      "from": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "start": 0,
+      "end": 0
+    },
+    {
+      "id": "hide-search-right",
+      "type": "fade",
+      "target": "layout-search-right",
+      "from": {
+        "speech": 26,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 29,
+        "edge": "start",
+        "offset": 0
+      },
+      "start": 0,
+      "end": 0
+    },
+    {
+      "id": "chapter-three-fade",
+      "type": "fade",
+      "target": "layout-next-chapter-media-center",
+      "from": {
+        "speech": 34,
+        "edge": "start",
+        "offset": 0
+      },
+      "to": {
+        "speech": 34,
+        "edge": "start",
+        "offset": 12
+      },
+      "start": 0,
+      "end": 1
+    }
+  ]
+}
