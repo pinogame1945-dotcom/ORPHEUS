@@ -132,8 +132,8 @@ shot('A018-error-retype',160,({D,B,H,R,T,K,A})=>{
  const end=rightStart+Math.ceil(right.length*1.5);
  R('cursor',x,y+10,6,112,'#315e56',{to:end+8,z:4});
  const ks=[];for(let f=0;f<end+8;f++){let n=f<typed?Math.min(wrong.length,Math.max(0,Math.floor((f-start)/2)+1)):f<pauseEnd?wrong.length:f<rightStart?Math.max(0,wrong.length-Math.floor((f-pauseEnd)/2)):Math.min(right.length,Math.max(0,Math.floor((f-rightStart)/1.5)+1));let opacity=f<start?0:f>=typed&&f<pauseEnd||f>=end?((Math.floor(f/4)%2)?0:1):1;ks.push({f,x:n*cell,opacity,ease:'hold'});}
- // cursor is <120 frames; if duration grows, split into intervals.
- K('cursor',ks,0,end+8);
+ // Keep only change points and endpoints; exact hold cadence, within keyframe limit.
+ K('cursor',ks.filter((k,i)=>i===0||i===ks.length-1||k.x!==ks[i-1].x||k.opacity!==ks[i-1].opacity),0,end+8);
 });
 
 shot('A019-svg-trace',132,({D,B,H,R,T,P,O,S,A})=>{
