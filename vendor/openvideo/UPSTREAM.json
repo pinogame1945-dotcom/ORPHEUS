@@ -40,6 +40,18 @@
     "styles/whiteboard/swatch.js": "a678623bcf8182651ecf39c9f036bc4fa0f6c286",
     "styles/whiteboard/tokens.json": "e16876a3b6e1c468f3e6b0a90fff2783fa91f4a1",
     "styles/era-media-relay/swatch.js": "9be7dad0c8a906c4595782dd3d4b4c2e9222c31d",
-    "styles/era-media-relay/tokens.json": "9d535ab548e68cc948576ee6b505885b13d59c68"
+    "styles/era-media-relay/tokens.json": "9d535ab548e68cc948576ee6b505885b13d59c68",
+    "styles/guochao-festive/swatch.js": "3d12f28aa046d0cbb645d930c5c2c317d997bdca",
+    "styles/guochao-festive/tokens.json": "07132c4b41752718d14659b5f044c9f8f1c49213",
+    "styles/guochao-festive/events.json": "b0e83d22b828e53432517b017270ac9c58fd2cb7",
+    "styles/dunhuang-mural/swatch.js": "a0cbbde90fb834a506f80e04cac2540cfe5aaece",
+    "styles/dunhuang-mural/tokens.json": "24a03be3377640292aa86c8299c6e6b0cff9b311",
+    "styles/dunhuang-mural/events.json": "cb3ea3df8a3493df11b686c7f4dd887c47f8804e",
+    "styles/lacquer-screen/swatch.js": "e2905e2ebed5980aec80abc9ac2729fb70e66cc3",
+    "styles/lacquer-screen/tokens.json": "af2d7768dd617d5e2ff039cb14c62afc5d78e870",
+    "styles/pixel-16bit/swatch.js": "136e7f61c935877322a0fbcca26c9e207d170fd2",
+    "styles/pixel-16bit/tokens.json": "86b672487b0e6a1a2d878133ac9ddc80e68d9460",
+    "styles/crt-terminal/swatch.js": "6abe0d09de69c7a00f8cf59caee0a0c5e2c7d5b2",
+    "styles/crt-terminal/tokens.json": "288c63c1ffc15a6f6ccc8564a4f93ff59ca672a1"
   }
 }
