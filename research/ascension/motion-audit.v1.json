@@ -1,45 +1,45 @@
 {
   "version": 1,
   "asOf": "2026-12-13",
-  "scope": "Video Shotcraft 124 source cards; ORPHEUS 107 motion fixtures through JP007",
+  "scope": "Video Shotcraft 124 source cards; ORPHEUS 117 motion fixtures through JP008",
   "sourceCatalog": {
     "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/gallery/api/library.json",
     "blob": "16aeea65f9708c1d12835b7f3a6f206ac89555d1"
   },
-  "method": "Source card catalog and actual fixture declarations, selected fixture bodies and existing research notes. Conservative preliminary coverage; no complete claim without full visual/semantic comparison. Each source card counts once even if multiple variants. A mapped card means at least one dedicated approximation, not every sub-technique. Missing means no dedicated mapped fixture; related primitives may exist. Extension_required means core needs new capabilities for high fidelity, not proof of impossibility via external footage. Source card summaries are checked, individual original docs not all reread this turn.",
+  "method": "Source card catalog and actual fixture declarations, selected fixture bodies and existing research notes. Conservative preliminary coverage; no complete claim without full visual/semantic comparison. Each source card counts once even if multiple variants. A mapped card means at least one dedicated approximation, not every sub-technique. Missing means no dedicated mapped fixture; related primitives may exist. Extension_required means core needs new capabilities for high fidelity, not proof of impossibility via external footage. Source card summaries are checked, individual original docs not all reread this turn. JP008専用試作を実装記録・実際のfixture定義・CI成功に基づき追加。",
   "counts": {
     "complete": 0,
-    "approximate": 90,
-    "not_started": 24,
+    "approximate": 100,
+    "not_started": 14,
     "extension_required": 10
   },
   "coverage": {
-    "mapped": 90,
+    "mapped": 100,
     "total": 124,
-    "percent": 72.58064516129032,
-    "motionFixtures": 107,
-    "mappedFixtures": 107,
+    "percent": 80.64516129032258,
+    "motionFixtures": 117,
+    "mappedFixtures": 117,
     "unmappedFixtures": 0
   },
   "categories": {
     "effects": {
       "total": 15,
-      "approximate": 12,
-      "not_started": 3,
+      "approximate": 13,
+      "not_started": 2,
       "extension_required": 0,
       "complete": 0
     },
     "interaction": {
       "total": 11,
-      "approximate": 9,
-      "not_started": 2,
+      "approximate": 10,
+      "not_started": 1,
       "extension_required": 0,
       "complete": 0
     },
     "ui-entrance": {
       "total": 21,
-      "approximate": 15,
-      "not_started": 4,
+      "approximate": 17,
+      "not_started": 2,
       "extension_required": 2,
       "complete": 0
     },
@@ -52,8 +52,8 @@
     },
     "rhythm": {
       "total": 8,
-      "approximate": 6,
-      "not_started": 2,
+      "approximate": 7,
+      "not_started": 1,
       "extension_required": 0,
       "complete": 0
     },
@@ -66,8 +66,8 @@
     },
     "typography": {
       "total": 22,
-      "approximate": 17,
-      "not_started": 5,
+      "approximate": 19,
+      "not_started": 3,
       "extension_required": 0,
       "complete": 0
     },
@@ -80,15 +80,15 @@
     },
     "opening": {
       "total": 11,
-      "approximate": 8,
-      "not_started": 2,
+      "approximate": 10,
+      "not_started": 0,
       "extension_required": 1,
       "complete": 0
     },
     "outro": {
       "total": 6,
-      "approximate": 2,
-      "not_started": 4,
+      "approximate": 3,
+      "not_started": 3,
       "extension_required": 0,
       "complete": 0
     }
@@ -122,12 +122,22 @@
       "category": "effects",
       "sourcePath": "references/shots/effects/aurora-bloom-bg-flip.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/aurora-bloom-bg-flip.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "柔光ブロブ、暗転、文章切替の同期",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A098-aurora-bloom",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 49,
+          "frames": 156,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "半透明の多層円、暗転、文章交代。真のぼけ・グラデーションではない",
+      "gap": "JP008実装と限界: 半透明の多層円、暗転、文章交代。真のぼけ・グラデーションではない",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -158,12 +168,22 @@
       "category": "ui-entrance",
       "sourcePath": "references/shots/ui-entrance/avatar-bracket-carousel.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/avatar-bracket-carousel.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "固定照準内のアバター交代・距離依存の姿勢",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A099-avatar-bracket",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 53,
+          "frames": 156,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "固定枠、距離依存の拡縮・透過、役割ラベル。素材は独自ピクトグラム",
+      "gap": "JP008実装と限界: 固定枠、距離依存の拡縮・透過、役割ラベル。素材は独自ピクトグラム",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -207,12 +227,22 @@
       "category": "rhythm",
       "sourcePath": "references/shots/rhythm/beat-step-list-theme-cycle.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/beat-step-list-theme-cycle.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "固定スロット、リスト、背景色の同拍連動",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A100-beat-theme",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 57,
+          "frames": 150,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "4テーマ、同じ開始フレームで色と文字とSEを変更。リスト全体の連続スクロール・実BGM同期なし",
+      "gap": "JP008実装と限界: 4テーマ、同じ開始フレームで色と文字とSEを変更。リスト全体の連続スクロール・実BGM同期なし",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -266,12 +296,22 @@
       "category": "typography",
       "sourcePath": "references/shots/typography/blur-slide.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/blur-slide.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "単語単位の移動・透過・動的ブラー",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A101-soft-word-reveal",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 61,
+          "frames": 120,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "語の上昇と透過を同一曲線で制御。動的ぼかしは未実装",
+      "gap": "JP008実装と限界: 語の上昇と透過を同一曲線で制御。動的ぼかしは未実装",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -348,12 +388,22 @@
       "category": "opening",
       "sourcePath": "references/shots/opening/brand-ink-open.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/brand-ink-open.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "十字線描画、字標圧印、逐字副題",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A102-brand-ink",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 64,
+          "frames": 120,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "十字線・逐字圧印・副題・静止・退場。物理的な印刷質感なし",
+      "gap": "JP008実装と限界: 十字線・逐字圧印・副題・静止・退場。物理的な印刷質感なし",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -690,12 +740,22 @@
       "category": "opening",
       "sourcePath": "references/shots/opening/dataviz-landscape-open.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/dataviz-landscape-open.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "流線の地景、識別ラベル、連続カメラ",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A103-data-landscape",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 67,
+          "frames": 180,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "10本の架空データ線、合流、ラベル、2Dカメラ。透視投影・真の景深なし",
+      "gap": "JP008実装と限界: 10本の架空データ線、合流、ラベル、2Dカメラ。透視投影・真の景深なし",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -749,12 +809,22 @@
       "category": "ui-entrance",
       "sourcePath": "references/shots/ui-entrance/doc-park-left-pill-deal.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/doc-park-left-pill-deal.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "文書左寄せ、右側のピル、字幕連動",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A104-doc-park",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 70,
+          "frames": 180,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "文書を残し三つの結論を出す。連動線あり、連続スクロール・音声逐語字幕なし",
+      "gap": "JP008実装と限界: 文書を残し三つの結論を出す。連動線あり、連続スクロール・音声逐語字幕なし",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -932,12 +1002,22 @@
       "category": "interaction",
       "sourcePath": "references/shots/interaction/glass-pill-dictation-typing.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/interaction/glass-pill-dictation-typing.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "固定入力欄、光退色、逐字表示",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A105-glass-input",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 73,
+          "frames": 120,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "固定入力欄・逐字表示・光の減衰。実音声認識・backdrop blurなし",
+      "gap": "JP008実装と限界: 固定入力欄・逐字表示・光の減衰。実音声認識・backdrop blurなし",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -1206,12 +1286,22 @@
       "category": "typography",
       "sourcePath": "references/shots/typography/lead-word-zoom-assemble.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/lead-word-zoom-assemble.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "先頭語の拡大・基線固定・語の組立",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A106-lead-word",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 76,
+          "frames": 120,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "首語拡大から文章へ。実測基線・文字幅なし",
+      "gap": "JP008実装と限界: 首語拡大から文章へ。実測基線・文字幅なし",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
@@ -1480,12 +1570,22 @@
       "category": "outro",
       "sourcePath": "references/shots/outro/neon-triple-marquee.md",
       "source": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/outro/neon-triple-marquee.md",
-      "status": "not_started",
+      "status": "approximate",
       "confidence": "medium",
-      "fixtures": [],
-      "implemented": "専用試作未確認",
-      "gap": "三行反向ループ・順次点灯",
-      "priority": "P0-fixture",
+      "fixtures": [
+        {
+          "id": "jp008/A107-neon-marquee",
+          "source": "scripts/ascension_jp008.mjs",
+          "blob": "4bf81b1844cf6c721b4230980e9ed83736a3c8f5",
+          "line": 79,
+          "frames": 150,
+          "runId": 49098323879,
+          "render": "pass"
+        }
+      ],
+      "implemented": "三行反向スクロールと点灯。輪郭グロー・継ぎ目の完全連続性は未検証",
+      "gap": "JP008実装と限界: 三行反向スクロールと点灯。輪郭グロー・継ぎ目の完全連続性は未検証",
+      "priority": "P2",
       "visualComparison": "not_performed"
     },
     {
