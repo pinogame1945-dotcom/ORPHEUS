@@ -1,0 +1,1038 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-13",
+  "engineBaseline": "73f0568fa5316e69e65812f445a4b60163552a9e",
+  "fps": 30,
+  "tiers": {
+    "1": "native recipe candidate",
+    "2": "generator/template candidate",
+    "3": "approximation or missing primitive"
+  },
+  "nextRenderBatch": [
+    "A006",
+    "A007",
+    "A008",
+    "A009",
+    "A011",
+    "A012",
+    "A013",
+    "A017",
+    "A018",
+    "A019"
+  ],
+  "recipes": [
+    {
+      "id": "A001",
+      "name": "card-stack",
+      "title": "積層と扇状展開",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "card-stack",
+        "variant": "card-stack",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/card-stack.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "資料・情報量を示す",
+      "inputs": "cards[]",
+      "parameters": [
+        {
+          "name": "count",
+          "default": 9,
+          "type": "number"
+        },
+        {
+          "name": "staggerFrames",
+          "default": 40,
+          "type": "number"
+        },
+        {
+          "name": "fanAngle",
+          "default": 6.5,
+          "type": "number"
+        },
+        {
+          "name": "fanSpacing",
+          "default": 138,
+          "type": "number"
+        },
+        {
+          "name": "liftPx",
+          "default": 72,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 150,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "group/shape/image + motionTracks + spring + camera",
+      "gaps": "外部支点は平行移動で補正。残像・掃光は未再現",
+      "directionNote": "同じ資料の反復で意味のない数量を暗示しない",
+      "verification": {
+        "compile": "pass",
+        "render": "pass",
+        "visual": "director reported all reproduced; not pixel equivalence",
+        "runId": 49077736313,
+        "fixtures": [
+          "card-stack"
+        ]
+      },
+      "implementation": "fixed research fixture; parameterized reusable template pending"
+    },
+    {
+      "id": "A002",
+      "name": "bezier-converge",
+      "title": "曲線による情報集約",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "bezier-source-converge-merge",
+        "variant": null,
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/bezier-source-converge-merge.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "複数入力の集約",
+      "inputs": "sources[], destination",
+      "parameters": [
+        {
+          "name": "sourceCount",
+          "default": 4,
+          "type": "number"
+        },
+        {
+          "name": "drawFrames",
+          "default": 29,
+          "type": "number"
+        },
+        {
+          "name": "mergeStart",
+          "default": 57,
+          "type": "number"
+        },
+        {
+          "name": "mergeEnd",
+          "default": 124,
+          "type": "number"
+        },
+        {
+          "name": "eraseStart",
+          "default": 131,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 168,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "cubic path + pathFollow + sampled keyframes",
+      "gaps": "線の消去は一時ポリライン、sourceはサンプル座標で近似",
+      "directionNote": "ノードが線より先に消えない。データの消失と集約を混同しない",
+      "verification": {
+        "compile": "pass",
+        "render": "pass",
+        "visual": "director reported all reproduced; not pixel equivalence",
+        "runId": 49077736313,
+        "fixtures": [
+          "bezier-converge"
+        ]
+      },
+      "implementation": "fixed research fixture; parameterized reusable template pending"
+    },
+    {
+      "id": "A003",
+      "name": "crash-zoom",
+      "title": "急接近・反動・衝撃",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "crash-zoom-punch",
+        "variant": null,
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/crash-zoom-punch.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "注目対象やリアクション",
+      "inputs": "targetBounds, variant",
+      "parameters": [
+        {
+          "name": "pushFrames",
+          "default": 6,
+          "type": "number"
+        },
+        {
+          "name": "peakScale",
+          "default": 2.6,
+          "type": "number"
+        },
+        {
+          "name": "reboundScale",
+          "default": 2.45,
+          "type": "number"
+        },
+        {
+          "name": "shakePx",
+          "default": 14,
+          "type": "number"
+        },
+        {
+          "name": "holdFrames",
+          "default": 45,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 132,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "camera motionTracks + flash + shockwave",
+      "gaps": "速度連動ブラー・3D傾き未再現",
+      "directionNote": "終点の解像度を確保。過剰な連発を避ける",
+      "verification": {
+        "compile": "pass",
+        "render": "pass",
+        "visual": "director reported all reproduced; not pixel equivalence",
+        "runId": 49077736313,
+        "fixtures": [
+          "crash-rebound",
+          "crash-impact"
+        ]
+      },
+      "implementation": "fixed research fixture; parameterized reusable template pending"
+    },
+    {
+      "id": "A004",
+      "name": "multiplane",
+      "title": "多層視差",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "depth-layer-moves",
+        "variant": "multiplane",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/camera/depth-layer-moves.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "立体感・空間移動",
+      "inputs": "far[], mid[], near[], focus",
+      "parameters": [
+        {
+          "name": "farFactor",
+          "default": 0.35,
+          "type": "number"
+        },
+        {
+          "name": "midFactor",
+          "default": 0.7,
+          "type": "number"
+        },
+        {
+          "name": "nearFactor",
+          "default": 1.4,
+          "type": "number"
+        },
+        {
+          "name": "moveFrames",
+          "default": 130,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 165,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "parallax + blur + camera + motionTracks",
+      "gaps": "可変ぼかしは未再現。視差対象は独立world root",
+      "directionNote": "読み物の中景はぼかさない",
+      "verification": {
+        "compile": "pass",
+        "render": "pass",
+        "visual": "director reported all reproduced; not pixel equivalence",
+        "runId": 49077736313,
+        "fixtures": [
+          "multiplane"
+        ]
+      },
+      "implementation": "fixed research fixture; parameterized reusable template pending"
+    },
+    {
+      "id": "A005",
+      "name": "beat-cut",
+      "title": "拍で切る編集",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "beat-cut-moves",
+        "variant": null,
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/beat-cut-moves.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "高揚・結論の強調",
+      "inputs": "subject, cutFrames[], sfxAsset",
+      "parameters": [
+        {
+          "name": "cutFrames",
+          "default": [
+            30,
+            52,
+            70
+          ],
+          "type": "array"
+        },
+        {
+          "name": "scales",
+          "default": [
+            1,
+            1.6,
+            2.8
+          ],
+          "type": "array"
+        },
+        {
+          "name": "flashFrames",
+          "default": 4,
+          "type": "number"
+        },
+        {
+          "name": "holdFrames",
+          "default": 70,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 140,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "camera tracks + flash + audio frame anchors",
+      "gaps": "自動拍検出なし。手指定のSE同期",
+      "directionNote": "連続フラッシュを濫用しない。無関係の素材を乱切りしない",
+      "verification": {
+        "compile": "pass",
+        "render": "pass",
+        "visual": "director reported all reproduced; not pixel equivalence",
+        "runId": 49077736313,
+        "fixtures": [
+          "beat-cut"
+        ]
+      },
+      "implementation": "fixed research fixture; parameterized reusable template pending"
+    },
+    {
+      "id": "A006",
+      "name": "marker-underline-title",
+      "title": "マーカー強調",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "marker-underline-title",
+        "variant": "marker-underline-title",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/marker-underline-title.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 1,
+      "purpose": "特定の単語への注目",
+      "inputs": "textBounds, strokeColor",
+      "parameters": [
+        {
+          "name": "delayFrames",
+          "default": 6,
+          "type": "number"
+        },
+        {
+          "name": "drawFrames",
+          "default": 10,
+          "type": "number"
+        },
+        {
+          "name": "widthPx",
+          "default": 12,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 42,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "path.draw + text",
+      "gaps": "可変線幅・毛羽は画像素材または近似",
+      "directionNote": "字から離れすぎない。一画面の主役を一つに",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A007",
+      "name": "line-carry-transition",
+      "title": "線を引き継ぐ転換",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "line-carry-transition",
+        "variant": "line-carry-transition",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/transition/line-carry-transition.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "進捗線→図表・新場面",
+      "inputs": "sceneA, sceneB, pathPoints",
+      "parameters": [
+        {
+          "name": "panFrames",
+          "default": 56,
+          "type": "number"
+        },
+        {
+          "name": "strokePx",
+          "default": 8,
+          "type": "number"
+        },
+        {
+          "name": "closingFrames",
+          "default": 24,
+          "type": "number"
+        },
+        {
+          "name": "holdFrames",
+          "default": 24,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 190,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "polyline draw + camera + layer intervals",
+      "gaps": "複合経路・筆頭の同期を生成側で調整",
+      "directionNote": "場面間に図形の意味的な連続性を持たせる",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A008",
+      "name": "icon-field-colorize",
+      "title": "アイコン群の連鎖着色",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "icon-field-colorize",
+        "variant": "icon-field-colorize",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/opening/icon-field-colorize.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "規模や状態変化の可視化",
+      "inputs": "icons[], palette",
+      "parameters": [
+        {
+          "name": "cols",
+          "default": 17,
+          "type": "number"
+        },
+        {
+          "name": "rows",
+          "default": 10,
+          "type": "number"
+        },
+        {
+          "name": "revealFrames",
+          "default": 48,
+          "type": "number"
+        },
+        {
+          "name": "colorizeFrames",
+          "default": 30,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 170,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "duplicate image/shape + timed layers + motionTracks",
+      "gaps": "動的色置換は色別素材または切替。多レイヤー性能未検証",
+      "directionNote": "色だけで意味を伝えない。実データと装飾を区別",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A009",
+      "name": "unit-dot-swarm-regroup",
+      "title": "点群の再編成",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "chart-live-moves",
+        "variant": "unit-dot-swarm-regroup",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/data/chart-live-moves.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "統計・数・構成",
+      "inputs": "values[], unit, dotPositions",
+      "parameters": [
+        {
+          "name": "dotCount",
+          "default": 320,
+          "type": "number"
+        },
+        {
+          "name": "diameterPx",
+          "default": 20,
+          "type": "number"
+        },
+        {
+          "name": "staggerFrames",
+          "default": 8,
+          "type": "number"
+        },
+        {
+          "name": "holdFrames",
+          "default": 36,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 180,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "shape + generated position tracks",
+      "gaps": "点の速度伸縮はscaleX/Y。大規模性能未検証",
+      "directionNote": "点数・比率・単位はデータと整合。数値を誇張しない",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A010",
+      "name": "before-after-slider-scrub",
+      "title": "比較スライダー",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "before-after-slider-scrub",
+        "variant": "before-after-slider-scrub",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/data/before-after-slider-scrub.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 3,
+      "purpose": "対策前後を同一画面で比較",
+      "inputs": "beforeAsset, afterAsset, alignedBounds",
+      "parameters": [
+        {
+          "name": "fastFrames",
+          "default": 12,
+          "type": "number"
+        },
+        {
+          "name": "slowFrames",
+          "default": 48,
+          "type": "number"
+        },
+        {
+          "name": "peak",
+          "default": 0.76,
+          "type": "number"
+        },
+        {
+          "name": "settle",
+          "default": 0.7,
+          "type": "number"
+        },
+        {
+          "name": "holdFrames",
+          "default": 40,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 146,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "static media masks or precomposed frames + handle tracks",
+      "gaps": "任意レイヤーの動的マスクが必要。静的マスクは既存",
+      "directionNote": "比較対象の位置と尺度を一致。差を捏造しない",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A011",
+      "name": "scanline-annotate-focus",
+      "title": "走査と資料注釈",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "scanline-annotate-focus",
+        "variant": "scanline-annotate-focus",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/scanline-annotate-focus.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "監査資料・構成図を順に注目",
+      "inputs": "asset, regions[{bounds,label}]",
+      "parameters": [
+        {
+          "name": "scanFrames",
+          "default": 74,
+          "type": "number"
+        },
+        {
+          "name": "minGapFrames",
+          "default": 4,
+          "type": "number"
+        },
+        {
+          "name": "bracketExpandPx",
+          "default": 76,
+          "type": "number"
+        },
+        {
+          "name": "labelDelayFrames",
+          "default": 5,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 150,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "shape/path + motionTracks + timed text",
+      "gaps": "領域から発火時刻を計算。文字単位表示は生成側で分割",
+      "directionNote": "注釈は実在の内容に対応させる",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A012",
+      "name": "radial-wave",
+      "title": "距離に応じた波紋",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "radial-wave",
+        "variant": "radial-wave",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/radial-wave.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "影響範囲・ネットワーク起動",
+      "inputs": "origin, grid, palette",
+      "parameters": [
+        {
+          "name": "cols",
+          "default": 17,
+          "type": "number"
+        },
+        {
+          "name": "rows",
+          "default": 9,
+          "type": "number"
+        },
+        {
+          "name": "waveDelay",
+          "default": 0.35,
+          "type": "number"
+        },
+        {
+          "name": "peakScale",
+          "default": 1.5,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 114,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "shape grid + distance-derived tracks",
+      "gaps": "色の変化はレイヤー切替。規模・性能未検証",
+      "directionNote": "凡例なしの波を実測値として扱わない",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A013",
+      "name": "list-reveal",
+      "title": "一覧の連続登場",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "list-reveal",
+        "variant": "list-reveal",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/list-reveal.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 1,
+      "purpose": "順序付き解説・リスト",
+      "inputs": "items[]",
+      "parameters": [
+        {
+          "name": "count",
+          "default": 6,
+          "type": "number"
+        },
+        {
+          "name": "staggerFrames",
+          "default": 10,
+          "type": "number"
+        },
+        {
+          "name": "itemFrames",
+          "default": 24,
+          "type": "number"
+        },
+        {
+          "name": "startScale",
+          "default": 0.82,
+          "type": "number"
+        },
+        {
+          "name": "driftPx",
+          "default": 96,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 120,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "group + child motionTracks + stagger",
+      "gaps": "可変ぼかしは未再現",
+      "directionNote": "読み切る時間を残す",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A014",
+      "name": "cloner-depth-echo",
+      "title": "複製の縦深展開",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "cloner-depth-echo",
+        "variant": "cloner-depth-echo",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/cloner-depth-echo.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 3,
+      "purpose": "大量化・複製の可視化",
+      "inputs": "subjectAsset, clones",
+      "parameters": [
+        {
+          "name": "cloneCount",
+          "default": 7,
+          "type": "number"
+        },
+        {
+          "name": "staggerFrames",
+          "default": 2.2,
+          "type": "number"
+        },
+        {
+          "name": "returnFrames",
+          "default": 10,
+          "type": "number"
+        },
+        {
+          "name": "holdFrames",
+          "default": 32,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 138,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "2D offset/scale/opacity approximation",
+      "gaps": "真の透視・Z座標・速度連動残像は追加候補",
+      "directionNote": "個数表示と実数量の意味を分ける",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A015",
+      "name": "anime-impact",
+      "title": "アニメ衝撃フレーム",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "impact-feedback",
+        "variant": "anime-impact",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/effects/impact-feedback.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 3,
+      "purpose": "ツッコミ・衝撃・感情",
+      "inputs": "target, impactFrame",
+      "parameters": [
+        {
+          "name": "impactFrames",
+          "default": 2,
+          "type": "number"
+        },
+        {
+          "name": "radialStrength",
+          "default": 0.8,
+          "type": "number"
+        },
+        {
+          "name": "shakePx",
+          "default": 14,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 12,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "flash + radial + shake + colored duplicate layers",
+      "gaps": "ネガ反転・色収差・時間サンプルは追加候補",
+      "directionNote": "強い点滅を避け、音量差にも注意",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A016",
+      "name": "comic-panel-split",
+      "title": "漫画の分割画面",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "panel-grid-moves",
+        "variant": "comic-panel-split",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/panel-grid-moves.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 3,
+      "purpose": "同じ対象の複数視点",
+      "inputs": "shots[3], panelPolygons",
+      "parameters": [
+        {
+          "name": "panelCount",
+          "default": 3,
+          "type": "number"
+        },
+        {
+          "name": "durationFrames",
+          "default": 156,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 156,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "polygon shapes + timed static cropped assets",
+      "gaps": "斜めマスクと動的パネル拡張が必要",
+      "directionNote": "コマごとの主役と読み順を明確に",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A017",
+      "name": "sakuga-timing-shift",
+      "title": "コマ打ちの切替",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "sakuga-timing-shift",
+        "variant": "sakuga-timing-shift",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/sakuga-timing-shift.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 2,
+      "purpose": "静から動への反差",
+      "inputs": "subject, motionCurve",
+      "parameters": [
+        {
+          "name": "stepFrames",
+          "default": 3,
+          "type": "number"
+        },
+        {
+          "name": "smoothStartFrame",
+          "default": 75,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 150,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "hold keyframes + sampled tracks",
+      "gaps": "各レイヤーの動きは近似可。動画ソースの可変リマップは別",
+      "directionNote": "コマ打ちを意図なく全体に適用しない",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A018",
+      "name": "error-retype",
+      "title": "文字の打ち直し",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "typewriter-moves",
+        "variant": "error-retype",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/typography/typewriter-moves.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 1,
+      "purpose": "誤解から訂正への切替",
+      "inputs": "wrongText, correctText",
+      "parameters": [
+        {
+          "name": "typeFrames",
+          "default": 36,
+          "type": "number"
+        },
+        {
+          "name": "pauseFrames",
+          "default": 16,
+          "type": "number"
+        },
+        {
+          "name": "eraseFrames",
+          "default": 18,
+          "type": "number"
+        },
+        {
+          "name": "retypeFrames",
+          "default": 24,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 160,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "timed text layers with grapheme segmentation",
+      "gaps": "可変幅の位置・カーソルは事前計測",
+      "directionNote": "日本語の結合文字と読みやすさに配慮",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A019",
+      "name": "draw-svg-trace",
+      "title": "輪郭線の描画",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "draw-svg-trace",
+        "variant": "draw-svg-trace",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/ui-entrance/draw-svg-trace.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 1,
+      "purpose": "資料の囲み・注釈",
+      "inputs": "outlinePoints, subject",
+      "parameters": [
+        {
+          "name": "drawFrames",
+          "default": 40,
+          "type": "number"
+        },
+        {
+          "name": "strokePx",
+          "default": 6,
+          "type": "number"
+        },
+        {
+          "name": "holdFrames",
+          "default": 40,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 132,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "polyline/cubic path.draw + flash + opacity",
+      "gaps": "任意SVGパス・筆幅変化は近似",
+      "directionNote": "囲う範囲と対象を一致させる",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    },
+    {
+      "id": "A020",
+      "name": "jump-cut-punch-in",
+      "title": "段階的な急接近",
+      "source": {
+        "project": "Video Shotcraft",
+        "card": "rhythm-interrupt-moves",
+        "variant": "jump-cut-punch-in",
+        "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/main/references/shots/rhythm/rhythm-interrupt-moves.md",
+        "indexBlobSha": "16aeea65f9708c1d12835b7f3a6f206ac89555d1",
+        "license": "Apache-2.0 repository; third-party assets not included"
+      },
+      "tier": 1,
+      "purpose": "驚き・重要対象への段階的注目",
+      "inputs": "targetBounds, cuts",
+      "parameters": [
+        {
+          "name": "scales",
+          "default": [
+            1,
+            1.5,
+            2.3
+          ],
+          "type": "array"
+        },
+        {
+          "name": "durationFrames",
+          "default": 135,
+          "type": "number"
+        }
+      ],
+      "durationFrames": 135,
+      "fps": 30,
+      "parametersStatus": "ORPHEUS provisional starting values; not an upstream exact preset",
+      "nativePlan": "camera cuts or hold keyframes",
+      "gaps": "原典の具体的切点は仕様精査待ち",
+      "directionNote": "意味なくズームを連発しない",
+      "verification": {
+        "compile": "pending",
+        "render": "pending",
+        "visual": "pending"
+      },
+      "implementation": "research specification only"
+    }
+  ]
+}
