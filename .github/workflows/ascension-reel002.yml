@@ -1,0 +1,102 @@
+name: ASCENSION Demo Reel 002
+on:
+  push:
+    branches: [research/ascension-proof-v01]
+    paths:
+      - '.github/workflows/ascension-reel002.yml'
+      - 'scripts/ascension_reel002.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ascension-reel002-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    if: github.ref == 'refs/heads/research/ascension-proof-v01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci
+      - name: Install browser dependencies and media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libgbm1 libasound2t64
+      - name: Compile and validate all ten fixtures
+        run: node scripts/ascension_reel002.mjs
+      - name: Render ten independent shots
+        shell: bash
+        run: |
+          set -uo pipefail
+          failed=0
+          for shot in A006-marker-underline A007-line-carry A008-icon-field-colorize A009-unit-dot-swarm A011-scanline-annotate A012-radial-wave A013-list-reveal A017-sakuga-timing A018-error-retype A019-svg-trace; do
+            echo "::group::$shot"
+            start=$(date +%s)
+            if ! npx --no-install remotion render src/stage.jsx ORPHEUSStage "out/ascension-reel-002/$shot.mp4" --props="out/ascension-reel-002/$shot.json" --scale=0.5 --concurrency=2 --codec=h264 --crf=20 --overwrite; then
+              failed=1
+              echo "::error::Render failed for $shot"
+            fi
+            printf '%s,%s\n' "$shot" "$(( $(date +%s) - start ))" >> out/ascension-reel-002/render-seconds.csv
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Verify media and concatenate review reel
+        if: success()
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          p=Path('out/ascension-reel-002')
+          report=json.loads((p/'report.json').read_text())
+          assert len(report)==10
+          results=[]
+          timings=dict(line.split(',') for line in (p/'render-seconds.csv').read_text().splitlines())
+          for item in report:
+              f=p/(item['id']+'.mp4')
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_streams','-of','json',str(f)]))
+              v=next(s for s in probe['streams'] if s['codec_type']=='video')
+              assert (v['width'],v['height'],v['avg_frame_rate'],int(v['nb_read_frames']))==(960,540,'30/1',item['frames']), (item,v)
+              subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(f),'-f','null','-'],check=True)
+              has_audio=any(s['codec_type']=='audio' for s in probe['streams'])
+              if item['audio']:
+                  assert has_audio, item
+              results.append({'id':item['id'],'frames':int(v['nb_read_frames']),'width':960,'height':540,'audio_stream':has_audio,'render_seconds':int(timings[item['id']]),'decode':'PASS'})
+          (p/'render-verification.json').write_text(json.dumps(results,indent=2))
+          # Re-encode the combined reel using exact per-shot duration and a normalized
+          # 48 kHz stereo track, including silent clips. Prevent audio gaps from
+          # influencing video cut timing in stream-copy concat.
+          norm=p/'normalized'
+          norm.mkdir(exist_ok=True)
+          for item,res in zip(report,results):
+              name=item['id']
+              duration=item['frames']/30
+              cmd=['ffmpeg','-v','error','-y','-i',str(p/(name+'.mp4'))]
+              if not res['audio_stream']:
+                  cmd+=['-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-map','0:v:0','-map','1:a:0']
+              else:
+                  cmd+=['-map','0:v:0','-map','0:a:0']
+              cmd+=['-c:v','copy','-af','apad','-ar','48000','-ac','2','-c:a','aac','-t',f'{duration:.9f}',str(norm/(name+'.mp4'))]
+              subprocess.run(cmd,check=True)
+          (norm/'concat.txt').write_text(''.join("file '"+x['id']+".mp4'\n" for x in report))
+          subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(norm/'concat.txt'),'-c','copy',str(p/'ASCENSION-review-002.mp4')],check=True)
+          subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(p/'ASCENSION-review-002.mp4'),'-f','null','-'],check=True)
+          print(json.dumps(results,indent=2))
+          PY
+      - name: Upload individual videos and review reel
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ascension-reel-002
+          path: |
+            out/ascension-reel-002/*.mp4
+            out/ascension-reel-002/report.json
+            out/ascension-reel-002/render-seconds.csv
+            out/ascension-reel-002/render-verification.json
+          if-no-files-found: warn
+          retention-days: 14
