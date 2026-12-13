@@ -75,7 +75,7 @@ Z=ずんだもん、M=四国めたん。時刻は目標、実際には発話ア�
 
 既存登録済み素材を確認した。新規素材は次の3点を第一候補とし、実際の試作で不足時のみ追加する。
 
-| ID（候補・未登録） | 種別 | 内容・仕様 |
+| ID（登録済み） | 種別 | 内容・仕様 |
 |---|---|---|
 | prop-ai-worker-20261213 | prop | シンプルで親しみやすい青系AIロボットの記号。正面斜め、単体、透過PNG。手足や顔は小サイズでも判別可能、文字なし。 |
 | prop-dinner-20261213 | prop | 白い皿のカレーライス等、家庭の晩ご飯。斜め上から、単体、透過PNG。文字なし。 |
@@ -83,7 +83,7 @@ Z=ずんだもん、M=四国めたん。時刻は目標、実際には発話ア�
 
 既存: bg-blue-analysis-studio-20261213、bg-office-desk-01、bg-hacker-room-20261213、bg-chapter-card-blue-wave-20261213、bg-chapter-card-teal-abstract-20261213、prop-pc-01、prop-web-dashboard-20261213、prop-personal-info-card-20261213、prop-server-01。人物の仕事量は簡単な人型シルエット／カードを基本図形で描画可能。無人椅子は既存のオフィス背景を目視確認し、適さなければ追加背景1点を検討。仕事カード・バー・チェックはORPHEUSの基本図形、モーションで作る。既存SE/BGMを候補とし、新規音響の調達は不要。
 
-生成画像は独立したファイルで生成する。プロップは実際のアルファを検査。素材登録は assets/pack-example.json と docs/asset-library-v0.12.md に従い、カテゴリ別ZIPを作成してユーザーによる登録後に実装する。未登録IDはレンダリングで参照しない。
+生成画像は独立したファイルで生成する。プロップは実際のアルファを検査。素材登録は assets/pack-example.json と docs/asset-library-v0.12.md に従い、カテゴリ別ZIPを作成し、Drive転送経路で正式登録・台帳確認後に実装する。未登録IDはレンダリングで参照しない。
 
 ## 実装・品質確認
 
@@ -102,3 +102,7 @@ Z=ずんだもん、M=四国めたん。時刻は目標、実際には発話ア�
 4. Google Threat Intelligence Group, Agentic Threat Activity Crosses a Significant Threshold, 2026-11-16. https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold — 攻撃の一部工程の自動化、公開されたAI関連技術の悪用に関する観測。
 
 最後の工場の比喩と生産能力の変化は作品の解釈。国内の事件増加との因果関係や業界全体の普及率は、この資料だけでは確定できない。
+
+## 素材登録結果（2026-12-13）
+
+第三章の3素材はORPHEUS-ASSETS mainに正式登録済み。Drive経由の自動転送 run 49071029423 成功、commit f8aae5df324c89b15bbe1b7d238e137ca149b628。props/props-ai-20261213-vol3.zip、backgrounds/backgrounds-ai-20261213-vol4.zip と台帳の3素材ID、アーカイブSHA-256を確認した。手動アップロード不要。動画自体はまだ生成していない。
