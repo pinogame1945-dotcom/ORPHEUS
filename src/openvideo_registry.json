@@ -70,6 +70,208 @@
       "fps": 30,
       "width": 1920,
       "height": 1080
+    },
+    {
+      "slug": "chalkboard",
+      "composition": "OpenVideoChalkboard",
+      "renderer": "canvas2d",
+      "name": "黒板手描き",
+      "frames": 300,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 8,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          9
+        ],
+        "close": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "slug": "gold-line-dark",
+      "composition": "OpenVideoGoldLine",
+      "renderer": "canvas2d",
+      "name": "金線描画",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 6.4,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      }
+    },
+    {
+      "slug": "whiteboard",
+      "composition": "OpenVideoWhiteboard",
+      "renderer": "canvas2d",
+      "name": "ホワイトボード",
+      "frames": 300,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 8,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          9
+        ],
+        "close": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "slug": "era-media-relay",
+      "composition": "OpenVideoEraMedia",
+      "renderer": "canvas2d",
+      "name": "時代別画材",
+      "frames": 270,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.05,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7.5
+        ],
+        "close": [
+          7.5,
+          9
+        ]
+      }
+    },
+    {
+      "slug": "guochao-festive",
+      "composition": "OpenVideoFestive",
+      "renderer": "canvas2d",
+      "name": "伝統版画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "dunhuang-mural",
+      "composition": "OpenVideoMural",
+      "renderer": "canvas2d",
+      "name": "敦煌壁画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "lacquer-screen",
+      "composition": "OpenVideoLacquer",
+      "renderer": "canvas2d",
+      "name": "漆金屏風",
+      "frames": 240,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 2,
+      "poster": 3.4,
+      "beats": {
+        "world": [
+          0,
+          1.5
+        ],
+        "signature": [
+          1.5,
+          4.5
+        ],
+        "type": [
+          4.5,
+          7
+        ],
+        "close": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "slug": "pixel-16bit",
+      "composition": "OpenVideoPixel16",
+      "renderer": "canvas2d",
+      "name": "16bitゲーム",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
+    },
+    {
+      "slug": "crt-terminal",
+      "composition": "OpenVideoCRT",
+      "renderer": "webgl",
+      "name": "CRT端末",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080,
+      "spec": 1,
+      "poster": 3,
+      "beats": null
     }
   ]
 }
