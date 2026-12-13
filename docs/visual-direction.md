@@ -16,3 +16,25 @@ These engine additions do not change chapter01 V1 or previous demo scripts. Actu
 
 ## Editorial charts
 Opt-in chart style:"editorial" uses a wider viewBox with larger labels. Each value can specify color. Bar revealFrames (0–180) animates the growth in sequence; exact data labels appear only when a bar has nearly finished, and final geometry uses the original value. Existing classic charts remain available; duplicate leading 出典： is removed in display. Use with EVIDENCE_WIDE or EXPLAIN_FULL.
+
+## 制作時の画面設計ルール（2026-12-13 実作品レビュー反映）
+
+**一画面一主役。背景・小物・図解・キャラクターを同時に主役にしない。** 豪華な背景や使用素材数は品質指標ではない。
+
+| 場面の目的 | 基本構成 |
+| --- | --- |
+| 日常・会話・場所の紹介 | 風景背景を使い、意味が重複する小物は省く |
+| 小物・概念・数値の説明 | 無地または低情報量の背景に、大きな小物と必要最小限の文字 |
+| 図解・グラフ・地図 | 無地を第一候補とし、内容を大きく表示。必要ならキャラクターを退場させる |
+| 驚き・ツッコミ | 表情を主役にした単独カット。相手の身体の見切れを避ける |
+| 再現・動作 | 背景の遠近・接地面と動く素材の位置を合わせる。合わせられない場合は背景を省き模式演出にする |
+
+- 背景と前景が同じ対象を示す場合（図書室＋本棚、監視室の世界地図＋世界地図等）、原則どちらか一方にする。
+- 前景の色と背景が同化しないようにする。接続線は背景や素材から識別できる色・太さにし、関係を視線で追えることを優先する。
+- グラフ自体が背景を持つ場合は、その背後に別パネルを残さない。説明対象の切り替え時は旧素材を消し、意味のない重なりを作らない。
+- 台詞は一つの論点を短く伝える。集計条件や出典の詳細は制作資料に保持し、必要以上に読み上げない。事実の正確さは維持する。
+- 字幕は顔や主要図解を隠さず、意味のまとまりで改行する。小画面でも判別できるか確認する。
+- 絵コンテ生成は任意。完成動画と所要時間が大差ない場合は、構造・素材・字幕の事前検査後に動画を直接生成してよい。
+- CI成功は技術上の成功であり、構図・演出の合格とは別。上記は制作時の判断基準であって、新しい一律の自動品質ゲートではない。
+
+実際の失敗事例・修正案・検証状況は [制作レビュー 2026-12-13](production-review-20261213.md) を参照。

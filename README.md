@@ -58,6 +58,8 @@ npm run review -- out/stage.mp4
 
 ## ドキュメント
 
+- [画面設計・演出ルール](docs/visual-direction.md) / [実作品レビュー・反省点 2026-12-13](docs/production-review-20261213.md)
+
 - [安定化対応表](docs/STABILIZATION-v0.18.1.md) / [ロードマップ](docs/ROADMAP.md) / [v0.18統合記録・レビュー論点](docs/INTEGRATION-v0.18.md)
 - [MOTION](docs/motion-keyframes.md) / [MEDIA](docs/media-clips.md) / [GRAPH & PATH](docs/graph-path.md) / [EFFECTS & FLOW](docs/effects-flow.md) / [PRODUCTION & ACCELERATION](docs/production-acceleration.md)
 - [脚本仕様](docs/script-v0.14.md) / [レイアウト](docs/layouts-v0.13.md) / [素材](docs/asset-library-v0.12.md)
