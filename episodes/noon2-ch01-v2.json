@@ -408,7 +408,14 @@
           },
           "clear": [
             "metan"
-          ]
+          ],
+          "reactions": {
+            "metan": {
+              "emotion": "normal",
+              "pose": "point",
+              "mouth": "closed"
+            }
+          }
         },
         {
           "actor": "zundamon",
@@ -963,7 +970,14 @@
           "emotion": "confused",
           "clear": [
             "metan"
-          ]
+          ],
+          "reactions": {
+            "metan": {
+              "emotion": "normal",
+              "pose": "point",
+              "mouth": "closed"
+            }
+          }
         }
       ],
       "bgm": {
@@ -1591,7 +1605,14 @@
           "emotion": "confused",
           "clear": [
             "metan"
-          ]
+          ],
+          "reactions": {
+            "metan": {
+              "emotion": "normal",
+              "pose": "point",
+              "mouth": "closed"
+            }
+          }
         }
       ],
       "bgm": {
@@ -1684,7 +1705,14 @@
           "emotion": "confused",
           "clear": [
             "metan"
-          ]
+          ],
+          "reactions": {
+            "metan": {
+              "emotion": "normal",
+              "pose": "point",
+              "mouth": "closed"
+            }
+          }
         },
         {
           "actor": "zundamon",
@@ -5465,8 +5493,8 @@
         "edge": "start",
         "offset": 0
       },
-      "text": "山本義徳監修 公式コラム・短い引用／時間軸は模式図",
-      "fontSize": 30,
+      "text": "VALX公式コラムの抜粋／時間軸は模式図。推奨以外を否定するとは限らない。",
+      "fontSize": 27,
       "color": "#a9bbce",
       "background": "transparent",
       "align": "center",
@@ -7433,7 +7461,7 @@
       "id": "v2-forest-dot0",
       "type": "shape",
       "x": 1019,
-      "y": 331,
+      "y": 330.5,
       "width": 26,
       "height": 26,
       "z": 4,
@@ -7603,7 +7631,7 @@
       "id": "v2-forest-dot1",
       "type": "shape",
       "x": 1292,
-      "y": 551,
+      "y": 550.5,
       "width": 26,
       "height": 26,
       "z": 4,
@@ -7861,8 +7889,8 @@
         "edge": "start",
         "offset": 0
       },
-      "text": "標準化平均差（SMD）｜線は95%信頼区間",
-      "fontSize": 31,
+      "text": "標準化平均差（SMD）｜横線：推定の不確かさ（95%信頼区間）",
+      "fontSize": 29,
       "color": "#a9bbce",
       "background": "transparent",
       "align": "center",
