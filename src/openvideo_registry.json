@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "styles": [
+    {
+      "slug": "watercolor-pastoral",
+      "composition": "OpenVideoWatercolor",
+      "renderer": "canvas2d",
+      "name": "水彩画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "blueprint",
+      "composition": "OpenVideoBlueprint",
+      "renderer": "canvas2d",
+      "name": "設計図",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "dark-math",
+      "composition": "OpenVideoDarkMath",
+      "renderer": "canvas2d",
+      "name": "数学解説",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "cutout-jazz",
+      "composition": "OpenVideoCutoutJazz",
+      "renderer": "canvas2d",
+      "name": "切り紙ジャズ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "halftone-comic",
+      "composition": "OpenVideoHalftoneComic",
+      "renderer": "webgl",
+      "name": "網点漫画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "ink-wash",
+      "composition": "OpenVideoInkWash",
+      "renderer": "webgl",
+      "name": "水墨画",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "slug": "risograph",
+      "composition": "OpenVideoRisograph",
+      "renderer": "webgl",
+      "name": "リソグラフ",
+      "frames": 150,
+      "fps": 30,
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+}
