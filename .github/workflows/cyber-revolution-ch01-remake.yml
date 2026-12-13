@@ -62,17 +62,6 @@ jobs:
         run: |
           npm run prepareVideo -- out/script-dialogue.json
           ORPHEUS_CAPTION_PYTHON=/tmp/orpheus-cast-venv/bin/python node scripts/prepare_stage.mjs out/script-stage.json assets-local/library-manifest.json
-      - name: Exact storyboard
-        env:
-          ORPHEUS_CAPTION_PYTHON: /tmp/orpheus-cast-venv/bin/python
-        run: npm run storyboard -- --mode=exact --sampling=speech
-      - name: Upload storyboard
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: ORPHEUS-ch01-storyboard-exact
-          path: out/storyboard/
-          if-no-files-found: error
-          retention-days: 7
       - name: Render 720p review and verify media
         run: |
           npm run previewStage

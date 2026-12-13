@@ -38,7 +38,7 @@ function Chart({chart:c,box,preset,frame,from,to}){
     <text x={p.x} y={wide?515:523} fontSize={wide?28:19} textAnchor="middle" fill="#334155">{p.label}</text>
    </g>;
   })}
-  <text x={wide?60:30} y={wide?567:574} fontSize={wide?24:18} fill="#475569">出典：{source}</text>
+  {c.showSource!==false&&<text x={wide?60:30} y={wide?567:574} fontSize={wide?24:18} fill="#475569">出典：{source}</text>}
  </svg>;
 }
 function Layer({layer:l,speech,frame}){

@@ -508,7 +508,6 @@
     {
       "id": "annual-counts",
       "layout": "DIALOGUE_WAIST",
-      "background": "bg-blue-analysis-studio-20261213",
       "actors": {
         "left": {
           "actor": "metan",
@@ -688,12 +687,12 @@
             "zundamon"
           ]
         }
-      ]
+      ],
+      "backgroundColor": "#eef3f8"
     },
     {
       "id": "monthly-counts",
       "layout": "DIALOGUE_WAIST",
-      "background": "bg-blue-analysis-studio-20261213",
       "actors": {
         "left": {
           "actor": "metan",
@@ -876,7 +875,8 @@
             "zundamon"
           ]
         }
-      ]
+      ],
+      "backgroundColor": "#eef3f8"
     },
     {
       "id": "dates",
@@ -1781,7 +1781,8 @@
             "value": 288,
             "color": "#d75b60"
           }
-        ]
+        ],
+        "showSource": false
       },
       "z": 4
     },
@@ -1824,7 +1825,8 @@
             "value": 26.7,
             "color": "#d59a53"
           }
-        ]
+        ],
+        "showSource": false
       },
       "z": 4
     },
@@ -1871,7 +1873,8 @@
             "value": 168,
             "color": "#d75b60"
           }
-        ]
+        ],
+        "showSource": false
       },
       "z": 4
     },

@@ -34,3 +34,11 @@ test('reject missing sources, negative and invalid values, ambiguous media',()=>
  for(const s of legacy.scenes)s.mouth=Array(s.audioFrames).fill(.8);
  assert.throws(()=>compileStage(p,legacy,manifest));
 });
+
+test('chart source can remain in data without displaying it',()=>{
+ const c=compileChart({...chart,showSource:false});
+ assert.equal(c.source,chart.source);assert.equal(c.showSource,false);
+ assert.equal(compileChart(chart).showSource,undefined);
+ assert.throws(()=>compileChart({...chart,showSource:'false'}));
+ assert.throws(()=>compileChart({...chart,showSource:false,source:''}));
+});
