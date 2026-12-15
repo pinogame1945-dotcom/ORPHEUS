@@ -1,0 +1,107 @@
+name: ORPHEUS Journal Cast v0.8 public render
+on:
+  push:
+    branches: ['research/journal-cast-v08']
+    paths: ['.github/workflows/journal-cast-v08.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/research/journal-cast-v08'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: engine
+          persist-credentials: false
+      - name: Resolve imported private sprite asset revision
+        id: asset
+        env:
+          GH_TOKEN: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
+        run: |
+          repo=pinogame1945-dotcom/ORPHEUS-ASSETS
+          for i in $(seq 1 60); do
+            rev=$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)
+            if gh api "repos/$repo/contents/transfer-test/journal-cast-v08/journal_cast_v08_assets.zip?ref=$rev" --jq .sha >/dev/null 2>&1; then
+              echo "ref=$rev" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Private sprite import unavailable"
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          repository: pinogame1945-dotcom/ORPHEUS-ASSETS
+          ref: ${{ steps.asset.outputs.ref }}
+          token: ${{ secrets.ORPHEUS_ASSETS_TOKEN }}
+          path: library
+          persist-credentials: false
+          sparse-checkout: transfer-test/journal-cast-v08
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing engine dependencies and layer preparation tools
+        working-directory: engine
+        run: |
+          npm test
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y ffmpeg fonts-noto-cjk libnss3 libatk1.0-0t64 libatk-bridge2.0-0t64 libx11-xcb1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+          npm ci --ignore-scripts --no-audit --no-fund
+          python3 -m venv /tmp/journal-rig
+          /tmp/journal-rig/bin/pip install 'numpy==2.2.6' 'Pillow==11.3.0'
+      - name: Verify private asset bytes and assemble immutable sprites
+        working-directory: engine
+        run: |
+          asset=../library/transfer-test/journal-cast-v08/journal_cast_v08_assets.zip
+          printf '%s  %s\n' 2ad5641616cafdd0c136001a24f8e55961e5f89741940298ffdaff3c72209349 "$asset" | sha256sum -c -
+          /tmp/journal-rig/bin/python research/journal-cast/prepare_sprites.py "$asset" public/generated/journal-sprite
+          node --test test/journal_sprite.test.mjs
+      - name: Start ORPHEUS VOICEVOX backend
+        run: |
+          docker run -d --name voicevox -p 127.0.0.1:50021:50021 ghcr.io/voicevox/voicevox_engine@sha256:5bab72a79a45f2ad899a531200042800e149670d3b2ad7a5a1d66e5671ddfd3b
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 3
+          done
+          docker logs voicevox
+          exit 1
+      - name: Generate speech with existing ORPHEUS prepareVideo
+        working-directory: engine
+        run: |
+          npm run prepareVideo -- episodes/journal-cast-v03.json
+          node -e "const fs=require('fs');const t=JSON.parse(fs.readFileSync('out/timeline.json'));if(t.scenes.length!==6||new Set(t.scenes.map(s=>s.speaker)).size!==2||t.scenes.some(s=>s.mouth.length!==s.audioFrames||!s.mouth.some(x=>x>.05)))throw Error('Speech envelope check failed');fs.writeFileSync('out/journal-props.json',JSON.stringify({timeline:t}))"
+      - name: Render pilot in ORPHEUS Remotion
+        working-directory: engine
+        run: |
+          npx remotion render src/journal_sprite.jsx JournalCastV08 out/journal-cast-v08.mp4 --props=out/journal-props.json --concurrency=2
+          ffmpeg -v error -xerror -i out/journal-cast-v08.mp4 -f null -
+          ffprobe -v error -show_streams -show_format -of json out/journal-cast-v08.mp4 > out/journal-probe.json
+          python3 - <<'PY'
+          import json
+          p=json.load(open('out/journal-probe.json'));t=json.load(open('out/timeline.json'))
+          v=next(s for s in p['streams'] if s['codec_type']=='video')
+          a=next(s for s in p['streams'] if s['codec_type']=='audio')
+          assert (v['width'],v['height'],v['avg_frame_rate'])==(1280,720,'30/1')
+          assert int(v['nb_frames'])==t['durationInFrames']
+          assert abs(float(a['duration'])-float(v['duration']))<.15
+          print('Verified',v['nb_frames'],'frames, audio present and duration aligned')
+          PY
+          ffmpeg -v error -ss 2 -i out/journal-cast-v08.mp4 -frames:v 1 -y out/journal-preview.png
+      - name: Upload finished video and quality metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORPHEUS-journal-cast-v08
+          path: |
+            engine/out/journal-cast-v08.mp4
+            engine/out/journal-preview.png
+            engine/out/journal-probe.json
+            engine/out/prepare-metrics.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Diagnostics
+        if: failure()
+        run: docker logs voicevox || true
