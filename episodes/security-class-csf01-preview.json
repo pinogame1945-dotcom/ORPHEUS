@@ -1,0 +1,2504 @@
+{
+  "title": "ずんだもんの情報セキュリティ教室",
+  "captionProfile": "classroom-long",
+  "scenes": [
+    {
+      "id": "L00-01",
+      "speaker": "b",
+      "text": "それでは、情報セキュリティ教室を始めるわよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-02",
+      "speaker": "a",
+      "text": "先生！　僕はセキュリティの専門家になりたいのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-03",
+      "speaker": "b",
+      "text": "殊勝な心掛けね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-04",
+      "speaker": "a",
+      "text": "とりあえずハッカーが使う黒い画面を開いて、カタカタすればいいのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-05",
+      "speaker": "b",
+      "text": "閉じなさい。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-06",
+      "speaker": "a",
+      "text": "まだ何もしてないのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-07",
+      "speaker": "b",
+      "text": "セキュリティの仕事は、パソコンの前で難しいことをするだけじゃないのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-08",
+      "speaker": "b",
+      "text": "企業が何を守り、どのように対策し、事故が起きたらどう行動するのか。そういった仕組みを考えることも、大切な仕事なの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-09",
+      "speaker": "a",
+      "text": "なんだか思っていたより地味なのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-10",
+      "speaker": "b",
+      "text": "その地味な仕事ができていないと、会社は大変なことになるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-11",
+      "speaker": "b",
+      "text": "今日から全6回にわたって、企業や組織のセキュリティを考えるための枠組みを勉強していくわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-12",
+      "speaker": "a",
+      "text": "何を勉強するのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-13",
+      "speaker": "b",
+      "text": "NISTサイバーセキュリティフレームワーク。通称、NIST CSFよ。",
+      "reading": "ニストサイバーセキュリティフレームワーク。通称、ニスト シーエスエフよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-14",
+      "speaker": "a",
+      "text": "初日から名前が難しすぎるのだ……。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L00-15",
+      "speaker": "b",
+      "text": "名前で諦めないの。それでは、今日の授業はこちら。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-01",
+      "speaker": "a",
+      "text": "そもそもNISTって何なのだ？",
+      "reading": "そもそもニストって何なのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-02",
+      "speaker": "b",
+      "text": "アメリカ国立標準技術研究所という機関のことよ。科学や技術に関する、さまざまな標準やガイドラインを公開しているの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-03",
+      "speaker": "b",
+      "text": "そのNISTが公開している、サイバーセキュリティのリスク管理に役立つ枠組みがCSFよ。",
+      "reading": "そのニストが公開している、サイバーセキュリティのリスク管理に役立つ枠組みがシーエスエフよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-04",
+      "speaker": "a",
+      "text": "なるほど。そこに書いてあることを全部やれば、完璧なセキュリティが実現できるのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-05",
+      "speaker": "b",
+      "text": "残念ながら、そんな便利なものではないわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-06",
+      "speaker": "a",
+      "text": "夢がないのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-07",
+      "speaker": "b",
+      "text": "例えば、銀行と小さな飲食店を比べてみましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-08",
+      "speaker": "b",
+      "text": "銀行では、預金や取引の情報を守る必要があるわね。一方、飲食店では、予約や注文、会計に関する情報やシステムも重要よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-09",
+      "speaker": "b",
+      "text": "システムが止まったときの影響も、それぞれ違うでしょう？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-10",
+      "speaker": "a",
+      "text": "確かに、同じ会社でも守るものが全然違うのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-11",
+      "speaker": "b",
+      "text": "そう。必要な対策も、かけられる予算も違う。だから、すべての組織に同じ対策を当てはめるのは合理的ではないのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-12",
+      "speaker": "b",
+      "text": "CSFは、組織がセキュリティリスクを管理する上で、どんな状態を目指すべきかを整理したものなの。",
+      "reading": "シーエスエフは、組織がセキュリティリスクを管理する上で、どんな状態を目指すべきかを整理したものなの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-13",
+      "speaker": "a",
+      "text": "具体的な対策方法は教えてくれないのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-14",
+      "speaker": "b",
+      "text": "CSF本体では一律に指定していないわ。実践の参考になる資料も公開されているけれど、どんな対策が適切かは、それぞれの組織が考える必要があるの。",
+      "reading": "シーエスエフ本体では一律に指定していないわ。実践の参考になる資料も公開されているけれど、どんな対策が適切かは、それぞれの組織が考える必要があるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-15",
+      "speaker": "a",
+      "text": "目的地は示してくれるけど、そこまでの行き方は自分たちで考えるのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-16",
+      "speaker": "b",
+      "text": "そういうことね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-17",
+      "speaker": "b",
+      "text": "2024年に公開されたCSF 2.0では、サイバーセキュリティに関する取り組みが、大きく6つの機能に整理されているわ。",
+      "reading": "2024年に公開されたシーエスエフ ニーテンゼロでは、サイバーセキュリティに関する取り組みが、大きく6つの機能に整理されているわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-18",
+      "speaker": "b",
+      "text": "例えば、あなたがインターネットで商品を販売する会社を経営しているとしましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-19",
+      "speaker": "a",
+      "text": "ずんだ餅の通販で大儲けするのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-20",
+      "speaker": "b",
+      "text": "まずは何を大切にして、どんな方針でセキュリティに取り組むのかを決める。これがGOVERN、統治。",
+      "reading": "まずは何を大切にして、どんな方針でセキュリティに取り組むのかを決める。これがガヴァーン、統治。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-21",
+      "speaker": "b",
+      "text": "顧客情報や注文システムなど、会社が持つ資産や、それらに関するリスクを把握する。これがIDENTIFY、識別。",
+      "reading": "顧客情報や注文システムなど、会社が持つ資産や、それらに関するリスクを把握する。これがアイデンティファイ、識別。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-22",
+      "speaker": "b",
+      "text": "不正アクセスなどによる被害を防ぐために、適切な対策を講じる。これがPROTECT、防御。",
+      "reading": "不正アクセスなどによる被害を防ぐために、適切な対策を講じる。これがプロテクト、防御。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-23",
+      "speaker": "b",
+      "text": "異常な通信や不審なログインなどに気づく。これがDETECT、検知。",
+      "reading": "異常な通信や不審なログインなどに気づく。これがディテクト、検知。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-24",
+      "speaker": "b",
+      "text": "セキュリティ事故が発生したら、状況を調べて被害の拡大を防ぐ。これがRESPOND、対応。",
+      "reading": "セキュリティ事故が発生したら、状況を調べて被害の拡大を防ぐ。これがリスポンド、対応。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-25",
+      "speaker": "b",
+      "text": "そして、影響を受けたシステムや業務を回復させる。これがRECOVER、復旧よ。",
+      "reading": "そして、影響を受けたシステムや業務を回復させる。これがリカバー、復旧よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-26",
+      "speaker": "a",
+      "text": "つまり、この順番で一つずつ終わらせればいいのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-27",
+      "speaker": "b",
+      "text": "いいえ。例えば、防御対策をしている間も異常がないか監視する必要があるでしょう？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-28",
+      "speaker": "b",
+      "text": "事故への対応や復旧も、実際に事故が起こる前から準備しておく必要があるわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-29",
+      "speaker": "b",
+      "text": "この6つは、互いに関係しながら取り組むものなのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-30",
+      "speaker": "a",
+      "text": "でも先生、統治って具体的に何をするのだ？　社長が偉そうに指示することなのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-31",
+      "speaker": "b",
+      "text": "偉そうにする必要はないわ。例えば、通販サイトで情報漏えいが疑われたとしましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-32",
+      "speaker": "b",
+      "text": "サイトを停止するべきか、営業を続けるべきか。誰が、何を基準に判断するの？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-33",
+      "speaker": "a",
+      "text": "うーん……事故が起きてからみんなで考えるのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-34",
+      "speaker": "b",
+      "text": "その間にも被害が広がるかもしれないわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-35",
+      "speaker": "a",
+      "text": "じゃあ、あらかじめ判断する人や基準を決めておく必要があるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-36",
+      "speaker": "b",
+      "text": "そう。組織としてセキュリティリスクを管理するための方針や戦略を定め、関係者に伝え、取り組みを監督する。それがGOVERNの考え方よ。",
+      "reading": "そう。組織としてセキュリティリスクを管理するための方針や戦略を定め、関係者に伝え、取り組みを監督する。それがガヴァーンの考え方よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-37",
+      "speaker": "b",
+      "text": "CSFでは、これをさらに6つのカテゴリーに分けて整理しているわ。",
+      "reading": "シーエスエフでは、これをさらに6つのカテゴリーに分けて整理しているわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-38",
+      "speaker": "b",
+      "text": "組織の状況、リスク管理戦略、役割・責任・権限、方針、監督、そしてサプライチェーンのリスク管理。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-39",
+      "speaker": "a",
+      "text": "また難しそうな言葉が出てきたのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-40",
+      "speaker": "b",
+      "text": "大丈夫。今日は、この6つが企業にとってなぜ必要なのか、具体的にどんな取り組みをすればいいのかを学んでいくわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-41",
+      "speaker": "a",
+      "text": "さっきのずんだ餅の通販会社で考えればいいのだな！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L01-42",
+      "speaker": "b",
+      "text": "ええ。では、まずは会社が何のために存在しているのか。そこから考えてみましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-01",
+      "speaker": "b",
+      "text": "さて、あなたはずんだ餅の通販会社の社長になったわけだけど、この会社の目的は何かしら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-02",
+      "speaker": "a",
+      "text": "もちろん、大儲けして豪邸に住むことなのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-03",
+      "speaker": "b",
+      "text": "それはあなた個人の目的でしょう。会社として、お客さんに何を提供するの？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-04",
+      "speaker": "a",
+      "text": "おいしいずんだ餅を、全国のお客さんに届けるのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-05",
+      "speaker": "b",
+      "text": "いいわね。それを、この会社の使命としましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-06",
+      "speaker": "b",
+      "text": "では、サイバー攻撃によって注文システムが停止したら、どうなるかしら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-07",
+      "speaker": "a",
+      "text": "注文が受けられなくなるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-08",
+      "speaker": "b",
+      "text": "お客さんの住所や注文内容が分からなくなったら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-09",
+      "speaker": "a",
+      "text": "ずんだ餅を届けられなくなるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-10",
+      "speaker": "b",
+      "text": "つまり、会社の使命を果たせなくなるわよね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-11",
+      "speaker": "b",
+      "text": "だから、セキュリティ対策を考えるときには、まず組織が何を実現しようとしているのかを理解する必要があるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-12",
+      "speaker": "a",
+      "text": "なるほど。パソコンやシステムを守ること自体が目的じゃないのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-13",
+      "speaker": "b",
+      "text": "そう。組織がその使命を果たすために、セキュリティが必要なのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-14",
+      "speaker": "b",
+      "text": "次に、あなたの会社にはどんな人たちが関わっているか、考えてみましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-15",
+      "speaker": "a",
+      "text": "僕と、お客さんなのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-16",
+      "speaker": "b",
+      "text": "ずんだ餅を作る従業員は？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-17",
+      "speaker": "a",
+      "text": "いるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-18",
+      "speaker": "b",
+      "text": "原材料を仕入れる取引先や、商品を届ける配送業者は？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-19",
+      "speaker": "a",
+      "text": "……意外とたくさんの人が関わっているのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-20",
+      "speaker": "b",
+      "text": "こうした組織の活動に関係する人や団体を、ステークホルダー、つまり利害関係者と呼ぶのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-21",
+      "speaker": "b",
+      "text": "そして、それぞれの関係者は、会社に対して異なる期待を持っているの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-22",
+      "speaker": "b",
+      "text": "お客さんは、自分の個人情報を安全に管理してほしいと思うでしょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-23",
+      "speaker": "b",
+      "text": "従業員は、安全に、そして支障なく仕事ができる環境を求める。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-24",
+      "speaker": "b",
+      "text": "経営者は、事故による損失を抑えながら、事業を継続したいと考えるわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-25",
+      "speaker": "a",
+      "text": "でも先生、どうして関係者の期待まで調べる必要があるのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-27",
+      "speaker": "b",
+      "text": "例えば、お客さんが個人情報を安全に管理してほしいと思っているのに、会社がそれを考慮せずに対策を決めたら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-28",
+      "speaker": "a",
+      "text": "お客さんが求めている安全性を実現できないかもしれないのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-30",
+      "speaker": "b",
+      "text": "そう。会社側の都合だけでなく、関係者が何を求めているのかも理解した上で、セキュリティを考える必要があるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-31",
+      "speaker": "a",
+      "text": "社長の僕が全部好き勝手に決めていいわけじゃないのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-32",
+      "speaker": "b",
+      "text": "ようやく社長らしくなってきたわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-33",
+      "speaker": "a",
+      "text": "でも先生、セキュリティ対策ってお金がかかるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-34",
+      "speaker": "a",
+      "text": "できるだけ対策を減らして、利益を増やしたいのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-35",
+      "speaker": "b",
+      "text": "じゃあ、お客さんの個人情報も適当に管理するの？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-36",
+      "speaker": "a",
+      "text": "僕の会社なのだから、僕の自由なのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-37",
+      "speaker": "b",
+      "text": "お客さんの個人情報は、あなたの私物じゃないわよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-38",
+      "speaker": "b",
+      "text": "企業は、法律や規制、取引先との契約などによって、守らなければならないことがあるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-39",
+      "speaker": "b",
+      "text": "例えば、お客さんの個人情報の取り扱いには法律が関係するわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-40",
+      "speaker": "b",
+      "text": "また、取引先から預かった情報について、安全な管理や事故発生時の報告を契約で求められることもあるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-41",
+      "speaker": "a",
+      "text": "知らなかったことにすればいいのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-42",
+      "speaker": "b",
+      "text": "知らなければ守らなくていい、とはならないわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-43",
+      "speaker": "a",
+      "text": "世知辛いのだ……。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-44",
+      "speaker": "b",
+      "text": "それに、法律も契約内容も変わることがあるでしょう？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-45",
+      "speaker": "b",
+      "text": "何を守らなければならないのかを把握して、その変更にも対応できるように管理しておく必要があるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-46",
+      "speaker": "b",
+      "text": "プライバシーや個人の権利に関する義務も忘れてはいけないわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-47",
+      "speaker": "a",
+      "text": "具体的には、どうすればいいのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-48",
+      "speaker": "b",
+      "text": "例えば、会社に適用される法令や契約上の要求事項を一覧にして、担当者や対応状況を整理する方法があるわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-49",
+      "speaker": "b",
+      "text": "もちろん、一覧を作っただけで満足してはいけないわよ。実際に守れているか確認することも必要ね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-50",
+      "speaker": "a",
+      "text": "社長って思ったより面倒なのだ……。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-51",
+      "speaker": "b",
+      "text": "ところで、あなたの会社の商品を楽しみにしているお客さんは、何を期待していると思う？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-52",
+      "speaker": "a",
+      "text": "おいしいずんだ餅なのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-53",
+      "speaker": "b",
+      "text": "それだけかしら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-54",
+      "speaker": "b",
+      "text": "注文した商品が届かなかったり、代金を二重に請求されたりしたら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-55",
+      "speaker": "a",
+      "text": "怒られるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-56",
+      "speaker": "b",
+      "text": "そうね。お客さんは商品そのものだけでなく、安全に注文できること、正しく決済されること、予定どおり商品が届くことも期待しているわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-57",
+      "speaker": "b",
+      "text": "もし、あなたの会社から商品を仕入れている小売店があったとしたら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-58",
+      "speaker": "a",
+      "text": "僕の会社が止まったら、そのお店も商品を売れなくなるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-59",
+      "speaker": "b",
+      "text": "そのとおり。自社のサービスが停止することで、他の組織の事業にも影響が出ることがあるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-60",
+      "speaker": "a",
+      "text": "自分の会社だけの問題じゃないのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-61",
+      "speaker": "b",
+      "text": "だから、外部の関係者が自社のどんな重要なサービスや機能に依存し、何を期待しているのかを理解して、関係者の間で共有しておく必要があるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-62",
+      "speaker": "b",
+      "text": "例えば、事故が起きたときに、何を優先して回復させるべきかを考える材料にもなるわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-63",
+      "speaker": "b",
+      "text": "では、今度は逆に考えてみましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-64",
+      "speaker": "b",
+      "text": "あなたの会社は、すべての業務を自分たちだけでできるのかしら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-65",
+      "speaker": "a",
+      "text": "もちろん無理なのだ。商品を届けるのは配送業者なのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-66",
+      "speaker": "b",
+      "text": "通販サイトを動かしているクラウドサービスや、代金を受け取るための決済サービスも必要よね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-67",
+      "speaker": "b",
+      "text": "例えば、決済サービスが停止したら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-68",
+      "speaker": "a",
+      "text": "お金を受け取れなくなるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-69",
+      "speaker": "b",
+      "text": "クラウドサービスが停止したら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-70",
+      "speaker": "a",
+      "text": "通販サイトが使えなくなるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-71",
+      "speaker": "a",
+      "text": "……僕の会社が攻撃されなくても、営業できなくなることがあるのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-72",
+      "speaker": "b",
+      "text": "そのとおりよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-73",
+      "speaker": "b",
+      "text": "さらに、社内の注文処理や物流管理など、外部サービス以外にも依存している機能があるわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-74",
+      "speaker": "b",
+      "text": "自分たちの組織が何に依存しているのかを把握し、その情報を関係者と共有する必要があるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-75",
+      "speaker": "a",
+      "text": "さっきは僕の会社を必要としている人たち。今度は僕の会社が必要としているサービスなのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-76",
+      "speaker": "b",
+      "text": "そう。依存関係を両方向から考えるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-77",
+      "speaker": "a",
+      "text": "先生、ここまでセキュリティ製品の話が一つも出てこないのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-78",
+      "speaker": "b",
+      "text": "まだ対策を選ぶための土台を作っているところだからね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-79",
+      "speaker": "b",
+      "text": "組織の使命、関係者の期待、守るべき要求事項、そして依存関係。これらを理解するのが、組織の状況というカテゴリーなの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-80",
+      "speaker": "a",
+      "text": "でも、守らなきゃいけないものがいっぱいあるのに、予算には限りがあるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-81",
+      "speaker": "b",
+      "text": "そこで次に必要になるのが、どのリスクを優先して、どこまで対策するのかという判断の基準よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-82",
+      "speaker": "a",
+      "text": "ついにお金の話なのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L02-83",
+      "speaker": "b",
+      "text": "お金だけじゃないわよ。次はリスク管理戦略について勉強しましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    }
+  ]
+}

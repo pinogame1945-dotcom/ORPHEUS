@@ -19,9 +19,10 @@ export function wrap(text,width=23){
 }
 export function validateEpisode(e){
  if(!e||typeof e.title!=='string'||!e.title.trim()||Array.from(e.title).length>30||!Array.isArray(e.scenes)||e.scenes.length<2||e.scenes.length>MAX_UTTERANCES) throw Error('Invalid title/scenes');
+ const captionWidth=e.captionProfile==='classroom-long'?36:23;
  const speakers=new Set();
  for(const [i,s] of e.scenes.entries()){
-  if(!s||!Object.hasOwn(VOICES,s.speaker)||!VISUALS.includes(s.visual)||typeof s.text!=='string'||!s.text.trim()||/[\r\n\t]/.test(s.text)||wrap(s.text).length>2) throw Error('Invalid scene '+i+' (max 46 characters)');
+  if(!s||!Object.hasOwn(VOICES,s.speaker)||!VISUALS.includes(s.visual)||typeof s.text!=='string'||!s.text.trim()||/[\r\n\t]/.test(s.text)||wrap(s.text,captionWidth).length>2) throw Error('Invalid scene '+i+' (max 46 characters)');
   validateStage(s.stage);
   speechOptions(s,VOICES[s.speaker]);
   if(s.cast!==undefined&&(!Array.isArray(s.cast)||new Set(s.cast).size!==s.cast.length||s.cast.some(c=>!CAST.includes(c))))throw Error('Invalid cast visibility');
@@ -39,7 +40,7 @@ export function buildTimeline(episode,seconds){
  const scenes=episode.scenes.map((s,i)=>{
   if(!Number.isFinite(seconds[i])||seconds[i]<=0||seconds[i]>45) throw Error('Invalid audio duration '+i);
   const audioFrames=Math.ceil(seconds[i]*FPS),frames=audioFrames+12;
-  const scene={...s,lines:wrap(s.text),start,frames,audioFrames,audio:'generated/line-'+i+'.wav'};
+  const scene={...s,lines:wrap(s.text,episode.captionProfile==='classroom-long'?36:23),start,frames,audioFrames,audio:'generated/line-'+i+'.wav'};
   start+=frames; return scene;
  });
  return {title:episode.title,scenes,durationInFrames:start,credits:[...new Set(episode.scenes.map(s=>VOICES[s.speaker].credit))]};
