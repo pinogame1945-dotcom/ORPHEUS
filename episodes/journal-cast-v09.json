@@ -1,0 +1,175 @@
+{
+  "title": "週刊ずんだジャーナル・演技試作",
+  "scenes": [
+    {
+      "speaker": "a",
+      "text": "ボクはニュースの裏側まで全部お見通しなのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "その自信はどこから来るのかしら。まずは根拠を示して。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "もちろん、まだ何も調べていないのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "angry",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "それでは解説ではなく、ただの思いつきね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "じゃあ、報道された事実から順番に整理するのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "そうね。事実と推測を分けるのが第一歩よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "でも、根拠のない噂で人を叩くのは許せないのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "同感よ。情報の出所を確かめずに拡散するのは危険ね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "angry",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "えっ、ネットで見た話が全部正しいとは限らないのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "当然でしょう。だから一緒に調べていくのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    }
+  ]
+}
