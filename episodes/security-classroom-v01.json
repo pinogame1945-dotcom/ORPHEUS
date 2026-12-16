@@ -1,0 +1,175 @@
+{
+  "title": "ずんだもんの情報セキュリティ教室",
+  "scenes": [
+    {
+      "speaker": "a",
+      "text": "ずんだもんの情報セキュリティ教室、始まるのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "今回は、ナイストのサイバーセキュリティフレームワークよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "セキュリティって、何から始めればいいのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "リスク管理の全体像を、六つの機能で整理するの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "ガバナンス。まず方針や責任を明確にするわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "識別ではリスクを把握し、防御では対策を講じるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "検知で異常に気づき、対応で被害を抑えるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "復旧では、影響を受けた業務を回復するのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "b",
+      "text": "六つは順番に終わらせる作業ではなく、互いに関係するのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "speaker": "a",
+      "text": "なるほど。まず全体を見渡すことが大切なのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    }
+  ]
+}
