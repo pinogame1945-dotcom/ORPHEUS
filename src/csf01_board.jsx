@@ -1,5 +1,6 @@
 import React from 'react';
 import {reveal,underline,focusOpacity} from './classroom_motion.mjs';
+import {relationMap,connect,tableLayout} from './classroom_diagrams.mjs';
 const colors={yellow:'#ffe5a1',green:'#d9efbc',blue:'#d7eafa',pink:'#f5cfda',orange:'#f8d9b3',purple:'#e6def2',white:'#fffdf2',ink:'#294538',chalk:'#fdf9e8',red:'#ffad91'};
 const face='ORPHEUS Kei, Noto Sans CJK JP, sans-serif';
 export const sections=[
@@ -29,8 +30,9 @@ export function LessonBoard({id='',frame,scenes}){
  const title=lessonSection(id);
  const header=<>{txt(510,50,title,{size:34,fill:colors.chalk,kei:true})}<rect x="125" y="68" width={770*underline(frame,at(sections.find(s=>s[2]===title)?.[0]),16)} height="3" rx="2" fill="#f7d877"/></>;
  const grid=(headers,rows,starts,{x=95,y=105,widths=[220,300,300],rh=85,activeRow=-1}={})=>{
-  let xs=widths.map((w,i)=>x+widths.slice(0,i).reduce((a,b)=>a+b,0));
-  return <g>{headers.map((h,j)=>card(xs[j],y,widths[j]-5,48,h,{fill:colors.yellow,size:23}))}{rows.map((row,i)=>{const m=motion(starts[i]);return <g key={i} opacity={m.opacity} transform={'translate(0 '+m.y+')'}>{row.map((value,j)=>card(xs[j],y+55+i*rh,widths[j]-5,rh-7,value,{fill:j===0?colors.green:colors.white,size:23,active:activeRow===i}))}</g>})}</g>
+  const layout=tableLayout({x,y,widths,rowHeight:rh,rows:rows.length});
+  const cell=(b,v,opts)=>card(b.x,b.y,b.w,b.h,v,opts);
+  return <g>{headers.map((h,j)=>cell(layout.header[j],h,{fill:colors.yellow,size:23}))}{rows.map((row,i)=>{const m=motion(starts[i]);return <g key={i} opacity={m.opacity} transform={'translate(0 '+m.y+')'}>{row.map((value,j)=>cell(layout.rows[i][j],value,{fill:j===0?colors.green:colors.white,size:23,active:activeRow===i}))}</g>})}</g>
  };
  let content=null;
  if(between('L01-02','L01-07')){
@@ -63,8 +65,21 @@ export function LessonBoard({id='',frame,scenes}){
   if(on('L02-30'))content=<>{['関係者を把握する','ニーズや期待を理解する','リスク管理に反映する'].map((v,i)=><g key={i}>{i?line('M510 '+(105+i*110-26)+' V'+(105+i*110),'L02-30',{part:i*.2,arrow:true}):null}{card(175,105+i*110,670,84,v,{cue:'L02-30',part:i*.23,fill:i===2?colors.yellow:colors.green,size:33})}</g>)}</>;
   else if(on('L02-21'))content=<>{grid(['関係者','セキュリティに関する期待の例'],[['顧客','個人情報を安全に管理してほしい'],['従業員','安全かつ円滑に仕事をしたい'],['経営者','損失を抑え、事業を継続したい'],['取引先','安全に情報をやり取りしたい']],['L02-22','L02-23','L02-24','L02-24'],{widths:[190,630],rh:65,activeRow:between('L02-27','L02-30')?0:-1})}{between('L02-27','L02-30')&&footer('期待を考慮しなければ、必要な安全性を実現できない','L02-27')}</>;
   else {
-   const n=[['経営者','L02-15',95,130],['従業員','L02-16',95,285],['顧客','L02-15',685,102],['仕入先','L02-18',685,210],['配送業者','L02-18',685,318],['決済事業者','L02-20',685,410]];
-   content=<>{txt(205,108,'内部',{fill:colors.chalk,size:25})}{txt(800,84,'外部',{fill:colors.chalk,size:25})}{n.map(([v,cue,x,y])=>line('M510 267 L'+(x+110)+' '+(y+37),cue))}{card(365,208,290,120,['ずんだ餅','通販会社'],{fill:colors.yellow,size:32})}{n.map(([v,cue,x,y])=>card(x,y,230,70,v,{cue,fill:x<400?colors.green:colors.blue}))}</>;
+   const map=relationMap(
+    [{name:'経営者',cue:'L02-15'},{name:'従業員',cue:'L02-16'}],
+    [{name:'顧客',cue:'L02-15'},{name:'仕入先',cue:'L02-18'},{name:'配送業者',cue:'L02-18'},{name:'決済事業者',cue:'L02-20'}]
+   );
+   const edges=(nodes,side)=>nodes.map((n,i)=>{
+    const m=motion(n.cue);if(!m.opacity)return null;
+    const p=connect(map.main,n.box,{from:side,to:side==='left'?'right':'left',port:(i+1)/(nodes.length+1),bm:m,progress:underline(frame,at(n.cue),20)});
+    return <polyline key={n.name} points={p.map(q=>q.x+','+q.y).join(' ')} fill="none" stroke="#c4d6b0" strokeWidth="3" strokeLinecap="round" opacity={m.opacity}/>;
+   });
+   const node=(n,fill)=>card(n.box.x,n.box.y,n.box.w,n.box.h,n.name,{cue:n.cue,fill});
+   content=<>{txt(map.labels.left.x,map.labels.left.y,'内部',{fill:colors.chalk,size:25})}{txt(map.labels.right.x,map.labels.right.y,'外部',{fill:colors.chalk,size:25})}
+    {edges(map.left,'left')}{edges(map.right,'right')}
+    {card(map.main.x,map.main.y,map.main.w,map.main.h,['ずんだ餅','通販会社'],{fill:colors.yellow,size:32})}
+    {map.left.map(n=>node(n,colors.green))}{map.right.map(n=>node(n,colors.blue))}</>;
+
   }
  }else if(between('L02-33','L02-51')){
   if(on('L02-48'))content=<>{grid(['要求事項','管理担当','対応内容'],[[['個人情報の','適切な管理'],['法務・','情報システム部門'],['取り扱いルール','の整備']],['秘密保持契約','法務部門','契約条件の確認'],[['契約に基づく','事故報告'],'セキュリティ担当','報告手順の整備']],['L02-48','L02-48','L02-48'],{widths:[270,275,275],rh:87})}{footer(['適用される法令・規制・契約上の','要求事項を把握し、管理する。'],'L02-49')}</>;

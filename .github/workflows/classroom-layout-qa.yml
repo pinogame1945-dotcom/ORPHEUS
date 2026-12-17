@@ -1,0 +1,17 @@
+name: Classroom diagram geometry QA
+on:
+  push:
+    branches: ['research/security-classroom-layout-v04']
+    paths: ['src/classroom_diagrams.mjs','src/csf01_board.jsx','test/classroom_diagrams.test.mjs','.github/workflows/classroom-layout-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test/classroom_diagrams.test.mjs test/csf01_preview.test.mjs test/classroom_motion.test.mjs
