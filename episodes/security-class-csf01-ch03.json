@@ -1,0 +1,1213 @@
+{
+  "title": "ずんだもんの情報セキュリティ教室",
+  "captionProfile": "classroom-long",
+  "scenes": [
+    {
+      "id": "L03-01",
+      "speaker": "b",
+      "text": "まずは、あなたの会社がセキュリティリスクを管理する上で、何を目標にするのかを決めましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-02",
+      "speaker": "a",
+      "text": "サイバー攻撃を完全に防ぐのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-03",
+      "speaker": "b",
+      "text": "それができれば苦労しないわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-04",
+      "speaker": "b",
+      "text": "前の授業で、お客さんの個人情報や注文システムが重要だと分かったでしょう？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-05",
+      "speaker": "a",
+      "text": "そうだったのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-06",
+      "speaker": "b",
+      "text": "なら、個人情報の漏えいを防ぐことや、注文システムの停止による被害を抑えることが目標になるわね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-07",
+      "speaker": "a",
+      "text": "これなら何を目指せばいいか分かるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-08",
+      "speaker": "b",
+      "text": "そして、その目標について、経営者や関係する部門の合意を得ることも大切よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-09",
+      "speaker": "b",
+      "text": "会社全体が同じ目標に向かって取り組む必要があるからね。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-10",
+      "speaker": "a",
+      "text": "でも先生、注文システムが絶対に止まらないようにするのは難しいのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-11",
+      "speaker": "b",
+      "text": "そうね。だから、会社としてどの程度のリスクを取るのか、どこまでなら許容できるのかを決めておく必要があるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-12",
+      "speaker": "a",
+      "text": "例えば？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-13",
+      "speaker": "b",
+      "text": "注文システムの停止を例にしましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-14",
+      "speaker": "b",
+      "text": "会社としては、システム停止による損失をできる限り避けたい。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-15",
+      "speaker": "b",
+      "text": "そして、停止時間は最大でも2時間以内に抑えると決めるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-16",
+      "speaker": "b",
+      "text": "前者のような基本的な考え方をリスク選好。後者のような許容できる範囲をリスク許容度と呼ぶのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-17",
+      "speaker": "a",
+      "text": "会社として判断するための基準を作るのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-18",
+      "speaker": "b",
+      "text": "そう。関係者に共有して、事業の状況が変われば見直すことも必要よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-19",
+      "speaker": "b",
+      "text": "ところで、会社が抱えているリスクはサイバー攻撃だけかしら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-20",
+      "speaker": "a",
+      "text": "原材料の値上がりとか、地震で工場が止まることもあるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-21",
+      "speaker": "b",
+      "text": "そのとおり。企業にはさまざまなリスクが存在するわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-22",
+      "speaker": "b",
+      "text": "こうしたリスクを会社全体で管理する取り組みを、ERM、全社的リスク管理と呼ぶのよ。",
+      "reading": "こうしたリスクを会社全体で管理する取り組みを、イーアールエム、全社的リスク管理と呼ぶのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-23",
+      "speaker": "a",
+      "text": "セキュリティも、その中に含めるのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-24",
+      "speaker": "b",
+      "text": "ええ。サイバー攻撃で事業が停止すれば、会社の経営にも影響するでしょう？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-25",
+      "speaker": "b",
+      "text": "だから、セキュリティ部門だけで管理するのではなく、リスクの評価結果や対策状況を、全社的なリスク管理にも反映する必要があるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-26",
+      "speaker": "a",
+      "text": "リスクが見つかったら、全部対策すればいいのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-27",
+      "speaker": "b",
+      "text": "対策を講じてリスクを減らすだけが、リスクへの対処方法ではないのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-28",
+      "speaker": "b",
+      "text": "大きく分けると、次の4つがあるわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-29",
+      "speaker": "b",
+      "text": "例えば、危険なサービスの利用をやめるのが回避。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-30",
+      "speaker": "b",
+      "text": "セキュリティ対策を強化するのが低減。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-31",
+      "speaker": "b",
+      "text": "保険に加入して、金銭的な損失の一部を保険会社に負担してもらうのが移転よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-32",
+      "speaker": "a",
+      "text": "受容は何もしないことなのだ？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-33",
+      "speaker": "b",
+      "text": "リスクを理解した上で、受け入れると判断することよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-34",
+      "speaker": "b",
+      "text": "知らずに放置することとは違うわ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-35",
+      "speaker": "a",
+      "text": "じゃあ、全部受容すればお金がかからないのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-36",
+      "speaker": "b",
+      "text": "さっき決めたリスク許容度はどこへ行ったの？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-37",
+      "speaker": "a",
+      "text": "……忘れていたのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-38",
+      "speaker": "b",
+      "text": "会社として、どのような場合にどの対処方法を選ぶのか、その方針を定めて共有することが大切なのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-39",
+      "speaker": "b",
+      "text": "例えば、通販サイトを運営するクラウド事業者から、セキュリティ上の問題が見つかったという連絡が来たとしましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-40",
+      "speaker": "a",
+      "text": "大変なのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "surprised",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-41",
+      "speaker": "b",
+      "text": "その情報を受け取った担当者は、誰に伝えればいいの？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-42",
+      "speaker": "a",
+      "text": "セキュリティ担当や、影響を受ける部門なのだ。重大な問題なら社長にも伝えるのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-43",
+      "speaker": "b",
+      "text": "そうね。リスクに関する情報が必要な人に届くように、あらかじめ連絡経路を整えておく必要があるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-44",
+      "speaker": "a",
+      "text": "情報を持っているだけでは意味がないのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-45",
+      "speaker": "b",
+      "text": "ええ。取引先から得た情報も含めて、組織内でリスクを適切に共有できる仕組みを作るのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-46",
+      "speaker": "b",
+      "text": "例えば、注文システムが停止するリスクと、顧客情報が漏えいするリスク。どちらを優先して対策するべきかしら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-47",
+      "speaker": "a",
+      "text": "どっちも危険だから、判断できないのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-48",
+      "speaker": "b",
+      "text": "そこで、事故の発生しやすさと、発生した場合の影響の大きさを、それぞれ1から3の点数で評価してみましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-49",
+      "speaker": "a",
+      "text": "数字にすることで、どちらを優先すべきか判断しやすくなるのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-50",
+      "speaker": "b",
+      "text": "そうね。ただし、部門ごとに点数の付け方が違ったら、正しく比較できないでしょう？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-53",
+      "speaker": "a",
+      "text": "みんなが同じ基準で評価する必要があるのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-54",
+      "speaker": "b",
+      "text": "そのとおり。リスクの評価方法だけでなく、記録や分類、優先順位の付け方も統一しておくことが大切よ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-55",
+      "speaker": "a",
+      "text": "先生、リスクって悪いことばかりなのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-56",
+      "speaker": "b",
+      "text": "実は、会社にとって良い結果につながる可能性も、リスク管理では考えるのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-57",
+      "speaker": "b",
+      "text": "例えば、セキュリティ管理を強化することで、今まで取引できなかった大手の小売店と取引できる可能性が生まれたとしましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-58",
+      "speaker": "a",
+      "text": "ずんだ餅をもっと売れるかもしれないのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-59",
+      "speaker": "b",
+      "text": "そう。こうした事業にとって有利な可能性を、機会、あるいは正のリスクと呼ぶのよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-60",
+      "speaker": "b",
+      "text": "対策にかかる費用だけでなく、期待できる利益や、その実現可能性も整理して、リスク管理の議論に含めることが大切なの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-61",
+      "speaker": "a",
+      "text": "セキュリティは会社を守るだけじゃなく、事業を広げるきっかけにもなるのだな。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-62",
+      "speaker": "b",
+      "text": "そのとおりよ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-63",
+      "speaker": "b",
+      "text": "これがリスク管理戦略よ。会社として何を目指し、どんな基準でリスクを判断するのかを決めるの。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-64",
+      "speaker": "a",
+      "text": "これで対策を考えるための基準ができたのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-65",
+      "speaker": "b",
+      "text": "でも、その基準に従ってリスクを判断するのは誰かしら？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-66",
+      "speaker": "a",
+      "text": "セキュリティ担当に任せるのだ！",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "happy",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-67",
+      "speaker": "b",
+      "text": "では、会社に大きな損失が出るかもしれないリスクを受け入れることも、その担当者が決めていいの？",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-68",
+      "speaker": "a",
+      "text": "……それは社長の僕が決めるべきなのだ。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "confused",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        }
+      }
+    },
+    {
+      "id": "L03-69",
+      "speaker": "b",
+      "text": "次は、役割・責任・権限について勉強しましょう。",
+      "visual": "intro",
+      "stage": {
+        "a": {
+          "emotion": "normal",
+          "pose": "neutral",
+          "motion": "none"
+        },
+        "b": {
+          "emotion": "normal",
+          "pose": "point",
+          "motion": "none"
+        }
+      }
+    }
+  ]
+}
