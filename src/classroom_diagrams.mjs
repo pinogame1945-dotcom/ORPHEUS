@@ -36,3 +36,10 @@ export function tableLayout({x=95,y=105,widths=[220,300,300],rowHeight=85,rows,h
  for(const b of [...result.header,...result.rows.flat()])if(b.x<90||b.y<80||b.x+b.w>930||b.y+b.h>BOARD.footerTop-8)throw Error('Table exceeds board safe area');
  return result;
 }
+
+// Five peer functions form a mirror-symmetric ring around GOVERN.
+// Board-specific bounds leave room for the header, card animation and footer.
+export function csfFunctionLayout(){
+ const w=250,h=86,cx=BOARD.width/2,box=(x,y)=>rect(x-w/2,y,w,h);
+ return {GOVERN:box(cx,232),IDENTIFY:box(cx,90),PROTECT:box(cx+295,173),DETECT:box(cx+185,350),RESPOND:box(cx-185,350),RECOVER:box(cx-295,173)};
+}
