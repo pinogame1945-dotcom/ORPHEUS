@@ -1,6 +1,6 @@
 import React from 'react';
 import {reveal,underline,focusOpacity} from './classroom_motion.mjs';
-import {relationMap,connect,tableLayout,rect} from './classroom_diagrams.mjs';
+import {relationMap,connect,tableLayout,rect,csfFunctionLayout} from './classroom_diagrams.mjs';
 const colors={yellow:'#ffe5a1',green:'#d9efbc',blue:'#d7eafa',pink:'#f5cfda',orange:'#f8d9b3',purple:'#e6def2',white:'#fffdf2',ink:'#294538',chalk:'#fdf9e8',red:'#ffad91'};
 import {CAPTION_FONTS} from './caption_fonts.mjs';
 const face=CAPTION_FONTS.keifont.family+', Noto Sans CJK JP, sans-serif';
@@ -48,11 +48,12 @@ export function LessonBoard({id='',frame,scenes}){
  }else if(between('L01-12','L01-17')){
   content=<>{card(110,135,800,100,'CSFは対策の手順書ではない。',{cue:'L01-12',size:35,fill:colors.white})}{card(110,270,800,126,['目指すべき状態を整理した','枠組み。'],{cue:'L01-12',size:34,fill:colors.yellow,active:on('L01-15')})}<rect x="245" y="353" width={530*underline(frame,at('L01-15'),24)} height="4" fill="#bc7c31"/></>;
  }else if(between('L01-17','L01-37')){
-  const nodes=[['GOVERN','統治','L01-20',385,224,colors.yellow],['IDENTIFY','識別','L01-21',385,88,colors.blue],['PROTECT','防御','L01-22',690,150,colors.purple],['DETECT','検知','L01-23',690,342,colors.orange],['RESPOND','対応','L01-24',385,365,colors.pink],['RECOVER','復旧','L01-25',80,250,colors.green]];
+  const layout=csfFunctionLayout();
+  const nodes=[['GOVERN','統治','L01-20',colors.yellow],['IDENTIFY','識別','L01-21',colors.blue],['PROTECT','防御','L01-22',colors.purple],['DETECT','検知','L01-23',colors.orange],['RESPOND','対応','L01-24',colors.pink],['RECOVER','復旧','L01-25',colors.green]];
   const outer=nodes.slice(1);
-  content=<>{outer.map(([eng,jp,cue,x,y])=>autoEdge(rect(385,224,250,86),rect(x,y,250,86),'L01-29'))}
-   {outer.map((n,i)=>{const q=outer[(i+1)%outer.length];return autoEdge(rect(n[3],n[4],250,86),rect(q[3],q[4],250,86),'L01-29',{part:.2})})}
-   {nodes.map(([eng,jp,cue,x,y,fill],i)=>card(x,y,250,86,[eng,jp],{cue,fill,size:27,active:id===cue||i===0&&on('L01-30'),dim:on('L01-30')&&i!==0}))}
+  content=<>{outer.map(([eng])=>autoEdge(layout.GOVERN,layout[eng],'L01-29'))}
+   {outer.map((n,i)=>{const q=outer[(i+1)%outer.length];return autoEdge(layout[n[0]],layout[q[0]],'L01-29',{part:.2})})}
+   {nodes.map(([eng,jp,cue,fill],i)=>{const {x,y,w,h}=layout[eng];return card(x,y,w,h,[eng,jp],{cue,fill,size:27,active:id===cue||i===0&&on('L01-30'),dim:on('L01-30')&&i!==0})})}
    {on('L01-29')&&footer('６つの機能は互いに関係しながら取り組む','L01-29')}
   </>;
  }else if(between('L01-37','L02-01')){
