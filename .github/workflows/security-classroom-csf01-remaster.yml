@@ -2,7 +2,7 @@ name: ORPHEUS CSF01 CH00–02 remaster
 on:
   push:
     branches: ['research/security-classroom-csf01-remaster']
-    paths: ['.github/workflows/security-classroom-csf01-remaster.yml']
+    paths: ['.github/workflows/security-classroom-csf01-remaster.yml', 'src/csf01_remaster_board.jsx', 'src/classroom_diagrams.mjs', 'test/classroom_diagrams.test.mjs', 'scripts/csf01_remaster_stills.py']
   workflow_dispatch:
 permissions:
   contents: read
